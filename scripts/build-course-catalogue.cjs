@@ -4,7 +4,9 @@ const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),input=process.argv[2];
 if(!input)throw Error('Provide the directory containing AY.json snapshots and details/AY--CODE.json. See docs/research/course-data.md.');
 const bundles=fs.readdirSync(root+'/config/course-research').filter(n=>n.endsWith('.json')).flatMap(n=>JSON.parse(fs.readFileSync(root+'/config/course-research/'+n)));
-const seeds=new Set(bundles.flatMap(b=>b.versions.flatMap(v=>(v.required || []).flatMap(r=>r.codes))));
+const additional=JSON.parse(fs.readFileSync(root+'/config/additional-programmes.json'));
+const programmes=[...bundles,...additional.secondMajors,...additional.minors];
+const seeds=new Set(programmes.flatMap(b=>b.versions.flatMap(v=>(v.required || []).flatMap(r=>r.codes))));
 const years=[2024,2025,2026],indices=Object.fromEntries(years.map(y=>[y,Object.fromEntries(JSON.parse(fs.readFileSync(path.join(input,`${y}-${y+1}.json`))).map(m=>[m.moduleCode,m]))]));
 // include prerequisite dependencies so a prerequisite can itself be checked offline
 for(const y of years){const todo=[...seeds],done=new Set();while(todo.length){const code=todo.shift();if(done.has(code))continue;done.add(code);for(const c of (indices[y][code]?.prerequisite || '').match(/\b[A-Z]{2,5}\d{4}[A-Z]{0,3}\b/g) || [])if(!done.has(c))todo.push(c);}for(const c of done)seeds.add(c);}

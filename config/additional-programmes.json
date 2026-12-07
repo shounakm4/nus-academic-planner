@@ -1,0 +1,3188 @@
+{
+  "researchedOn": "2026-12-07",
+  "catalogueAsOf": "AY2026/27 (minor list effective Semester 2)",
+  "sources": [
+    [
+      "NUS second-major catalogue and policy",
+      "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes"
+    ],
+    [
+      "NUS minor catalogue and policy",
+      "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes"
+    ]
+  ],
+  "notes": [
+    "These are official programme names and current availability, not a certification that every primary-degree combination is permitted. Earlier-cohort availability and current registration conditions require checking.",
+    "A second major is non-Honours and differs from the primary-major curriculum. A full primary honours curriculum must not be substituted.",
+    "The generic minimum is 40 units for a second major and 20 for a minor for admissions from AY2019/20. Individual programmes can require more. Overlap limits, distinct-course rules and 60% NUS residency remain manual checks."
+  ],
+  "secondMajors": [
+    {
+      "id": "second-applied-ai-design-and-engineering",
+      "name": "Applied AI (Design and Engineering)",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered with effect from AY2026/27."
+      ],
+      "availableFromYear": 2026,
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-computing-design-and-engineering",
+      "name": "Computing (Design and Engineering)",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-innovation-and-design",
+      "name": "Innovation and Design",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-sustainable-urban-development",
+      "name": "Sustainable Urban Development",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-systems-engineering",
+      "name": "Systems Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-anthropology",
+      "name": "Anthropology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-anthropology"
+      ]
+    },
+    {
+      "id": "second-chinese-language",
+      "name": "Chinese Language",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-chinese-language"
+      ]
+    },
+    {
+      "id": "second-chinese-studies",
+      "name": "Chinese Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-chinese-studies"
+      ]
+    },
+    {
+      "id": "second-communications-and-new-media",
+      "name": "Communications and New Media",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-communications-new-media"
+      ]
+    },
+    {
+      "id": "second-economics",
+      "name": "Economics",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 40,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "EC1101E / BSP1703 / RE1704",
+              "codes": [
+                "EC1101E",
+                "BSP1703",
+                "RE1704"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            },
+            {
+              "id": "course-2",
+              "name": "EC2101",
+              "codes": [
+                "EC2101"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            },
+            {
+              "id": "course-3",
+              "name": "EC2102 / BSE3701",
+              "codes": [
+                "EC2102",
+                "BSE3701"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            },
+            {
+              "id": "course-4",
+              "name": "EC3101",
+              "codes": [
+                "EC3101"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            },
+            {
+              "id": "course-5",
+              "name": "EC3102",
+              "codes": [
+                "EC3102"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            },
+            {
+              "id": "course-6",
+              "name": "EC3303 / ST3131",
+              "codes": [
+                "EC3303",
+                "ST3131"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            }
+          ],
+          "notes": [
+            "EC2104 and EC2303 are required unless the detailed mathematical/statistical preclusion rules apply; waived courses can require replacement EC electives, not free credit.",
+            "At least 16 units of level 3000+ EC courses, at most 8 units recognised non-EC courses, and programme-specific overlap rules apply. ST1131 and EC2303 cannot count as two 4-unit courses.",
+            "Business Economics specialisation students cannot declare this second major. Business and Business Analytics students should obtain their home-faculty overlap limit."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://fass.nus.edu.sg/ecs/academic-year-2021-22-and-after-2/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-economics"
+      ]
+    },
+    {
+      "id": "second-english-language-and-linguistics",
+      "name": "English Language and Linguistics",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-english-language-linguistics"
+      ]
+    },
+    {
+      "id": "second-english-literature",
+      "name": "English Literature",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-english-literature"
+      ]
+    },
+    {
+      "id": "second-geography",
+      "name": "Geography",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-geography"
+      ]
+    },
+    {
+      "id": "second-global-studies",
+      "name": "Global Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-global-studies"
+      ]
+    },
+    {
+      "id": "second-history",
+      "name": "History",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-history"
+      ]
+    },
+    {
+      "id": "second-japanese-studies",
+      "name": "Japanese Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-japanese-studies"
+      ]
+    },
+    {
+      "id": "second-malay-studies",
+      "name": "Malay Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-malay-studies"
+      ]
+    },
+    {
+      "id": "second-philosophy",
+      "name": "Philosophy",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-philosophy"
+      ]
+    },
+    {
+      "id": "second-political-science",
+      "name": "Political Science",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-political-science"
+      ]
+    },
+    {
+      "id": "second-psychology",
+      "name": "Psychology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-psychology"
+      ]
+    },
+    {
+      "id": "second-social-work",
+      "name": "Social Work",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-social-work"
+      ]
+    },
+    {
+      "id": "second-sociology",
+      "name": "Sociology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-sociology"
+      ]
+    },
+    {
+      "id": "second-south-asian-studies",
+      "name": "South Asian Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-south-asian-studies"
+      ]
+    },
+    {
+      "id": "second-southeast-asian-studies",
+      "name": "Southeast Asian Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-southeast-asian-studies"
+      ]
+    },
+    {
+      "id": "second-theatre-and-performance-studies",
+      "name": "Theatre and Performance Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-theatre-performance-studies"
+      ]
+    },
+    {
+      "id": "second-chemistry",
+      "name": "Chemistry",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-chemistry"
+      ]
+    },
+    {
+      "id": "second-computing-sciences",
+      "name": "Computing (Sciences)",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-data-analytics",
+      "name": "Data Analytics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-food-science",
+      "name": "Food Science",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-life-sciences",
+      "name": "Life Sciences",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-life-sciences"
+      ]
+    },
+    {
+      "id": "second-mathematics",
+      "name": "Mathematics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 40,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "MA1100 / MA1100T / CS1231 / CS1231S",
+              "codes": [
+                "MA1100",
+                "MA1100T",
+                "CS1231",
+                "CS1231S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf"
+            },
+            {
+              "id": "course-2",
+              "name": "MA2101 / MA2101S",
+              "codes": [
+                "MA2101",
+                "MA2101S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf"
+            },
+            {
+              "id": "course-3",
+              "name": "MA2108 / MA2108S",
+              "codes": [
+                "MA2108",
+                "MA2108S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf"
+            },
+            {
+              "id": "course-4",
+              "name": "MA2116 / MA2116T / MA2216 / ST2131 / ST2334",
+              "codes": [
+                "MA2116",
+                "MA2116T",
+                "MA2216",
+                "ST2131",
+                "ST2334"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf"
+            }
+          ],
+          "notes": [
+            "Complete 8 units of eligible MA15 xx/MA20 xx/MA22 xx (exclude specified UROPS codes). Complete MA2104/MA2311 or eligible MA22 xx, plus the required three-course advanced MA32 xx/MA42 xx/approved cross-department basket.",
+            "Published programme range is 40–44 units; exact course credits, excluded research courses and minimum total require checking. The departmental page precludes primary Mathematics, DSA, DSAAI and a Mathematics minor.",
+            "Only permitted common-course overlap applies; extra MA courses at the same/higher level are needed if the overlap ceiling is exceeded."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MA2_2122_14102025.pdf"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-mathematics"
+      ],
+      "excludedPrimaryIds": [
+        "fos-mathematics",
+        "fos-dsa",
+        "fos-dsaai"
+      ],
+      "eligibilitySource": "https://www.math.nus.edu.sg/ug/majmin/secmajors/ma2/"
+    },
+    {
+      "id": "second-nutrition",
+      "name": "Nutrition",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-pharmaceutical-science",
+      "name": "Pharmaceutical Science",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-pharmaceutical-science"
+      ]
+    },
+    {
+      "id": "second-physics",
+      "name": "Physics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-physics"
+      ]
+    },
+    {
+      "id": "second-quantitative-finance",
+      "name": "Quantitative Finance",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-quantitative-finance"
+      ]
+    },
+    {
+      "id": "second-statistics",
+      "name": "Statistics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 40,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "ST1131",
+              "codes": [
+                "ST1131"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-2",
+              "name": "MA1508E / MA1513 / MA1522 / MA2001",
+              "codes": [
+                "MA1508E",
+                "MA1513",
+                "MA1522",
+                "MA2001"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-3",
+              "name": "MA2104 / MA2311",
+              "codes": [
+                "MA2104",
+                "MA2311"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-4",
+              "name": "ST2131 / MA2116 / MA2116T / ST2334",
+              "codes": [
+                "ST2131",
+                "MA2116",
+                "MA2116T",
+                "ST2334"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-5",
+              "name": "ST2132",
+              "codes": [
+                "ST2132"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            }
+          ],
+          "notes": [
+            "Published total ranges 40–42 units depending on course credits; Engineering-only alternatives and extra credit apply.",
+            "Calculus: MA1312/MA1505/MA1521/MA2002, or both MA1511 AND MA1512. Complete ST2137 or an eligible ST32 xx/ST42 xx alternative; then the specified advanced elective basket.",
+            "Advanced courses exclude UROPS and ST4288 under the detailed table. The extra-course footnote and overall minimum require manual confirmation. Cannot combine with Minor in Statistics."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-statistics"
+      ],
+      "excludedPrimaryIds": [
+        "fos-statistics",
+        "fos-dsa"
+      ],
+      "eligibilitySource": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/ST2MJ-AY21-22-after_updated-July-2026.pdf"
+    },
+    {
+      "id": "second-management",
+      "name": "Management",
+      "faculty": "NUS Business School",
+      "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 40,
+          "required": [],
+          "notes": [
+            "Choose 4 eligible foundation subjects (16 units), then 6 upper-level subjects (24 units), with prescribed level and area limits.",
+            "Foundation subjects are Organisational Behaviour, Accounting, Marketing, Business Law, Managerial Economics and Decision Analytics, with published non-BIZ substitutes. Equivalent variants count as one subject.",
+            "Programme is for non-BBA students and is restricted; admission, residency, overlap and current approved basket choices require checking."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [],
+      "excludedPrimaryIds": [
+        "biz-bba",
+        "biz-accountancy",
+        "biz-applied-business-analytics",
+        "biz-business-economics",
+        "biz-finance",
+        "biz-innovation-entrepreneurship",
+        "biz-leadership-human-capital-management",
+        "biz-marketing",
+        "biz-operations-supply-chain-management",
+        "biz-real-estate"
+      ]
+    },
+    {
+      "id": "second-real-estate-finance",
+      "name": "Real Estate Finance",
+      "faculty": "NUS Business School",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-public-health",
+      "name": "Public Health",
+      "faculty": "Saw Swee Hock School of Public Health",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered with effect from AY2026/27; this is an academic-year availability date, not a verified admission-cohort restriction."
+      ],
+      "availableFromYear": 2026,
+      "primaryProgrammeIds": [
+        "soc-ai"
+      ]
+    },
+    {
+      "id": "second-business-analytics",
+      "name": "Business Analytics",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "soc-bza"
+      ]
+    },
+    {
+      "id": "second-computer-science",
+      "name": "Computer Science",
+      "faculty": "School of Computing",
+      "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 40,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "CS1010 / CS1010S / CS1010E / CS1010J / CS1010X / CS1101S",
+              "codes": [
+                "CS1010",
+                "CS1010S",
+                "CS1010E",
+                "CS1010J",
+                "CS1010X",
+                "CS1101S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-2",
+              "name": "CS2030 / CS2030S",
+              "codes": [
+                "CS2030",
+                "CS2030S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-3",
+              "name": "CS2040 / CS2040C / CS2040S",
+              "codes": [
+                "CS2040",
+                "CS2040C",
+                "CS2040S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-4",
+              "name": "CS2100 / EE2024",
+              "codes": [
+                "CS2100",
+                "EE2024"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-5",
+              "name": "CS2103",
+              "codes": [
+                "CS2103"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-6",
+              "name": "CS2106 / CG2271",
+              "codes": [
+                "CS2106",
+                "CG2271"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            },
+            {
+              "id": "course-7",
+              "name": "CS1231S / CS1231 / MA1100 / MA1100T / CS2102 / CS2104 / CS2105 / CS2107 / CS2108 / CS2109S",
+              "codes": [
+                "CS1231S",
+                "CS1231",
+                "MA1100",
+                "MA1100T",
+                "CS2102",
+                "CS2104",
+                "CS2105",
+                "CS2107",
+                "CS2108",
+                "CS2109S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            }
+          ],
+          "notes": [
+            "Complete 12 units of approved CS focus-area electives at level 3000 or above; NOC TR internship credits and CSxxxxDE courses are excluded.",
+            "The EE2028 plus EE2026 alternative to CS2100 is a two-course route and must be checked manually. Approved programming exemptions require extra elective credit; do not count an exemption as a completed course.",
+            "At least 60% of coursework must come from SoC, at least 80% at levels 1000–4000. B+ requirements for admission/continuation and declaration deadlines apply."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Current source precludes SoC and CDE students, similar Computing minors/second majors, and Geospatial Intelligence. Exceptions for previously admitted older cohorts require faculty confirmation."
+      ],
+      "primaryProgrammeIds": [
+        "soc-cs"
+      ],
+      "excludedPrimaryIds": [
+        "fass-gix",
+        "soc-cs",
+        "soc-infosec",
+        "soc-bza",
+        "soc-is",
+        "soc-bais",
+        "soc-ai",
+        "soc-ceg",
+        "cde-biomedical-engineering",
+        "cde-chemical-engineering",
+        "cde-civil-engineering",
+        "cde-computer-engineering",
+        "cde-electrical-engineering",
+        "cde-engineering-science",
+        "cde-environmental-sustainability-engineering",
+        "cde-industrial-systems-engineering",
+        "cde-infrastructure-project-management",
+        "cde-materials-science-engineering",
+        "cde-mechanical-engineering",
+        "cde-rmi",
+        "cde-architecture",
+        "cde-industrial-design",
+        "cde-landscape-architecture"
+      ],
+      "eligibilitySource": "https://www.comp.nus.edu.sg/programmes/ug/major/cs-secmajor/"
+    },
+    {
+      "id": "second-information-security",
+      "name": "Information Security",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "soc-infosec"
+      ]
+    },
+    {
+      "id": "second-biomedical-informatics",
+      "name": "Biomedical Informatics",
+      "faculty": "Yong Loo Lin School of Medicine",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Open",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-audio-arts-and-sciences",
+      "name": "Audio Arts and Sciences",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-audio"
+      ]
+    },
+    {
+      "id": "second-composition",
+      "name": "Composition",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-composition"
+      ]
+    },
+    {
+      "id": "second-instrumental-performance-bassoon",
+      "name": "Instrumental Performance: Bassoon",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-cello",
+      "name": "Instrumental Performance: Cello",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-double-bass",
+      "name": "Instrumental Performance: Double Bass",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-flute",
+      "name": "Instrumental Performance: Flute",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-harp",
+      "name": "Instrumental Performance: Harp",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-horn",
+      "name": "Instrumental Performance: Horn",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-oboe",
+      "name": "Instrumental Performance: Oboe",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-percussion",
+      "name": "Instrumental Performance: Percussion",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-piano",
+      "name": "Instrumental Performance: Piano",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-trombone",
+      "name": "Instrumental Performance: Trombone",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-trumpet",
+      "name": "Instrumental Performance: Trumpet",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-tuba",
+      "name": "Instrumental Performance: Tuba",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-viola",
+      "name": "Instrumental Performance: Viola",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-instrumental-performance-violin",
+      "name": "Instrumental Performance: Violin",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-music-and-society",
+      "name": "Music and Society",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-society"
+      ]
+    },
+    {
+      "id": "second-music-collaboration-and-production",
+      "name": "Music, Collaboration and Production",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-production"
+      ]
+    },
+    {
+      "id": "second-performing-arts",
+      "name": "Performing Arts",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "second-voice",
+      "name": "Voice",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/double-major-programmes",
+      "type": "Restricted",
+      "minimumUnits": 40,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-voice"
+      ]
+    }
+  ],
+  "minors": [
+    {
+      "id": "minor-community-development-and-leadership",
+      "name": "Community Development and Leadership",
+      "faculty": "Chua Thian Poh Community Leadership Centre",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-ai-and-data-science-for-materials",
+      "name": "AI and Data Science for Materials",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered with effect from AY2026/27."
+      ],
+      "availableFromYear": 2026,
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-applied-ai-design-and-engineering",
+      "name": "Applied AI (Design and Engineering)",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-architectural-studies",
+      "name": "Architectural Studies",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-biomedical-engineering",
+      "name": "Biomedical Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "cde-biomedical-engineering"
+      ]
+    },
+    {
+      "id": "minor-cities",
+      "name": "Cities",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-computing-design-and-engineering",
+      "name": "Computing (Design and Engineering)",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-electrical-engineering",
+      "name": "Electrical Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "cde-electrical-engineering"
+      ]
+    },
+    {
+      "id": "minor-engineering-materials",
+      "name": "Engineering Materials",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-hydrogen-and-low-carbon-technology",
+      "name": "Hydrogen and Low Carbon Technology",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-infrastructure-management-and-finance",
+      "name": "Infrastructure Management and Finance",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-innovation-and-design",
+      "name": "Innovation and Design",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-landscape-architectural-studies",
+      "name": "Landscape Architectural Studies",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-management-of-technology",
+      "name": "Management of Technology",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-mechanical-engineering",
+      "name": "Mechanical Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "cde-mechanical-engineering",
+        "scale-btech-mechanical-engineering"
+      ]
+    },
+    {
+      "id": "minor-nuclear-engineering",
+      "name": "Nuclear Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-project-management",
+      "name": "Project Management",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-sustainability-solutions",
+      "name": "Sustainability Solutions",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-systems-engineering",
+      "name": "Systems Engineering",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-visual-communication-design",
+      "name": "Visual Communication Design",
+      "faculty": "College of Design and Engineering",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-anthropology",
+      "name": "Anthropology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-anthropology"
+      ]
+    },
+    {
+      "id": "minor-aquatic-ecology",
+      "name": "Aquatic Ecology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-art-history",
+      "name": "Art History",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-asian-studies",
+      "name": "Asian Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-china-studies",
+      "name": "China Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Registrar also lists the NUS College–FASS China Studies route; its partner-university substitution treatment requires separate confirmation."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-chinese-language",
+      "name": "Chinese Language",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-chinese-language"
+      ]
+    },
+    {
+      "id": "minor-chinese-media",
+      "name": "Chinese Media",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-chinese-studies",
+      "name": "Chinese Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-chinese-studies"
+      ]
+    },
+    {
+      "id": "minor-chinese-translation",
+      "name": "Chinese Translation",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-communications-and-new-media",
+      "name": "Communications and New Media",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-communications-new-media"
+      ]
+    },
+    {
+      "id": "minor-criminal-justice",
+      "name": "Criminal Justice",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered with effect from Semester 2 AY2026/27."
+      ],
+      "availableFromYear": 2026,
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-cultural-studies",
+      "name": "Cultural Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-economics",
+      "name": "Economics",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://fass.nus.edu.sg/ecs/students-matriculated-in-academic-year-2021-22-minor-in-econs/",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "EC1101E / RE1704",
+              "codes": [
+                "EC1101E",
+                "RE1704"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/students-matriculated-in-academic-year-2021-22-minor-in-econs/"
+            },
+            {
+              "id": "course-2",
+              "name": "EC2101 / EC2102",
+              "codes": [
+                "EC2101",
+                "EC2102"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://fass.nus.edu.sg/ecs/students-matriculated-in-academic-year-2021-22-minor-in-econs/"
+            }
+          ],
+          "notes": [
+            "EC1101E can be waived after BSP1703, but BSP1703 units do not count toward this minor: read replacement eligible electives. BSE3701 similarly precludes EC2102 without counting its credit.",
+            "Complete 20 eligible units with at most 4 recognised non-EC units. EC-prefixed EXE exemptions do not count. Business Economics specialisation students cannot declare this minor."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://fass.nus.edu.sg/ecs/students-matriculated-in-academic-year-2021-22-minor-in-econs/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-economics"
+      ]
+    },
+    {
+      "id": "minor-english-language-and-linguistics",
+      "name": "English Language and Linguistics",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-english-language-linguistics"
+      ]
+    },
+    {
+      "id": "minor-english-literature",
+      "name": "English Literature",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-english-literature"
+      ]
+    },
+    {
+      "id": "minor-english-studies",
+      "name": "English Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Not open to students majoring in English Language and/or English Literature."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-film-studies",
+      "name": "Film Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-gender-studies",
+      "name": "Gender Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-geographical-information-systems",
+      "name": "Geographical Information Systems",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-geosciences",
+      "name": "Geosciences",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-global-studies",
+      "name": "Global Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-global-studies"
+      ]
+    },
+    {
+      "id": "minor-health-and-social-sciences",
+      "name": "Health and Social Sciences",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-health-wellbeing-and-society",
+      "name": "Health, Wellbeing and Society",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-history",
+      "name": "History",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-history"
+      ]
+    },
+    {
+      "id": "minor-human-services",
+      "name": "Human Services",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-human-ai-systems",
+      "name": "Human-AI Systems",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered with effect from AY2026/27."
+      ],
+      "availableFromYear": 2026,
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-india-studies",
+      "name": "India Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-interactive-media-development",
+      "name": "Interactive Media Development",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-interpreting",
+      "name": "Interpreting",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-japanese-studies",
+      "name": "Japanese Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-japanese-studies"
+      ]
+    },
+    {
+      "id": "minor-language-science",
+      "name": "Language Science",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-language-studies",
+      "name": "Language Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-malay-studies",
+      "name": "Malay Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-malay-studies"
+      ]
+    },
+    {
+      "id": "minor-philosophy",
+      "name": "Philosophy",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-philosophy"
+      ]
+    },
+    {
+      "id": "minor-political-science",
+      "name": "Political Science",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-political-science"
+      ]
+    },
+    {
+      "id": "minor-psychology",
+      "name": "Psychology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-psychology"
+      ]
+    },
+    {
+      "id": "minor-religious-studies",
+      "name": "Religious Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-science-technology-and-society",
+      "name": "Science, Technology and Society",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-sociology",
+      "name": "Sociology",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-sociology"
+      ]
+    },
+    {
+      "id": "minor-southeast-asian-arts-and-heritage",
+      "name": "Southeast Asian Arts and Heritage",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-southeast-asian-studies",
+      "name": "Southeast Asian Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-southeast-asian-studies"
+      ]
+    },
+    {
+      "id": "minor-theatre-and-performance-studies",
+      "name": "Theatre and Performance Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fass-theatre-performance-studies"
+      ]
+    },
+    {
+      "id": "minor-urban-studies",
+      "name": "Urban Studies",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-visual-cultures",
+      "name": "Visual Cultures",
+      "faculty": "Faculty of Arts and Social Sciences",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-analytical-chemistry",
+      "name": "Analytical Chemistry",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-astronomy",
+      "name": "Astronomy",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-bioinformatics",
+      "name": "Bioinformatics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-biophysics",
+      "name": "Biophysics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-botany",
+      "name": "Botany",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-chemistry",
+      "name": "Chemistry",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-chemistry"
+      ]
+    },
+    {
+      "id": "minor-computing-sciences",
+      "name": "Computing (Sciences)",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-data-analytics",
+      "name": "Data Analytics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-environmental-sustainability",
+      "name": "Environmental Sustainability",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Offered from Semester 1 AY2024/25 for cohorts AY2021/22 onward."
+      ],
+      "availableFromYear": 2024,
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-forensic-science",
+      "name": "Forensic Science",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-life-sciences",
+      "name": "Life Sciences",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-life-sciences"
+      ]
+    },
+    {
+      "id": "minor-mathematics",
+      "name": "Mathematics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MAmin_2122_14102025.pdf",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [],
+          "notes": [
+            "The published route is 20–23 units:8 units of eligible MA1 xxx/MA20 xx or CS1231/S, excluding MA1301/X; choose two distinct specified level 2000 groups, then an approved MA32 xx/ST3236/PC3274A advanced course.",
+            "Open baskets and group-level alternatives are manual here; a primary-major honours core is not substituted. Check exclusions and programme compatibility on the department page."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.math.nus.edu.sg/wp-content/uploads/sites/4/2026/07/MAmin_2122_14102025.pdf"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-mathematics"
+      ]
+    },
+    {
+      "id": "minor-medical-physics",
+      "name": "Medical Physics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-meteorology-and-climate-science",
+      "name": "Meteorology and Climate Science",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-nanoscience",
+      "name": "Nanoscience",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-nutrition",
+      "name": "Nutrition",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-pharmaceutical-science",
+      "name": "Pharmaceutical Science",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-pharmaceutical-science"
+      ]
+    },
+    {
+      "id": "minor-physics",
+      "name": "Physics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-physics"
+      ]
+    },
+    {
+      "id": "minor-physics-in-technology",
+      "name": "Physics in Technology",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-quantitative-finance",
+      "name": "Quantitative Finance",
+      "faculty": "Faculty of Science",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-quantitative-finance"
+      ]
+    },
+    {
+      "id": "minor-statistics",
+      "name": "Statistics",
+      "faculty": "Faculty of Science",
+      "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "ST1131",
+              "codes": [
+                "ST1131"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-2",
+              "name": "ST2131 / MA2116 / MA2116T / ST2334",
+              "codes": [
+                "ST2131",
+                "MA2116",
+                "MA2116T",
+                "ST2334"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+            },
+            {
+              "id": "course-3",
+              "name": "ST2132 / ST2137",
+              "codes": [
+                "ST2132",
+                "ST2137"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+            }
+          ],
+          "notes": [
+            "Calculus: MA1312, MA1505, MA1521 or MA2002; Engineering may use both MA1511 AND MA1512. This two-course alternative is a manual check.",
+            "Complete 4 units of ST3131 or approved ST32 xx, excluding UROPS ST328 x. Check prerequisites and programme overlap; the PDF does not establish blanket substitutions for every course."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "fos-statistics"
+      ],
+      "excludedPrimaryIds": [
+        "fos-statistics",
+        "fos-dsa"
+      ],
+      "eligibilitySource": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+    },
+    {
+      "id": "minor-entrepreneurship",
+      "name": "Entrepreneurship",
+      "faculty": "NUS Business School",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-management",
+      "name": "Management",
+      "faculty": "NUS Business School",
+      "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [],
+          "notes": [
+            "Choose 2 eligible foundation subjects (8 units), then 3 upper-level subjects (12 units):2 level 2000 plus 1 level 3000, max 2 in one area.",
+            "Foundation subjects are Organisational Behaviour, Accounting, Marketing, Business Law, Managerial Economics and Decision Analytics, with published non-BIZ substitutes. Equivalent variants count as one subject.",
+            "Programme is for non-BBA students and is restricted; admission, residency, overlap and current approved basket choices require checking."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [],
+      "excludedPrimaryIds": [
+        "biz-bba",
+        "biz-accountancy",
+        "biz-applied-business-analytics",
+        "biz-business-economics",
+        "biz-finance",
+        "biz-innovation-entrepreneurship",
+        "biz-leadership-human-capital-management",
+        "biz-marketing",
+        "biz-operations-supply-chain-management",
+        "biz-real-estate"
+      ]
+    },
+    {
+      "id": "minor-real-estate",
+      "name": "Real Estate",
+      "faculty": "NUS Business School",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "biz-real-estate"
+      ]
+    },
+    {
+      "id": "minor-public-health",
+      "name": "Public Health",
+      "faculty": "Saw Swee Hock School of Public Health",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-artificial-intelligence",
+      "name": "Artificial Intelligence",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "soc-ai"
+      ]
+    },
+    {
+      "id": "minor-business-analytics",
+      "name": "Business Analytics",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "soc-bza"
+      ]
+    },
+    {
+      "id": "minor-business-artificial-intelligence-systems",
+      "name": "Business Artificial Intelligence Systems",
+      "faculty": "School of Computing",
+      "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "startYear": 2025,
+      "primaryProgrammeIds": [
+        "soc-bais"
+      ],
+      "excludedPrimaryIds": [
+        "soc-cs",
+        "soc-infosec",
+        "soc-bza",
+        "soc-is",
+        "soc-bais",
+        "soc-ai",
+        "soc-ceg",
+        "cde-computer-engineering",
+        "cde-rmi"
+      ],
+      "eligibilitySource": "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/",
+      "notes": [
+        "Faculty-specific current listing supplements the Registrar list: applies to admission cohort 2025 onward. Excludes AI minors and specified computing programmes.",
+        "Restricted programme: SoC application/approval and similar-computing-programme preclusions apply. A saved planner selection does not grant admission."
+      ],
+      "versions": [
+        {
+          "fromYear": 2025,
+          "verifiedCohorts": [
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "CS2030",
+              "codes": [
+                "CS2030"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/"
+            },
+            {
+              "id": "course-2",
+              "name": "IS2108",
+              "codes": [
+                "IS2108"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/"
+            },
+            {
+              "id": "course-3",
+              "name": "IS2109",
+              "codes": [
+                "IS2109"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/"
+            }
+          ],
+          "notes": [
+            "Complete 8 units of approved electives with at least 1 level 3000+ course. Entry prerequisites and minimum grades are separate from this core checklist. Cannot combine with Minor in AI or Applied AI (Design and Engineering)."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.comp.nus.edu.sg/programmes/ug/minorc/minor-in-bais/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ]
+    },
+    {
+      "id": "minor-computer-science",
+      "name": "Computer Science",
+      "faculty": "School of Computing",
+      "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/cs-minor/",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "CS1010 / CS1010E / CS1010FC / CS1010X / CS1010J / CS1010S / CS1101S / CS1020E",
+              "codes": [
+                "CS1010",
+                "CS1010E",
+                "CS1010FC",
+                "CS1010X",
+                "CS1010J",
+                "CS1010S",
+                "CS1101S",
+                "CS1020E"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/cs-minor/"
+            }
+          ],
+          "notes": [
+            "Complete 3 distinct Category II course slots (12 units): CS1231, CS2030, CS2040, CS2100, CS2102, CS2103, CS2104, CS2105, CS2106, CS2107, CS2108 or CS2109S. Published equivalent variants can replace a slot; equivalent variants do not create separate slots.",
+            "Remaining credit uses approved CS level 3000/4000 courses. Programming exemptions require extra Category II/III credit. Residency, level mix, similar-programme preclusions and CSxxxxDE exclusions remain manual."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.comp.nus.edu.sg/programmes/ug/minorc/cs-minor/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Restricted programme: SoC application/approval and similar-computing-programme preclusions apply. A saved planner selection does not grant admission."
+      ],
+      "primaryProgrammeIds": [
+        "soc-cs"
+      ],
+      "excludedPrimaryIds": [
+        "fass-gix",
+        "soc-cs",
+        "soc-infosec",
+        "soc-bza",
+        "soc-is",
+        "soc-bais",
+        "soc-ai",
+        "soc-ceg",
+        "cde-computer-engineering",
+        "cde-electrical-engineering"
+      ],
+      "eligibilitySource": "https://www.comp.nus.edu.sg/programmes/ug/minorc/cs-minor/"
+    },
+    {
+      "id": "minor-data-engineering",
+      "name": "Data Engineering",
+      "faculty": "School of Computing",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-information-security",
+      "name": "Information Security",
+      "faculty": "School of Computing",
+      "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/isc-minor/",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024,
+            2025,
+            2026
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "CS2040 / CS2040C",
+              "codes": [
+                "CS2040",
+                "CS2040C"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/isc-minor/"
+            },
+            {
+              "id": "course-2",
+              "name": "CS2107",
+              "codes": [
+                "CS2107"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/isc-minor/"
+            }
+          ],
+          "notes": [
+            "CS1010/equivalent is an entry prerequisite outside the 20-unit minor requirement. B+ in CS2107/equivalent is a continuation condition.",
+            "Complete 3 approved electives with at least 1 level 3000+; equivalent/substitution rules, residency and preclusions apply. A waived CS2040 needs replacement elective credit.",
+            "The page has an older 24-unit sentence, but its explicit 2021+ structure says 20 units; confirm with SoC if your record differs."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.comp.nus.edu.sg/programmes/ug/minorc/isc-minor/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Restricted programme: SoC application/approval and similar-computing-programme preclusions apply. A saved planner selection does not grant admission."
+      ],
+      "primaryProgrammeIds": [
+        "soc-infosec"
+      ],
+      "excludedPrimaryIds": [
+        "fass-gix",
+        "soc-cs",
+        "soc-infosec",
+        "soc-bza",
+        "soc-is",
+        "soc-bais",
+        "soc-ai",
+        "soc-ceg",
+        "cde-computer-engineering"
+      ],
+      "eligibilitySource": "https://www.comp.nus.edu.sg/programmes/ug/minorc/isc-minor/"
+    },
+    {
+      "id": "minor-information-systems",
+      "name": "Information Systems",
+      "faculty": "School of Computing",
+      "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [
+        {
+          "fromYear": 2024,
+          "verifiedCohorts": [
+            2024
+          ],
+          "units": 20,
+          "required": [
+            {
+              "id": "course-1",
+              "name": "CS1010J / CS1010 / CS1010A / CS1010E / CS1010S / CS1010X / CS1101S",
+              "codes": [
+                "CS1010J",
+                "CS1010",
+                "CS1010A",
+                "CS1010E",
+                "CS1010S",
+                "CS1010X",
+                "CS1101S"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/"
+            },
+            {
+              "id": "course-2",
+              "name": "CS2030",
+              "codes": [
+                "CS2030"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/"
+            },
+            {
+              "id": "course-3",
+              "name": "IS1103 / IS1108",
+              "codes": [
+                "IS1103",
+                "IS1108"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/"
+            }
+          ],
+          "notes": [
+            "Applicable to admission cohorts 2021–2024. Complete 8 units of approved IS electives; discontinued ethics/programming variants may require approved alternatives. Programming waivers require additional elective credit. SoC/similar-programme preclusions apply."
+          ],
+          "sources": [
+            [
+              "Official programme requirements",
+              "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/"
+            ]
+          ],
+          "coverage": "partial"
+        }
+      ],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
+        "Restricted programme: SoC application/approval and similar-computing-programme preclusions apply. A saved planner selection does not grant admission."
+      ],
+      "primaryProgrammeIds": [
+        "soc-is"
+      ],
+      "endYear": 2024,
+      "excludedPrimaryIds": [
+        "fass-gix",
+        "soc-cs",
+        "soc-infosec",
+        "soc-bza",
+        "soc-is",
+        "soc-bais",
+        "soc-ai",
+        "soc-ceg",
+        "cde-computer-engineering"
+      ],
+      "eligibilitySource": "https://www.comp.nus.edu.sg/programmes/ug/minorc/is-minor/"
+    },
+    {
+      "id": "minor-biomedical-informatics",
+      "name": "Biomedical Informatics",
+      "faculty": "Yong Loo Lin School of Medicine",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-integrative-health",
+      "name": "Integrative Health",
+      "faculty": "Yong Loo Lin School of Medicine",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Open",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    },
+    {
+      "id": "minor-music-and-society",
+      "name": "Music and Society",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": [
+        "music-society"
+      ]
+    },
+    {
+      "id": "minor-performing-arts",
+      "name": "Performing Arts",
+      "faculty": "Yong Siew Toh Conservatory of Music",
+      "source": "https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes",
+      "type": "Restricted",
+      "minimumUnits": 20,
+      "versions": [],
+      "notes": [
+        "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty."
+      ],
+      "primaryProgrammeIds": []
+    }
+  ]
+}

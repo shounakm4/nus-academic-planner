@@ -77,5 +77,13 @@
       "split": null
     }
   ],
-  "tt": {}
+  "tt": {},
+  "combination": {
+    "secondDegree": null,
+    "secondMajors": [],
+    "minors": [],
+    "totalUnits": null,
+    "assignments": {},
+    "adjustments": {}
+  }
 }

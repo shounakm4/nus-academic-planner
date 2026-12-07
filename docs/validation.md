@@ -6,7 +6,7 @@ Checked on 7 December 2026.
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.
 
-24 core DOM/calculation checks, 16 faculty/cohort checks and 14 course/prerequisite checks pass using jsdom:
+24 core DOM/calculation checks, 16 faculty/cohort checks, 14 course/prerequisite checks and 19 combination checks pass using jsdom:
 
 - Empty first launch, unset degree and generic storage key.
 - Embedded presets match the JSON copies and pass config validation.
@@ -54,6 +54,14 @@ The added course suite checks:
 - Direct departmental source links, custom-degree export/import round trips and unsafe URL rejection.
 - No runtime errors or live data fetches in these offline flows.
 
+## Degree-combination extension
+
+A separate catalogue sweep validated and rendered 652 available additional-programme/cohort selections across 2024, 2025, 2026 and 2030, and checked that embedded catalogue/UI sources match their editable copies.
+
+The combination suite checks setup and saved Settings selections, duplicate/CHS aliases, admission-year filters, known eligibility notices, form-based rule adjustments, passing-course choices, stable module assignments, and retention of modules/grades when programmes change. It verifies that shared modules count once in overall units/GPA, that separate programme totals are not added into an invented graduation target, and that Planner/header use the approved combined target. Incompatible degree grading systems disable the ordinary aggregate GPA; longer programme horizons remain available.
+
+Old backups without combination data still load. The actual exported plan blob is re-imported through the confirmation flow and restores selections, adjusted rules, assignments and targets. Invalid combination data is rejected before replacement. All offline tabs render without console errors.
+
 ## Safari checks
 
 Manually checked in Safari through a local HTTP preview:
@@ -66,6 +74,8 @@ Manually checked in Safari through a local HTTP preview:
 - Updated `planner-demo.png` captures the2024 CDE requirements with fictional DEMO codes.
 
 The course extension was also opened in Safari: CHS bucket → Statistics → confirmation → Requirements displayed16 course/choice groups with sources and eligibility notes. Fictional DEMO modules/grades remained intact. `compulsory-demo.png` records that view.
+
+The combination extension was checked in Safari using the existing fictional DEMO plan: added BBA Accountancy as a second-degree reference, Economics as a second major and Computer Science as a minor, then saved. GPA4.50,8completedunits and12plannedunits were retained; the unknown combined graduation total stayed explicit. The selected minor appeared in Minors. A fictional alternative-course rule was saved through Adjust rules, then Restore defaults returned the researched checklist. Reload preserved selections. `combination-demo.png` captures the final selectors with fictional grades; this demo selection does not assert programme admission or approval.
 
 Earlier Safari checks also exercised module addition, predicted grading and example-file import. See the first published commit for that snapshot; the current tests retain export/import coverage.
 

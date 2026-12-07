@@ -3351,6 +3351,29 @@
       "manualPrerequisite": true,
       "source": "https://api.nusmods.com/v2/2024-2025/modules/CS2103T.json"
     },
+    "CS2104": {
+      "t": "Programming Language Concepts",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "rawPrerequisite": "if undertaking an Undergraduate Degree then ( must have completed 1 of \"CS1020\"/\"CS1020E\"/\"CS2020\"/CS2030/CS2030S/CS2113/CS2113T at a grade of at least D )",
+      "rawPreclusion": "",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "or": [
+          "CS2020:D",
+          "CS1020:D",
+          "CS1020E:D",
+          "CS2030:D",
+          "CS2030S:D",
+          "CS2113:D",
+          "CS2113T:D"
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2024-2025/modules/CS2104.json"
+    },
     "CS2105": {
       "t": "Introduction to Computer Networks",
       "u": 4,
@@ -3422,6 +3445,29 @@
       },
       "manualPrerequisite": false,
       "source": "https://api.nusmods.com/v2/2024-2025/modules/CS2107.json"
+    },
+    "CS2108": {
+      "t": "Introduction to Media Computing",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "rawPrerequisite": "if undertaking an Undergraduate Degree then ( must have completed 1 of \"CS1020\"/\"CS1020E\"/\"CS2020\"/CS2040/CS2040C/CS2040S/YSC2229 at a grade of at least D )",
+      "rawPreclusion": "if undertaking an Undergraduate Degree then ( must not have completed \"CS3246\" at a grade of at least D )",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "or": [
+          "CS1020:D",
+          "CS1020E:D",
+          "CS2020:D",
+          "CS2040:D",
+          "CS2040S:D",
+          "CS2040C:D",
+          "YSC2229:D"
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2024-2025/modules/CS2108.json"
     },
     "CS2109S": {
       "t": "Introduction to AI and Machine Learning",
@@ -22081,6 +22127,27 @@
       "manualPrerequisite": true,
       "source": "https://api.nusmods.com/v2/2025-2026/modules/CS2103T.json"
     },
+    "CS2104": {
+      "t": "Programming Language Concepts",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "rawPrerequisite": "If undertaking an Undergraduate DegreeTHEN( must have completed 1 of CS2030/CS2030DE/CS2030S/CS2113/CS2113T at a grade of at least D)",
+      "rawPreclusion": "",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "or": [
+          "CS2030:D",
+          "CS2030S:D",
+          "CS2030DE:D",
+          "CS2113:D",
+          "CS2113T:D"
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2025-2026/modules/CS2104.json"
+    },
     "CS2105": {
       "t": "Introduction to Computer Networks",
       "u": 4,
@@ -22152,6 +22219,28 @@
       },
       "manualPrerequisite": false,
       "source": "https://api.nusmods.com/v2/2025-2026/modules/CS2107.json"
+    },
+    "CS2108": {
+      "t": "Introduction to Media Computing",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "rawPrerequisite": "If undertaking an Undergraduate DegreeTHEN( must have completed 1 of CS2040/CS2040C/CS2040DE/CS2040HS/CS2040S/YSC2229 at a grade of at least D)",
+      "rawPreclusion": "If undertaking an Undergraduate DegreeTHEN( must not have completed CS3246 at a grade of at least D)",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "or": [
+          "CS2040:D",
+          "CS2040S:D",
+          "CS2040C:D",
+          "CS2040DE:D",
+          "CS2040HS:D",
+          "YSC2229:D"
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2025-2026/modules/CS2108.json"
     },
     "CS2109S": {
       "t": "Introduction to AI and Machine Learning",
@@ -43510,6 +43599,28 @@
       "manualPrerequisite": true,
       "source": "https://api.nusmods.com/v2/2026-2027/modules/CS2103T.json"
     },
+    "CS2104": {
+      "t": "Programming Language Concepts",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "rawPrerequisite": "If undertaking an Undergraduate Degree THEN ( must have completed 1 of CS2030/CS2030DE/CS2030HS/CS2030S/CS2113/CS2113T at a grade of at least D)",
+      "rawPreclusion": "",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "or": [
+          "CS2030:D",
+          "CS2030S:D",
+          "CS2030DE:D",
+          "CS2030HS:D",
+          "CS2113:D",
+          "CS2113T:D"
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2026-2027/modules/CS2104.json"
+    },
     "CS2105": {
       "t": "Introduction to Computer Networks",
       "u": 4,
@@ -43582,6 +43693,40 @@
       },
       "manualPrerequisite": false,
       "source": "https://api.nusmods.com/v2/2026-2027/modules/CS2107.json"
+    },
+    "CS2108": {
+      "t": "Introduction to Media Computing",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "rawPrerequisite": "If undertaking an Undergraduate Degree THEN (( must have completed 1 of CS2040/CS2040C/CS2040DE/CS2040HS/CS2040S at a grade of at least D) AND ( must have completed 1 of MA1311/MA1508E/MA1513/MA1522/MA2001 at a grade of at least D))",
+      "rawPreclusion": "If undertaking an Undergraduate Degree THEN ( must not have completed CS3246 at a grade of at least D)",
+      "rawCorequisite": "",
+      "prereqTree": {
+        "and": [
+          {
+            "or": [
+              "CS2040:D",
+              "CS2040S:D",
+              "CS2040C:D",
+              "CS2040DE:D",
+              "CS2040HS:D"
+            ]
+          },
+          {
+            "or": [
+              "MA1522:D",
+              "MA2001:D",
+              "MA1513:D",
+              "MA1311:D",
+              "MA1508E:D"
+            ]
+          }
+        ]
+      },
+      "manualPrerequisite": false,
+      "source": "https://api.nusmods.com/v2/2026-2027/modules/CS2108.json"
     },
     "CS2109HS": {
       "t": "Introduction to AI and Machine Learning",
