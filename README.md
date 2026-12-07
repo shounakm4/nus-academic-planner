@@ -2,6 +2,8 @@
 
 A free, unofficial academic planner that runs in your browser. Choose your matriculation year, faculty and degree, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
 
+Start with [the usage walkthrough](#using-the-planner-step-by-step). For double degrees, second majors, minors or individual curriculum changes, see [unique degree combinations](#unique-degree-combinations-and-individual-requirements).
+
 ![Planner with fictional demo data](docs/planner-demo.png)
 
 ![CHS compulsory-course checklist with fictional demo grades](docs/compulsory-demo.png)
@@ -32,6 +34,20 @@ A free, unofficial academic planner that runs in your browser. Choose your matri
 3. Complete the setup screen. Everything except live timetable data works offline, including setup and JSON imports. Keep the HTML in a stable location and export backups.
 
 Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets are embedded. There are no remote fonts, libraries, analytics or login services. The JSON files in `config/` are editable copies, not files the app fetches on startup.
+
+## Using the planner step by step
+
+1. **Open the app.** Use the [hosted planner](https://shounakm4.github.io/nus-academic-planner/), or download the ZIP, extract it and double-click `index.html` as described above. Use the same browser and location each time to return to the same saved plan.
+2. **Choose your curriculum.** On the setup screen, enter your admission year: for AY2024/25, enter `2024`. Choose your faculty and degree/major. CHS students can use the combined **College of Humanities and Sciences (CHS)** bucket. Read the cohort notice; an unverified baseline needs checking against your own requirements. If your combination is not listed, follow the custom-degree instructions below.
+3. **Enter completed modules.** You can paste them into the setup box, one per line, or leave it empty and add them later. A fictional completed entry is `DEMO1000, 4, Y1S1, B+, UE`: code, units, semester, actual grade, category. Replace these values with your own; category IDs must exist in the chosen preset. A passed S/U result uses `S`, and a credit-only pass uses `CS`.
+4. **Enter future modules and create the plan.** A fictional planned entry is `DEMO2000, 4, Y2S1, UE`: code, units, semester, category. There is no grade field in this box. You can also leave it empty. Click **Create my plan**, then set your **Current semester** and actual S/U allowance in **Settings & Backup**.
+5. **Build your semester plan.** Open **Requirements**, read the compulsory choices and manual checks, then select an option and click **Add to plan**. In the module editor, check the semester, units and category before saving. Use **Planner → + add** for electives or other modules. Click an existing module to edit or move it. The app does not add your entire curriculum automatically.
+6. **Record results and review GPA.** For a completed module, open its editor, enter its actual grade and tick **Final result (completed)**. Use predicted grades for future modules. Only mark S/U when you have exercised it and are eligible. The GPA tab explains which results contribute; professional programmes can use a different grading system.
+7. **Review feasibility and requirements.** Run **Prereq Checker** for the semester when you intend to take a course. Resolve missing prerequisites and read any manual/unknown conditions and source links. In **Requirements**, review both course checklists and unit targets. A planned course is an assumed future pass; a green status does not establish official approval.
+8. **Add exchange and timetable details if needed.** Select exchange semesters in **Exchange & Internships** and record host mappings in module editors. Use **Timetable** with internet access to choose classes; it does not register you for courses in EduRec.
+9. **Save a portable backup.** Open **Settings & Backup → Export JSON** after setup and after substantial edits. To restore or move your plan, use **Import JSON**, inspect the replacement summary and confirm. Importing a plan replaces the active plan; it does not merge two plans. Browser saving is automatic when available, but it is not a cloud backup.
+
+For bulk entry outside the app, follow [the example-plan JSON instructions](#bulk-entry-with-json). For a different curriculum, follow the guide to [unique combinations](#unique-degree-combinations-and-individual-requirements).
 
 ## First-time setup
 
@@ -99,6 +115,33 @@ For a completed module, choose its actual grade and tick **Final result (complet
 Mark exchange modules in their editor, select credit-only grading, and enter the host course mapping. In **Exchange & Internships**, tick exchange semesters to exclude them from the NUS timetable. No semester is excluded by default. Add and edit internships in that tab.
 
 Changing degree in Settings retains your modules and grades. You see a confirmation before the change; categories absent from the new preset move to UE, and unavailable minor tags are removed. Review all category assignments and specialisation flags afterward. Reset returns to an empty plan and unset degree.
+
+## Unique degree combinations and individual requirements
+
+**The app selects one curriculum config at a time. Selecting two presets in succession does not combine them.** A built-in single-degree preset may be a useful starting point, but it does not automatically represent a double degree, second major, additional minor, NUS College/residential pathway, transfer, exemption or specialisation.
+
+| Your situation | What to do |
+| --- | --- |
+| One degree with a minor or second major | Start with your home-degree preset. Enter every module once. Use the **Minors** tab only if the chosen config contains the relevant minor; otherwise add its rules to a custom config or keep an external checklist. A second major is not added by choosing another degree in Settings. |
+| Double, concurrent or joint degree; different requirements for each award | Create one combined custom config with separately named requirement groups, using your approved programme rules. The app does not automatically combine graduation totals or calculate separate GPAs for each award. If you need separate views, keep separately named plan backups and import one at a time. |
+| NUSC, UTCP, RVRC, SPS, specialisation, transfer credits or exemptions | Start with the home-degree config and customise only the requirements that actually change. Record approved substitutions, credit treatment and unresolved conditions. Selecting a preset never awards exemption credit automatically. |
+| No matching preset, or a future/unverified cohort | Start from the closest applicable config or the blank template. Add only rules supported by your cohort documents or written faculty advice; keep unresolved requirements as manual checks. |
+
+### Make a custom config from your home degree
+
+1. **Back up first:** in **Settings & Backup**, click **Export JSON** and keep that plan file unchanged so you can return to it.
+2. **Export the starting rules:** select the appropriate home degree and admission year, then click **Export degree JSON**. This downloads `degree.json`, containing curriculum rules rather than your module/grade history. If no suitable preset exists, copy [config/template.json](config/template.json) instead.
+3. **Edit a copy in a text editor:** give it a new `id`, such as `my-combined-degree-2024`, and a descriptive `name`. Keep `schemaVersion: 1`. Use valid JSON: double quotes, no trailing commas and no JavaScript comments. The [field-by-field config guide](#writing-a-degree-config) explains the schema.
+4. **Describe the approved combination:** update `totalUnits`, `durationYears` and `gradingSystem` where applicable. Add categories and separately named `requirements` for the primary degree, additional major/degree and electives. Add compulsory choices under `requiredCourses`, minor slots under `minors`, and specialisation rules under `specialisations`. Add source links and put conditional or unsupported rules under `manualChecks` and `notes`. Populate `prereq` if you need prerequisite checks in your custom config: importing a custom degree uses its own prerequisite database, which can be sparse in an exported preset.
+5. **Import the rules:** open **Settings & Backup → Import custom degree JSON**, select your edited file, review **Use this degree?**, then click **Use degree**. At first launch, use **Or import a custom degree JSON** on the setup screen instead. Do not use **Import JSON** for a degree config; that control expects a complete plan backup.
+6. **Review retained modules:** switching curriculum keeps your modules and grades. Categories absent from the new config move to UE, and unavailable minor tags are cleared. Open affected modules and assign the intended categories/minors. Review your S/U allowance separately; a curriculum switch retains your previous allowance.
+7. **Check the result:** inspect **Requirements**, **Minors**, **Prereq Checker** and GPA. Compare the result with your approved curriculum and investigate differences. Export a fresh **plan JSON** backup; it includes the custom config and your entered data. Keep the edited degree file too, so you can maintain its rules.
+
+### Handle shared courses and double counting carefully
+
+Enter a course **once**, even when it is approved to satisfy more than one requirement. Each module has one primary category and contributes its units once to the plan/GPA. Code-based requirement rows or minor slots can reference that same entry, but the app does not enforce all institutional overlap limits, residency rules or competing allocations. Do not add programme totals together or duplicate modules to make progress bars pass. Use the approved combined graduation total and allocation, and record conditions the app cannot enforce under `manualChecks`.
+
+If you do not want to edit JSON, you can still use the home-degree preset for module planning, GPA where applicable, and timetable building. Keep a separate checklist for the additional requirements and treat the built-in Requirements tab as covering only the selected curriculum. For a reusable combination, you can open a GitHub issue or submit a PR with public official sources and cohort details; omit personal grades, plan backups and private correspondence.
 
 ## Offline prerequisite checks
 
