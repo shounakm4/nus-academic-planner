@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "template",
+  "name": "Custom degree (blank)",
+  "totalUnits": 160,
+  "categories": {
+    "CORE": "Programme core",
+    "UE": "Unrestricted elective"
+  },
+  "requirements": [],
+  "specialisations": {},
+  "minors": {},
+  "prereq": {},
+  "sources": [],
+  "notes": [],
+  "suDefaults": {
+    "total": 32,
+    "carryCap": 12
+  },
+  "_comments": {
+    "schemaVersion": "Must be 1. _comments is documentation data, because standard JSON does not allow comments.",
+    "id": "Unique lowercase preset identifier; change template to your degree/cohort.",
+    "name": "Display name, including cohort.",
+    "totalUnits": "Positive total graduation units.",
+    "categories": "Map category IDs to labels. Include UE. Modules select one category.",
+    "requirements": "Array of {id,name,group,units,categories:[],codes:[],constraints:[],overflowFrom:[]}. When codes are present, match listed codes and (if supplied) categories. Otherwise match categories. Empty both matches nothing.",
+    "constraints": "Each {categories:[],minLevel:0,minCount:0,maxCount:99,minNus:0} checks a subset. Omit optional fields. minNus counts non-exchange modules.",
+    "overflowFrom": "Requirement IDs whose units beyond their target count here. Only reference earlier requirements; do not chain overflow.",
+    "specialisations": "Map IDs to {name,codes:[],minCount:5,minNus:3}. Only modules explicitly marked spec count.",
+    "minors": "Map IDs to {name,host,slots:[{name,opts:[],prefixes:[]}],notes:[]}. Each module fills at most one slot per minor. Residency/double-counting require manual verification.",
+    "prereq": "Map module codes to {t:title,u:units,s:[1,2,3],pre:[[[codeA,codeB],[codeC]],[[codeD]]],warn:optional text}. Outer pre alternatives are OR; middle groups AND; inner codes OR. Empty pre means no listed prerequisites; empty s means unknown offerings.",
+    "sources": "Array of [label, https URL].",
+    "notes": "Degree notes displayed in Requirements.",
+    "suDefaults": "{total:32,carryCap:12}; examples only; verify your entitlement."
+  }
+}

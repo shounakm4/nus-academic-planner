@@ -1,0 +1,887 @@
+{
+  "schemaVersion": 1,
+  "id": "bais-ay2526",
+  "name": "BComp Business AI Systems \u00b7 AY2025/26 (example)",
+  "totalUnits": 160,
+  "categories": {
+    "GE-DL": "GE \u00b7 Digital Literacy",
+    "GE-CE": "GE \u00b7 Critique & Expression",
+    "GE-CC": "GE \u00b7 Cultures & Connections",
+    "GE-DA": "GE \u00b7 Data Literacy",
+    "GE-SS": "GE \u00b7 Singapore Studies",
+    "GE-CN": "GE \u00b7 Communities & Engagement",
+    "ETH": "Computing Ethics",
+    "ID": "Interdisciplinary (ID)",
+    "CD": "Cross-disciplinary (CD)",
+    "CORE": "Programme Core",
+    "IER": "Industry Experience (IER)",
+    "PE": "Programme Elective",
+    "UE": "Unrestricted Elective"
+  },
+  "requirements": [
+    {
+      "id": "GE-DL",
+      "name": "GE \u00b7 Digital Literacy",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-DL"
+      ],
+      "codes": []
+    },
+    {
+      "id": "GE-CE",
+      "name": "GE \u00b7 Critique & Expression",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-CE"
+      ],
+      "codes": []
+    },
+    {
+      "id": "GE-CC",
+      "name": "GE \u00b7 Cultures & Connections",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-CC"
+      ],
+      "codes": []
+    },
+    {
+      "id": "GE-DA",
+      "name": "GE \u00b7 Data Literacy",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-DA"
+      ],
+      "codes": []
+    },
+    {
+      "id": "GE-SS",
+      "name": "GE \u00b7 Singapore Studies",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-SS"
+      ],
+      "codes": []
+    },
+    {
+      "id": "GE-CN",
+      "name": "GE \u00b7 Communities & Engagement",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "GE-CN"
+      ],
+      "codes": []
+    },
+    {
+      "id": "ETH",
+      "name": "Computing Ethics",
+      "group": "Common Curriculum (40)",
+      "units": 4,
+      "categories": [
+        "ETH"
+      ],
+      "codes": []
+    },
+    {
+      "id": "idcd",
+      "name": "Interdisciplinary & Cross-disciplinary",
+      "group": "Common Curriculum (40)",
+      "units": 12,
+      "categories": [
+        "ID",
+        "CD"
+      ],
+      "codes": [],
+      "constraints": [
+        {
+          "categories": [
+            "ID"
+          ],
+          "minCount": 2
+        },
+        {
+          "categories": [
+            "CD"
+          ],
+          "maxCount": 1
+        }
+      ]
+    },
+    {
+      "id": "BT2102",
+      "name": "BT2102",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "BT2102"
+      ]
+    },
+    {
+      "id": "CS2030",
+      "name": "CS2030",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "CS2030"
+      ]
+    },
+    {
+      "id": "CS2040",
+      "name": "CS2040",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "CS2040"
+      ]
+    },
+    {
+      "id": "IS2101",
+      "name": "IS2101",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "IS2101"
+      ]
+    },
+    {
+      "id": "IS2108",
+      "name": "IS2108",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "IS2108"
+      ]
+    },
+    {
+      "id": "IS2109",
+      "name": "IS2109",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "IS2109"
+      ]
+    },
+    {
+      "id": "IS3103",
+      "name": "IS3103",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "IS3103"
+      ]
+    },
+    {
+      "id": "MA1521",
+      "name": "MA1521",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "MA1521"
+      ]
+    },
+    {
+      "id": "MA1522",
+      "name": "MA1522",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "MA1522"
+      ]
+    },
+    {
+      "id": "ST2334",
+      "name": "ST2334",
+      "group": "Programme Core (60)",
+      "units": 4,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "ST2334"
+      ]
+    },
+    {
+      "id": "IS4108",
+      "name": "IS4108",
+      "group": "Programme Core (60)",
+      "units": 8,
+      "categories": [
+        "CORE"
+      ],
+      "codes": [
+        "IS4108"
+      ]
+    },
+    {
+      "id": "ier",
+      "name": "Industry Experience Requirement",
+      "group": "Programme Core (60)",
+      "units": 12,
+      "categories": [
+        "IER"
+      ],
+      "codes": []
+    },
+    {
+      "id": "pe",
+      "name": "Programme electives",
+      "group": "Programme Electives (20)",
+      "units": 20,
+      "categories": [
+        "PE"
+      ],
+      "codes": [],
+      "constraints": [
+        {
+          "minCount": 5
+        },
+        {
+          "minLevel": 4,
+          "minCount": 3
+        }
+      ]
+    },
+    {
+      "id": "ue",
+      "name": "Unrestricted electives",
+      "group": "Unrestricted Electives (40)",
+      "units": 40,
+      "categories": [
+        "UE"
+      ],
+      "codes": [],
+      "overflowFrom": [
+        "idcd",
+        "pe"
+      ]
+    }
+  ],
+  "specialisations": {
+    "DPPM": {
+      "name": "Digital Product & Platform Management",
+      "codes": [
+        "IS3150",
+        "IS3240",
+        "IS4233",
+        "IS4236",
+        "IS4241",
+        "IS4243",
+        "IS4250",
+        "IS4261",
+        "IS4262"
+      ],
+      "minCount": 5,
+      "minNus": 3
+    }
+  },
+  "minors": {
+    "STAT": {
+      "name": "Minor in Statistics",
+      "host": "Dept of Data Science & Statistics (FoS)",
+      "slots": [
+        {
+          "name": "Level-1000",
+          "opts": [
+            "ST1131"
+          ]
+        },
+        {
+          "name": "Calculus",
+          "opts": [
+            "MA1521",
+            "MA2002",
+            "MA1312"
+          ]
+        },
+        {
+          "name": "Probability",
+          "opts": [
+            "ST2334",
+            "ST2131",
+            "MA2116"
+          ]
+        },
+        {
+          "name": "Statistics",
+          "opts": [
+            "ST2132",
+            "ST2137"
+          ]
+        },
+        {
+          "name": "Level-3000",
+          "opts": [
+            "ST3131"
+          ],
+          "prefixes": [
+            "ST32"
+          ]
+        }
+      ],
+      "notes": [
+        "Example rules only. Verify eligibility, residency, preclusions and double counting with the host faculty."
+      ]
+    },
+    "MOT": {
+      "name": "Minor in Management of Technology",
+      "host": "CDE \u00b7 ISEM",
+      "slots": [
+        {
+          "name": "Set 1 (a)",
+          "opts": [
+            "MKT1705X",
+            "BSP1702X",
+            "DAO2703"
+          ]
+        },
+        {
+          "name": "Set 1 (b)",
+          "opts": [
+            "MKT1705X",
+            "BSP1702X",
+            "DAO2703"
+          ]
+        },
+        {
+          "name": "Set 2 (a)",
+          "opts": [
+            "IE3105",
+            "IE3250",
+            "IE4242",
+            "PF3208"
+          ]
+        },
+        {
+          "name": "Set 2 (b)",
+          "opts": [
+            "IE3105",
+            "IE3250",
+            "IE4242",
+            "PF3208"
+          ]
+        },
+        {
+          "name": "Set 2 (c)",
+          "opts": [
+            "IE3105",
+            "IE3250",
+            "IE4242",
+            "PF3208"
+          ]
+        }
+      ],
+      "notes": [
+        "Example rules only. Verify eligibility, residency, preclusions and double counting with the host faculty."
+      ]
+    }
+  },
+  "prereq": {
+    "IS2109": {
+      "t": "AI and Machine Learning Techniques I",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "MA1521"
+          ],
+          [
+            "CS1010A",
+            "CS1010",
+            "CS1010S",
+            "CS1010X",
+            "CS1101S"
+          ],
+          [
+            "MA1311",
+            "MA1522"
+          ],
+          [
+            "ST2334"
+          ]
+        ]
+      ]
+    },
+    "IS3103": {
+      "t": "Digital Transformation and Leadership Communication",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": [
+        [
+          [
+            "IS1108"
+          ],
+          [
+            "IS2101",
+            "CS2101",
+            "ES2002",
+            "UWC2101"
+          ]
+        ]
+      ]
+    },
+    "IS4108": {
+      "t": "AI Solutioning Capstone Project",
+      "u": 8,
+      "s": [
+        1,
+        2
+      ],
+      "pre": [
+        [
+          [
+            "IS3103"
+          ],
+          [
+            "IS2108"
+          ],
+          [
+            "IS2109"
+          ]
+        ]
+      ]
+    },
+    "IS3150": {
+      "t": "Digital Media Marketing",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "IS2101",
+            "ES1601",
+            "ES2002"
+          ]
+        ]
+      ]
+    },
+    "IS3240": {
+      "t": "Digital Platform Strategy and Architecture",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "pre": [
+        [
+          [
+            "IS1103",
+            "IS1108"
+          ],
+          [
+            "BT2102"
+          ]
+        ]
+      ]
+    },
+    "IS4233": {
+      "t": "Legal Aspects of Information Technology",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "IS3103"
+          ]
+        ],
+        [
+          [
+            "IS1108"
+          ],
+          [
+            "IS2218",
+            "IS2238"
+          ]
+        ]
+      ]
+    },
+    "IS4236": {
+      "t": "Cloud Services and Infrastructure Management",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "BT3103",
+            "IS2108",
+            "IS3106"
+          ],
+          [
+            "IS3103"
+          ]
+        ]
+      ]
+    },
+    "IS4241": {
+      "t": "Social Media Network Analysis",
+      "u": 4,
+      "s": [],
+      "pre": [
+        [
+          [
+            "CS1010A",
+            "CS1010",
+            "CS1010S",
+            "CS1101S"
+          ],
+          [
+            "IS1103",
+            "IS1108",
+            "BT1101",
+            "ST1131",
+            "DSA1101",
+            "DSE1101",
+            "EC2303"
+          ]
+        ],
+        [
+          [
+            "DAO2702"
+          ],
+          [
+            "IT3010"
+          ]
+        ]
+      ]
+    },
+    "IS4243": {
+      "t": "Digital Transformation Consulting",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "IS3103"
+          ]
+        ]
+      ]
+    },
+    "IS4250": {
+      "t": "IT-enabled Healthcare Solutioning",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "pre": [
+        [
+          [
+            "IS1103",
+            "IS1108"
+          ]
+        ]
+      ]
+    },
+    "IS4261": {
+      "t": "Designing AI-driven Business Innovations",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "BT3103",
+            "IS2108",
+            "IS3106"
+          ],
+          [
+            "IS3103"
+          ]
+        ]
+      ]
+    },
+    "IS4262": {
+      "t": "Digital Product Management",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "BT3103",
+            "IS3106"
+          ]
+        ]
+      ]
+    },
+    "CP3880": {
+      "t": "Advanced Technology Attachment Programme (ATAP)",
+      "u": 12,
+      "s": [
+        1,
+        2,
+        3
+      ],
+      "pre": [
+        [
+          [
+            "IS2101",
+            "CS2101",
+            "ES1601",
+            "ES2002"
+          ],
+          [
+            "BT3103",
+            "CS2103",
+            "CS2103T",
+            "CS2113",
+            "CS2113T",
+            "IS2108",
+            "IS3106"
+          ]
+        ]
+      ]
+    },
+    "IS4010": {
+      "t": "Digital Transformation Leadership Programme (DTLP)",
+      "u": 12,
+      "s": [
+        1,
+        2,
+        3
+      ],
+      "pre": [
+        [
+          [
+            "IS3103"
+          ],
+          [
+            "BT3103",
+            "IS2108",
+            "IS3106"
+          ]
+        ]
+      ]
+    },
+    "ST1131": {
+      "t": "Introduction to Statistics and Statistical Computing",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "ST2132": {
+      "t": "Mathematical Statistics",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": [
+        [
+          [
+            "ST2334",
+            "ST2131",
+            "MA2116"
+          ]
+        ]
+      ]
+    },
+    "ST2137": {
+      "t": "Statistical Computing and Programming",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": [
+        [
+          [
+            "ST1131",
+            "ST2334",
+            "ST2131",
+            "MA2116"
+          ]
+        ]
+      ]
+    },
+    "ST3131": {
+      "t": "Regression Analysis",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": [
+        [
+          [
+            "ST2334",
+            "ST2131",
+            "MA2116"
+          ]
+        ]
+      ]
+    },
+    "IS1128": {
+      "t": "IT, Management and Organisation",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "IS2238": {
+      "t": "Economics of IT and AI",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "LAC1201": {
+      "t": "Chinese 1",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "DAO2703": {
+      "t": "Operations and Technology Management",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "MKT1705X": {
+      "t": "Principles of Marketing",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "BSP1702X": {
+      "t": "Legal Environment of Business",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    },
+    "IE3105": {
+      "t": "Fundamentals of Systems Engineering and Architecture",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "pre": []
+    },
+    "IE4242": {
+      "t": "Cost Analysis and Management",
+      "u": 4,
+      "s": [
+        2
+      ],
+      "pre": []
+    },
+    "PF3208": {
+      "t": "Project Leadership",
+      "u": 4,
+      "s": [
+        1
+      ],
+      "pre": []
+    },
+    "IE3250": {
+      "t": "Human Factors Engineering",
+      "u": 4,
+      "s": [],
+      "pre": []
+    },
+    "ACC1701X": {
+      "t": "Accounting for Decision Makers",
+      "u": 4,
+      "s": [
+        1,
+        2
+      ],
+      "pre": []
+    }
+  },
+  "sources": [
+    [
+      "BAIS Cohort 2025/26 requirements (SoC)",
+      "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-25-26"
+    ],
+    [
+      "Minor in Statistics (DSDS, updated Jul 2026)",
+      "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+    ],
+    [
+      "Minor in Management of Technology (CDE ISEM)",
+      "https://cde.nus.edu.sg/isem/undergraduate/minors/minor-in-management-of-technology"
+    ],
+    [
+      "NUS minor programme rules (Registrar)",
+      "https://nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes"
+    ],
+    [
+      "Module prerequisites / offerings: NUSMods AY2026/27",
+      "https://nusmods.com"
+    ]
+  ],
+  "notes": [
+    "Transcribed from the supplied planner; not independently certified. Verify all rules for your cohort.",
+    "Alternative IER routes, exemptions, preclusions and detailed double counting require manual verification."
+  ],
+  "suDefaults": {
+    "total": 32,
+    "carryCap": 12
+  }
+}

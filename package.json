@@ -1,0 +1,15 @@
+{
+  "name": "nus-academic-planner",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Offline browser academic planner with configurable degree presets",
+  "scripts": {
+    "test": "node tests/check.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "29.1.1"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

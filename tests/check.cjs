@@ -1,0 +1,47 @@
+const {JSDOM,VirtualConsole}=require('jsdom');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+let checks=0;
+function check(name,fn){fn();checks++;console.log('PASS '+name);}
+(async()=>{
+const errors=[];const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e));
+const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'dangerously',url:'https://planner.test/',virtualConsole:vc,beforeParse(w){w.scrollTo=()=>{};w.fetch=async()=>{throw new Error('offline')};w.AbortSignal=AbortSignal;}});
+const w=dom.window,e=s=>w.eval(s),$=s=>w.document.querySelector(s);
+const fill=(s,v)=>{$(s).value=v;};const click=s=>$(s).click();
+check('blank first launch, generic isolated storage',()=>{assert.equal(e('ST.degree'),null);assert.equal(e('ST.mods.length'),0);assert.equal(e('KEY'),'nus-acad-planner-v1');assert.match($('h2').textContent,/yours/);});
+check('embedded presets match JSON files and validate',()=>{for(const id of ['bais-ay2526','template']){const raw=fs.readFileSync(path.join(root,'config',id+'.json'),'utf8');assert.equal(JSON.stringify(e(`validateConfig(CONFIG.presets[${JSON.stringify(id)}])`)),JSON.stringify(JSON.parse(raw)));}});
+check('setup validation leaves state untouched',()=>{click('#setup-start');assert.match($('#setup-error').textContent,/Choose a degree/);assert.equal(e('ST.setupComplete'),false);});
+check('setup completed and planned modules',()=>{fill('#setup-year','2025');fill('#setup-degree','bais-ay2526');fill('#setup-done','DEMO1000, 4, Y1S1, B+, UE\nDEMO1001, 4, Y1S1, A+, UE');fill('#setup-plan','IS2109, 4, Y2S2, CORE');click('#setup-start');assert.equal(e('ST.setupComplete'),true);assert.equal(e('ST.mods.length'),3);assert.equal(e('gpaCalc(ST,"current").gpa'),4.5);});
+check('adding module with final grade through editor',()=>{click('#addcur');fill('#f-code','DEMO1002');fill('#f-title','Demo completed module');fill('#f-grade','C');$('#f-final').checked=true;click('#modal-foot .primary');assert.equal(e('ST.mods.length'),4);assert.equal(e('gpaCalc(ST,"current").gpa'),11/3);});
+check('invalid edit leaves old module untouched',()=>{e('editModule(ST.mods[0].id)');fill('#f-units','-1');click('#modal-foot .primary');assert.equal(e('ST.mods[0].units'),4);e('closeModal()');});
+check('failed modules affect GPA but do not earn degree units',()=>{e('ST.mods.push(M({code:"DEMO1003",title:"Failed demo",sem:"Y1S1",cat:"UE",final:true,grade:"F"}))');assert.equal(e('takenUnits(ST)'),12);assert.equal(e('gpaCalc(ST,"current").gpa'),2.75);});
+check('S/U and credit-only modules excluded from GPA',()=>{const before=e('gpaCalc(ST,"current").gpa');e('ST.mods.push(M({code:"DEMO1004",title:"Credit demo",sem:"Y1S1",cat:"UE",final:true,grade:"S",su:true,suable:true}),M({code:"DEMO1005",title:"Pass demo",sem:"Y1S1",cat:"UE",final:true,grade:"CS",grading:"CSU"}))');assert.equal(e('gpaCalc(ST,"current").gpa'),before);});
+check('BAIS requirements and no core-to-UE double count',()=>{click('[data-tab=req]');assert.match($('#view').textContent,/Common Curriculum/);assert.match($('#view').textContent,/IS2109/);const r=e('requirements(ST)');assert.equal(r.find(x=>x.n==='IS2109').pl,4);assert.equal(r.find(x=>x.n==='Unrestricted electives').pl,20);});
+check('all offline tabs render without errors',()=>{for(const t of ['gpa','plan','req','minor','exch','pre','set']){click(`[data-tab=${t}]`);assert.ok($('#view').textContent.length>20);}});
+check('JSON round-trip preserves all data',()=>{const raw=e('JSON.stringify(ST)');assert.equal(JSON.stringify(e(`validateState(JSON.parse(${JSON.stringify(raw)}))`)),raw);});
+let exported;
+w.URL.createObjectURL=blob=>{exported=blob;return 'blob:demo';};w.URL.revokeObjectURL=()=>{};w.HTMLAnchorElement.prototype.click=()=>{};
+check('export button downloads a plan blob',()=>{click('#b-bk');assert.equal(exported.type,'application/json');});
+const raw=await new Promise((resolve,reject)=>{const r=new w.FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsText(exported);});assert.equal(raw,e('JSON.stringify(ST,null,2)'));await e(`importPlan({size:100,text:async()=>${JSON.stringify(raw)}})`);click('#modal-foot .primary');
+check('Import confirmation round-trips same state',()=>assert.equal(e('JSON.stringify(ST)'),JSON.stringify(JSON.parse(raw))));
+check('malformed backups rejected with friendly errors',()=>{for(const expr of ['({v:99})','({...ST,mods:[{code:"X"}]})','({...ST,tt:{Y1S1:{mods:{DEMO1000:{cls:{},color:"bad",hidden:false}}}}})','({...ST,matricYear:2025.5})'])assert.throws(()=>e(`validateState(${expr})`));});
+await e('importPlan({size:10,text:async()=>"{bad"})');
+check('invalid import preserves active plan',()=>{assert.equal(e('JSON.stringify(ST)'),JSON.stringify(JSON.parse(raw)));assert.match($('#modal-title').textContent,/check your file/);e('closeModal()');});
+check('custom degree validates and supports different targets',()=>{e('ST.customDegree=clone(CONFIG.presets.template);ST.customDegree.id="demo-degree";ST.customDegree.totalUnits=120;ST.degree="demo-degree";ST.mods=[];activateConfig();validateState(ST);render()');assert.equal(e('DEGREE.totalUnits'),120);assert.match($('#stats').textContent,/120/);});
+check('exchange exclusion is configurable including all semesters',()=>{e('ST.exchangeSems=["Y1S2"];');assert.ok(!e('ttSems().map(s=>s.id)').includes('Y1S2'));assert.ok(e('ttSems().map(s=>s.id)').includes('Y3S2'));e('ST.exchangeSems=SEMS.filter(s=>s.type!==3).map(s=>s.id)');click('[data-tab=tt]');assert.match($('#view').textContent,/All regular semesters/);});
+e('ST.exchangeSems=[];TTC.ay={};');click('[data-tab=tt]');await new Promise(r=>setTimeout(r,25));
+check('offline timetable shows an actionable error',()=>assert.match($('#tt-msg').textContent,/Check your internet/));
+// mock published years and module data to test future-AY fallback and share links deterministically
+w.fetch=async url=>({ok:true,json:async()=>url.endsWith('moduleList.json')?(url.includes('2026-2027')?[{moduleCode:'CS1010',title:'Demo',semesters:[1,2]}]:[]):{moduleCode:'CS1010',title:'Demo timetable',moduleCredit:'4',semesterData:[1,2].map(semester=>({semester,timetable:[{classNo:'01',lessonType:'Lecture',day:'Monday',startTime:'1000',endTime:'1200',venue:'Demo',weeks:[1,2]}]}))}});
+e('ST.matricYear=2028;TTC.list={};TTC.ay={};TT_SEM="Y1S1";');await e('ttAdd(["CS1010"])');
+check('future AY fallback and NUSMods share export',()=>{assert.equal(e('TTC.ay.Y1S1'),'2026-2027');assert.match(e('ttShareURL()'),/sem-1\/share\?CS1010=LEC:01/);});
+const link=e('ttShareURL()');e('ST.tt.Y1S1.mods={}');await e(`ttImport(${JSON.stringify(link)})`);
+check('NUSMods share-link import restores classes',()=>{assert.equal(e('ST.tt.Y1S1.mods.CS1010.cls.Lecture'),'01');e('validateState(ST)');});
+await e('ttImport("https://example.com/timetable/sem-1/share?CS1010=LEC:01")');
+check('unrelated share links rejected',()=>assert.match($('#tt-msg').textContent,/Use a https/));
+check('example plan has the full valid schema',()=>{const example=JSON.parse(fs.readFileSync(path.join(root,'examples/my-plan.example.json'),'utf8'));assert.equal(JSON.stringify(e(`validateState(${JSON.stringify(example)})`)),JSON.stringify(example));});
+const fileErrors=[];const fileVC=new VirtualConsole();fileVC.on('jsdomError',x=>fileErrors.push(x));const fileDom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'),{runScripts:'dangerously',url:'file://'+path.join(root,'index.html'),virtualConsole:fileVC});
+check('direct-file boot with unavailable storage remains usable',()=>{assert.match(fileDom.window.document.querySelector('h2').textContent,/yours/);assert.equal(fileDom.window.eval('ST.degree'),null);assert.deepEqual(fileErrors,[]);});fileDom.window.close();
+check('no runtime console errors',()=>assert.deepEqual(errors,[]));
+dom.window.close();console.log(`${checks} checks passed.`);
+})().catch(e=>{console.error(e);process.exitCode=1;});

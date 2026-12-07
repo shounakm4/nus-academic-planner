@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NUS Academic Planner</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e6e8ef;--acc:#4f46e5;--acc2:#eef0ff;--good:#059669;--goodb:#e7f8f1;--bad:#dc2626;--badb:#fdecec;--warn:#b45309;--warnb:#fff6e5;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#9aa1ad;--line:#272b35;--acc:#8b85ff;--acc2:#23233d;--good:#34d399;--goodb:#10291f;--bad:#f87171;--badb:#2f1717;--warn:#fbbf24;--warnb:#2c2412;--sh:none}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1280px;margin:auto;padding:14px 24px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand b{font-size:18px;letter-spacing:-.01em}.brand div{color:var(--mut);font-size:12px}
+#stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:108px;box-shadow:var(--sh)}.stat span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}.stat b{font-size:20px;font-variant-numeric:tabular-nums}.stat small{color:var(--mut);font-weight:400;font-size:12px}.accent{color:var(--acc)}
+nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto}.tab{border:0;background:none;color:var(--mut);padding:10px 14px;font:inherit;font-weight:500;cursor:pointer;border-bottom:2px solid transparent}.tab.on{color:var(--ink);border-color:var(--acc)}.tab:hover{color:var(--ink)}
+main{max-width:1280px;margin:auto;padding:20px 24px 60px}h2{font-size:20px;margin:8px 0 4px;letter-spacing:-.01em}h3{font-size:15px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2>.card{margin:14px 0 0}@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.big .num{font-size:44px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:4px 0}.big .lbl{font-weight:600}.hl{background:linear-gradient(135deg,var(--acc2),var(--card))}
+.delta{font-size:15px;font-weight:600;margin-left:10px;vertical-align:middle}.up{color:var(--good)}.down{color:var(--bad)}
+.muted{color:var(--mut)}.small{font-size:12.5px}.row{display:flex;align-items:center}.between{justify-content:space-between}.gap{gap:10px}.wrap{flex-wrap:wrap}.mt{margin-top:12px}.right{float:right}
+.tbl{width:100%;border-collapse:collapse}.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}.tbl td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border-bottom:0}.tbl.compact td{padding:6px 8px}.tbl tr.final{background:color-mix(in srgb,var(--goodb) 50%,transparent)}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}select:disabled{opacity:.45}textarea{width:100%;margin-top:8px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid color-mix(in srgb,var(--acc) 40%,transparent);border-color:var(--acc)}
+.btn{font:inherit;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:var(--acc)}.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.danger{color:var(--bad)}.btn.sm{padding:4px 10px;font-size:12.5px}.btn:disabled{opacity:.4;cursor:default}.btn.left{margin-right:auto}
+.icon{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px;padding:4px}.icon:hover{color:var(--bad)}
+.gradebtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;font:inherit;font-weight:600;cursor:pointer}.gradebtn:hover{border-color:var(--warn)}
+.b{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:600}.b.g{background:var(--acc2);color:var(--acc)}.b.c{background:var(--goodb);color:var(--good)}.b.x{background:var(--warnb);color:var(--warn)}.pill{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);font-weight:600}
+.chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.whatif{display:block;font-size:11.5px;margin-top:2px}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:500}.switch input{display:none}.switch span{width:36px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:.2s}.switch span:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}.switch input:checked+span{background:var(--good)}.switch input:checked+span:after{left:18px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.chart{width:100%;height:auto}.chart .gl{stroke:var(--line)}.chart .ax{fill:var(--mut);font-size:10px}.chart .ax.c{text-anchor:middle}.chart .ln{fill:none;stroke:var(--acc);stroke-width:2.5}.chart .dt{fill:var(--acc)}.chart .dp{fill:var(--card);stroke:var(--acc);stroke-width:2}.chart .vl{fill:var(--ink);font-size:11px;text-anchor:middle;font-weight:600}
+details{border-top:1px solid var(--line);padding:8px 0}details:first-child{border-top:0}summary{cursor:pointer;padding:4px 0}summary .right{font-size:12.5px;color:var(--mut)}summary .right b{color:var(--ink)}
+.form{display:flex;flex-direction:column;gap:10px}.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut);font-weight:500}.form label.chk{flex-direction:row;color:var(--ink)}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form.inline{flex-direction:row;align-items:flex-end;flex-wrap:wrap}.form input,.form select{color:var(--ink)}
+#modal{position:fixed;inset:0;background:rgba(10,12,20,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}#modal.open{display:flex}.mbox{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--line)}.mbox h3{padding:18px 20px 0;margin:0}#modal-body{padding:12px 20px}#modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px}
+.saved{position:fixed;bottom:18px;right:18px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:12.5px;opacity:0;transition:.3s;pointer-events:none}.saved.show{opacity:.92}.saved.warn{background:var(--warn)}
+.years{display:flex;flex-direction:column;gap:14px;margin-top:10px}.year{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--sh)}.yh{font-weight:700;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:0 4px 8px}
+.semrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.sem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}.sem.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc2)}.sem.past{opacity:.82}.sem.ex{background:linear-gradient(180deg,var(--warnb),var(--bg))}.sh{display:flex;justify-content:space-between}.sh span{font-weight:600;color:var(--mut)}
+.chip{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:9px;padding:7px 9px;margin-top:7px;cursor:pointer;transition:.15s}.chip:hover{transform:translateY(-1px);box-shadow:var(--sh)}.chip.err{border-color:var(--bad);background:var(--badb)}.chip .ct{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.tags i{font-style:normal;font-size:10px;padding:1px 6px;border-radius:5px;background:var(--bg);color:var(--mut);font-weight:600}.tags .t-d{background:var(--acc2);color:var(--acc)}.tags .t-m{background:#f3e8ff;color:#7e22ce}.tags .t-x{background:var(--warnb);color:var(--warn)}.tags .t-g{background:var(--goodb);color:var(--good)}.tags .t-e{background:var(--badb);color:var(--bad)}
+.c-CORE{--c:#4f46e5}.c-PE{--c:#0ea5e9}.c-UE{--c:#a855f7}.c-GE{--c:#10b981}.c-ID{--c:#f59e0b}.c-CD{--c:#f97316}.c-IER{--c:#ef4444}.c-ETH{--c:#14b8a6}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}.legend i{font-style:normal;border-left:4px solid var(--c);padding-left:6px;color:var(--mut)}
+.add{width:100%;margin-top:8px;border:1px dashed var(--line);background:none;color:var(--mut);border-radius:8px;padding:5px;cursor:pointer;font:inherit;font-size:12px}.add:hover{border-color:var(--acc);color:var(--acc)}
+.intern{margin-top:7px;font-size:12px;background:var(--warnb);color:var(--warn);border-radius:8px;padding:5px 8px;font-weight:600}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;display:flex;min-width:90px;border:1px solid var(--line)}.bar.big{height:14px;margin-top:10px}.bar .bt{background:var(--good)}.bar .bp{background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.st{font-size:11.5px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap}.st.done{background:var(--goodb);color:var(--good)}.st.track{background:var(--acc2);color:var(--acc)}.st.gap{background:var(--badb);color:var(--bad)}.st.idle{background:var(--bg);color:var(--mut);border:1px solid var(--line)}
+.tbl.req td:nth-child(2){width:150px}.note ul,.minor ul{padding-left:18px;margin:8px 0}.rec{border-left:4px solid var(--acc)}.kv{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.matrix td.ok{color:var(--good);font-weight:700;text-align:center}.matrix td.no{color:var(--bad);text-align:center;opacity:.7}.matrix th{text-align:center}.matrix th:first-child{text-align:left}
+.result{padding:12px;border-radius:10px;background:var(--bg)}.result.okb{background:var(--goodb)}.result.nob{background:var(--badb)}
+.utr{width:100%}.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.intern-card{margin:0}
+a{color:var(--acc)}
+.tt-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.tt-ctl label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);font-weight:500}
+.tt-wrap{overflow-x:auto;margin-top:14px}.tt{min-width:780px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:var(--sh)}
+.tt-row{display:flex;border-bottom:1px solid var(--line)}.tt-row:last-child{border-bottom:0}
+.tt-dl{width:54px;flex:none;font-weight:700;font-size:12px;color:var(--mut);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
+.tt-hours{position:relative;flex:1;height:24px}.tt-hours span{position:absolute;top:5px;font-size:10.5px;color:var(--mut);padding-left:3px;font-variant-numeric:tabular-nums}
+.tt-track{position:relative;flex:1;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px);background-size:calc(100% / var(--hrs)) 100%}
+.lsn{position:absolute;height:56px;border-radius:7px;padding:3px 6px;font-size:10.5px;line-height:1.28;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--c) 20%,var(--card));border-left:3px solid var(--c);color:var(--ink);transition:box-shadow .12s,opacity .12s;white-space:nowrap;text-overflow:ellipsis}
+.lsn b{display:block;font-size:11.5px}.lsn i{font-style:normal;color:var(--mut)}.lsn:hover{box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:3}
+.lsn.ghost{background:color-mix(in srgb,var(--c) 6%,var(--card));border:1.5px dashed var(--c);z-index:2}.lsn.ghost:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
+.lsn.sel{box-shadow:0 0 0 2px var(--c);z-index:2}.lsn.clash{outline:2px solid var(--bad);outline-offset:-1px}.lsn.dim{opacity:.3}
+.sw{width:16px;height:16px;border-radius:5px;background:var(--c);display:inline-block;cursor:pointer;border:0;vertical-align:middle}
+.tt-list td{vertical-align:middle}.tt-list .hidden{opacity:.45}
+</style></head><body>
+<header><div class="hwrap"><div class="top"><div class="brand"><b>Academic Planner</b><div><span id="degree-name"></span> · <span id="cursem"></span></div></div><div id="stats"></div></div>
+<nav><button class="tab" data-tab="gpa">GPA Dashboard</button><button class="tab" data-tab="plan">Planner</button><button class="tab" data-tab="req">Requirements</button><button class="tab" data-tab="minor">Minors</button><button class="tab" data-tab="exch">Exchange & Internships</button><button class="tab" data-tab="pre">Prereq Checker</button><button class="tab" data-tab="tt">Timetable</button><button class="tab" data-tab="set">Settings & Backup</button></nav></div></header>
+<main id="view"></main>
+<div id="modal"><div class="mbox"><h3 id="modal-title"></h3><div id="modal-body"></div><div id="modal-foot"></div></div></div>
+<div id="saved" class="saved"></div>
+<script>
+/* ===== DEGREE CONFIGURATION: embedded for file:// and offline use ===== */
+const CONFIG = {
+  "presets": {
+    "bais-ay2526": {
+      "schemaVersion": 1,
+      "id": "bais-ay2526",
+      "name": "BComp Business AI Systems \u00b7 AY2025/26 (example)",
+      "totalUnits": 160,
+      "categories": {
+        "GE-DL": "GE \u00b7 Digital Literacy",
+        "GE-CE": "GE \u00b7 Critique & Expression",
+        "GE-CC": "GE \u00b7 Cultures & Connections",
+        "GE-DA": "GE \u00b7 Data Literacy",
+        "GE-SS": "GE \u00b7 Singapore Studies",
+        "GE-CN": "GE \u00b7 Communities & Engagement",
+        "ETH": "Computing Ethics",
+        "ID": "Interdisciplinary (ID)",
+        "CD": "Cross-disciplinary (CD)",
+        "CORE": "Programme Core",
+        "IER": "Industry Experience (IER)",
+        "PE": "Programme Elective",
+        "UE": "Unrestricted Elective"
+      },
+      "requirements": [
+        {
+          "id": "GE-DL",
+          "name": "GE \u00b7 Digital Literacy",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-DL"
+          ],
+          "codes": []
+        },
+        {
+          "id": "GE-CE",
+          "name": "GE \u00b7 Critique & Expression",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-CE"
+          ],
+          "codes": []
+        },
+        {
+          "id": "GE-CC",
+          "name": "GE \u00b7 Cultures & Connections",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-CC"
+          ],
+          "codes": []
+        },
+        {
+          "id": "GE-DA",
+          "name": "GE \u00b7 Data Literacy",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-DA"
+          ],
+          "codes": []
+        },
+        {
+          "id": "GE-SS",
+          "name": "GE \u00b7 Singapore Studies",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-SS"
+          ],
+          "codes": []
+        },
+        {
+          "id": "GE-CN",
+          "name": "GE \u00b7 Communities & Engagement",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "GE-CN"
+          ],
+          "codes": []
+        },
+        {
+          "id": "ETH",
+          "name": "Computing Ethics",
+          "group": "Common Curriculum (40)",
+          "units": 4,
+          "categories": [
+            "ETH"
+          ],
+          "codes": []
+        },
+        {
+          "id": "idcd",
+          "name": "Interdisciplinary & Cross-disciplinary",
+          "group": "Common Curriculum (40)",
+          "units": 12,
+          "categories": [
+            "ID",
+            "CD"
+          ],
+          "codes": [],
+          "constraints": [
+            {
+              "categories": [
+                "ID"
+              ],
+              "minCount": 2
+            },
+            {
+              "categories": [
+                "CD"
+              ],
+              "maxCount": 1
+            }
+          ]
+        },
+        {
+          "id": "BT2102",
+          "name": "BT2102",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "BT2102"
+          ]
+        },
+        {
+          "id": "CS2030",
+          "name": "CS2030",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "CS2030"
+          ]
+        },
+        {
+          "id": "CS2040",
+          "name": "CS2040",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "CS2040"
+          ]
+        },
+        {
+          "id": "IS2101",
+          "name": "IS2101",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "IS2101"
+          ]
+        },
+        {
+          "id": "IS2108",
+          "name": "IS2108",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "IS2108"
+          ]
+        },
+        {
+          "id": "IS2109",
+          "name": "IS2109",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "IS2109"
+          ]
+        },
+        {
+          "id": "IS3103",
+          "name": "IS3103",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "IS3103"
+          ]
+        },
+        {
+          "id": "MA1521",
+          "name": "MA1521",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "MA1521"
+          ]
+        },
+        {
+          "id": "MA1522",
+          "name": "MA1522",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "MA1522"
+          ]
+        },
+        {
+          "id": "ST2334",
+          "name": "ST2334",
+          "group": "Programme Core (60)",
+          "units": 4,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "ST2334"
+          ]
+        },
+        {
+          "id": "IS4108",
+          "name": "IS4108",
+          "group": "Programme Core (60)",
+          "units": 8,
+          "categories": [
+            "CORE"
+          ],
+          "codes": [
+            "IS4108"
+          ]
+        },
+        {
+          "id": "ier",
+          "name": "Industry Experience Requirement",
+          "group": "Programme Core (60)",
+          "units": 12,
+          "categories": [
+            "IER"
+          ],
+          "codes": []
+        },
+        {
+          "id": "pe",
+          "name": "Programme electives",
+          "group": "Programme Electives (20)",
+          "units": 20,
+          "categories": [
+            "PE"
+          ],
+          "codes": [],
+          "constraints": [
+            {
+              "minCount": 5
+            },
+            {
+              "minLevel": 4,
+              "minCount": 3
+            }
+          ]
+        },
+        {
+          "id": "ue",
+          "name": "Unrestricted electives",
+          "group": "Unrestricted Electives (40)",
+          "units": 40,
+          "categories": [
+            "UE"
+          ],
+          "codes": [],
+          "overflowFrom": [
+            "idcd",
+            "pe"
+          ]
+        }
+      ],
+      "specialisations": {
+        "DPPM": {
+          "name": "Digital Product & Platform Management",
+          "codes": [
+            "IS3150",
+            "IS3240",
+            "IS4233",
+            "IS4236",
+            "IS4241",
+            "IS4243",
+            "IS4250",
+            "IS4261",
+            "IS4262"
+          ],
+          "minCount": 5,
+          "minNus": 3
+        }
+      },
+      "minors": {
+        "STAT": {
+          "name": "Minor in Statistics",
+          "host": "Dept of Data Science & Statistics (FoS)",
+          "slots": [
+            {
+              "name": "Level-1000",
+              "opts": [
+                "ST1131"
+              ]
+            },
+            {
+              "name": "Calculus",
+              "opts": [
+                "MA1521",
+                "MA2002",
+                "MA1312"
+              ]
+            },
+            {
+              "name": "Probability",
+              "opts": [
+                "ST2334",
+                "ST2131",
+                "MA2116"
+              ]
+            },
+            {
+              "name": "Statistics",
+              "opts": [
+                "ST2132",
+                "ST2137"
+              ]
+            },
+            {
+              "name": "Level-3000",
+              "opts": [
+                "ST3131"
+              ],
+              "prefixes": [
+                "ST32"
+              ]
+            }
+          ],
+          "notes": [
+            "Example rules only. Verify eligibility, residency, preclusions and double counting with the host faculty."
+          ]
+        },
+        "MOT": {
+          "name": "Minor in Management of Technology",
+          "host": "CDE \u00b7 ISEM",
+          "slots": [
+            {
+              "name": "Set 1 (a)",
+              "opts": [
+                "MKT1705X",
+                "BSP1702X",
+                "DAO2703"
+              ]
+            },
+            {
+              "name": "Set 1 (b)",
+              "opts": [
+                "MKT1705X",
+                "BSP1702X",
+                "DAO2703"
+              ]
+            },
+            {
+              "name": "Set 2 (a)",
+              "opts": [
+                "IE3105",
+                "IE3250",
+                "IE4242",
+                "PF3208"
+              ]
+            },
+            {
+              "name": "Set 2 (b)",
+              "opts": [
+                "IE3105",
+                "IE3250",
+                "IE4242",
+                "PF3208"
+              ]
+            },
+            {
+              "name": "Set 2 (c)",
+              "opts": [
+                "IE3105",
+                "IE3250",
+                "IE4242",
+                "PF3208"
+              ]
+            }
+          ],
+          "notes": [
+            "Example rules only. Verify eligibility, residency, preclusions and double counting with the host faculty."
+          ]
+        }
+      },
+      "prereq": {
+        "IS2109": {
+          "t": "AI and Machine Learning Techniques I",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "MA1521"
+              ],
+              [
+                "CS1010A",
+                "CS1010",
+                "CS1010S",
+                "CS1010X",
+                "CS1101S"
+              ],
+              [
+                "MA1311",
+                "MA1522"
+              ],
+              [
+                "ST2334"
+              ]
+            ]
+          ]
+        },
+        "IS3103": {
+          "t": "Digital Transformation and Leadership Communication",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": [
+            [
+              [
+                "IS1108"
+              ],
+              [
+                "IS2101",
+                "CS2101",
+                "ES2002",
+                "UWC2101"
+              ]
+            ]
+          ]
+        },
+        "IS4108": {
+          "t": "AI Solutioning Capstone Project",
+          "u": 8,
+          "s": [
+            1,
+            2
+          ],
+          "pre": [
+            [
+              [
+                "IS3103"
+              ],
+              [
+                "IS2108"
+              ],
+              [
+                "IS2109"
+              ]
+            ]
+          ]
+        },
+        "IS3150": {
+          "t": "Digital Media Marketing",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "IS2101",
+                "ES1601",
+                "ES2002"
+              ]
+            ]
+          ]
+        },
+        "IS3240": {
+          "t": "Digital Platform Strategy and Architecture",
+          "u": 4,
+          "s": [
+            1
+          ],
+          "pre": [
+            [
+              [
+                "IS1103",
+                "IS1108"
+              ],
+              [
+                "BT2102"
+              ]
+            ]
+          ]
+        },
+        "IS4233": {
+          "t": "Legal Aspects of Information Technology",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "IS3103"
+              ]
+            ],
+            [
+              [
+                "IS1108"
+              ],
+              [
+                "IS2218",
+                "IS2238"
+              ]
+            ]
+          ]
+        },
+        "IS4236": {
+          "t": "Cloud Services and Infrastructure Management",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "BT3103",
+                "IS2108",
+                "IS3106"
+              ],
+              [
+                "IS3103"
+              ]
+            ]
+          ]
+        },
+        "IS4241": {
+          "t": "Social Media Network Analysis",
+          "u": 4,
+          "s": [],
+          "pre": [
+            [
+              [
+                "CS1010A",
+                "CS1010",
+                "CS1010S",
+                "CS1101S"
+              ],
+              [
+                "IS1103",
+                "IS1108",
+                "BT1101",
+                "ST1131",
+                "DSA1101",
+                "DSE1101",
+                "EC2303"
+              ]
+            ],
+            [
+              [
+                "DAO2702"
+              ],
+              [
+                "IT3010"
+              ]
+            ]
+          ]
+        },
+        "IS4243": {
+          "t": "Digital Transformation Consulting",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "IS3103"
+              ]
+            ]
+          ]
+        },
+        "IS4250": {
+          "t": "IT-enabled Healthcare Solutioning",
+          "u": 4,
+          "s": [
+            1
+          ],
+          "pre": [
+            [
+              [
+                "IS1103",
+                "IS1108"
+              ]
+            ]
+          ]
+        },
+        "IS4261": {
+          "t": "Designing AI-driven Business Innovations",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "BT3103",
+                "IS2108",
+                "IS3106"
+              ],
+              [
+                "IS3103"
+              ]
+            ]
+          ]
+        },
+        "IS4262": {
+          "t": "Digital Product Management",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "BT3103",
+                "IS3106"
+              ]
+            ]
+          ]
+        },
+        "CP3880": {
+          "t": "Advanced Technology Attachment Programme (ATAP)",
+          "u": 12,
+          "s": [
+            1,
+            2,
+            3
+          ],
+          "pre": [
+            [
+              [
+                "IS2101",
+                "CS2101",
+                "ES1601",
+                "ES2002"
+              ],
+              [
+                "BT3103",
+                "CS2103",
+                "CS2103T",
+                "CS2113",
+                "CS2113T",
+                "IS2108",
+                "IS3106"
+              ]
+            ]
+          ]
+        },
+        "IS4010": {
+          "t": "Digital Transformation Leadership Programme (DTLP)",
+          "u": 12,
+          "s": [
+            1,
+            2,
+            3
+          ],
+          "pre": [
+            [
+              [
+                "IS3103"
+              ],
+              [
+                "BT3103",
+                "IS2108",
+                "IS3106"
+              ]
+            ]
+          ]
+        },
+        "ST1131": {
+          "t": "Introduction to Statistics and Statistical Computing",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "ST2132": {
+          "t": "Mathematical Statistics",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": [
+            [
+              [
+                "ST2334",
+                "ST2131",
+                "MA2116"
+              ]
+            ]
+          ]
+        },
+        "ST2137": {
+          "t": "Statistical Computing and Programming",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": [
+            [
+              [
+                "ST1131",
+                "ST2334",
+                "ST2131",
+                "MA2116"
+              ]
+            ]
+          ]
+        },
+        "ST3131": {
+          "t": "Regression Analysis",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": [
+            [
+              [
+                "ST2334",
+                "ST2131",
+                "MA2116"
+              ]
+            ]
+          ]
+        },
+        "IS1128": {
+          "t": "IT, Management and Organisation",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "IS2238": {
+          "t": "Economics of IT and AI",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "LAC1201": {
+          "t": "Chinese 1",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "DAO2703": {
+          "t": "Operations and Technology Management",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "MKT1705X": {
+          "t": "Principles of Marketing",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "BSP1702X": {
+          "t": "Legal Environment of Business",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        },
+        "IE3105": {
+          "t": "Fundamentals of Systems Engineering and Architecture",
+          "u": 4,
+          "s": [
+            1
+          ],
+          "pre": []
+        },
+        "IE4242": {
+          "t": "Cost Analysis and Management",
+          "u": 4,
+          "s": [
+            2
+          ],
+          "pre": []
+        },
+        "PF3208": {
+          "t": "Project Leadership",
+          "u": 4,
+          "s": [
+            1
+          ],
+          "pre": []
+        },
+        "IE3250": {
+          "t": "Human Factors Engineering",
+          "u": 4,
+          "s": [],
+          "pre": []
+        },
+        "ACC1701X": {
+          "t": "Accounting for Decision Makers",
+          "u": 4,
+          "s": [
+            1,
+            2
+          ],
+          "pre": []
+        }
+      },
+      "sources": [
+        [
+          "BAIS Cohort 2025/26 requirements (SoC)",
+          "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-25-26"
+        ],
+        [
+          "Minor in Statistics (DSDS, updated Jul 2026)",
+          "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+        ],
+        [
+          "Minor in Management of Technology (CDE ISEM)",
+          "https://cde.nus.edu.sg/isem/undergraduate/minors/minor-in-management-of-technology"
+        ],
+        [
+          "NUS minor programme rules (Registrar)",
+          "https://nus.edu.sg/registrar/academic-information-policies/undergraduate-students/special-programmes/minor-programmes"
+        ],
+        [
+          "Module prerequisites / offerings: NUSMods AY2026/27",
+          "https://nusmods.com"
+        ]
+      ],
+      "notes": [
+        "Transcribed from the supplied planner; not independently certified. Verify all rules for your cohort.",
+        "Alternative IER routes, exemptions, preclusions and detailed double counting require manual verification."
+      ],
+      "suDefaults": {
+        "total": 32,
+        "carryCap": 12
+      }
+    },
+    "template": {
+      "schemaVersion": 1,
+      "id": "template",
+      "name": "Custom degree (blank)",
+      "totalUnits": 160,
+      "categories": {
+        "CORE": "Programme core",
+        "UE": "Unrestricted elective"
+      },
+      "requirements": [],
+      "specialisations": {},
+      "minors": {},
+      "prereq": {},
+      "sources": [],
+      "notes": [],
+      "suDefaults": {
+        "total": 32,
+        "carryCap": 12
+      },
+      "_comments": {
+        "schemaVersion": "Must be 1. _comments is documentation data, because standard JSON does not allow comments.",
+        "id": "Unique lowercase preset identifier; change template to your degree/cohort.",
+        "name": "Display name, including cohort.",
+        "totalUnits": "Positive total graduation units.",
+        "categories": "Map category IDs to labels. Include UE. Modules select one category.",
+        "requirements": "Array of {id,name,group,units,categories:[],codes:[],constraints:[],overflowFrom:[]}. When codes are present, match listed codes and (if supplied) categories. Otherwise match categories. Empty both matches nothing.",
+        "constraints": "Each {categories:[],minLevel:0,minCount:0,maxCount:99,minNus:0} checks a subset. Omit optional fields. minNus counts non-exchange modules.",
+        "overflowFrom": "Requirement IDs whose units beyond their target count here. Only reference earlier requirements; do not chain overflow.",
+        "specialisations": "Map IDs to {name,codes:[],minCount:5,minNus:3}. Only modules explicitly marked spec count.",
+        "minors": "Map IDs to {name,host,slots:[{name,opts:[],prefixes:[]}],notes:[]}. Each module fills at most one slot per minor. Residency/double-counting require manual verification.",
+        "prereq": "Map module codes to {t:title,u:units,s:[1,2,3],pre:[[[codeA,codeB],[codeC]],[[codeD]]],warn:optional text}. Outer pre alternatives are OR; middle groups AND; inner codes OR. Empty pre means no listed prerequisites; empty s means unknown offerings.",
+        "sources": "Array of [label, https URL].",
+        "notes": "Degree notes displayed in Requirements.",
+        "suDefaults": "{total:32,carryCap:12}; examples only; verify your entitlement."
+      }
+    }
+  }
+};
+/* ===== END DEGREE CONFIGURATION ===== */
+let DEGREE = null, CATS = {UE:'Unrestricted elective'}, PREREQ = {}, MINORS = {}, SEMS = [], loadError = '';
+const GP = {'A+':5,A:5,'A-':4.5,'B+':4,B:3.5,'B-':3,'C+':2.5,C:2,'D+':1.5,D:1,F:0};
+const LETTERS = Object.keys(GP);
+const suResult = g => ['S','U'].includes(g) ? g : (GP[g] >= 2 ? 'S' : 'U');
+const semIdx = id => SEMS.findIndex(s => s.id === id);
+const semLabel = id => (SEMS.find(s => s.id === id) || {label:id}).label;
+const clone = o => JSON.parse(JSON.stringify(o));
+function semesters(year) {
+  return Array.from({length:4},(_,i) => [1,2,3].map(t => ({id:`Y${i+1}${t===3?'ST':'S'+t}`,label:`Y${i+1} ${t===3?'Summer':'S'+t}`,ay:`AY${year+i}/${year+i+1} ${t===3?'Special term':'Sem '+t}`,type:t}))).flat();
+}
+function M(o) { return Object.assign({id:crypto.randomUUID(),code:'',title:'',units:4,sem:'Y1S1',cat:'UE',grading:'G',suable:false,grade:'',pred:'',su:false,final:false,spec:false,minor:'',minorSlot:'',exch:false,hostCourse:'',note:'',split:null},o); }
+function defaultState() { return {v:1,setupComplete:false,matricYear:new Date().getFullYear(),degree:null,customDegree:null,currentSem:'Y1S1',gradesOut:false,suTotal:32,suCarryCap:12,targetGpa:4,remainingGradedUnits:0,exchangeSems:[],internships:[],mods:[],tt:{}}; }
+function activateConfig() {
+  DEGREE = ST.customDegree || CONFIG.presets[ST.degree] || null;
+  CATS = DEGREE?.categories || {UE:'Unrestricted elective'}; PREREQ = DEGREE?.prereq || {}; MINORS = DEGREE?.minors || {};
+  SEMS = semesters(ST.matricYear);
+}
+function suggestCat(code) {
+  for (const r of DEGREE?.requirements || []) if (r.codes.includes(code)) return {cat:r.categories[0] || 'UE',why:'listed in your degree requirements'};
+  for (const s of Object.values(DEGREE?.specialisations || {})) if (s.codes.includes(code)) return {cat:CATS.PE?'PE':'UE',spec:true,why:'listed in your preset specialisation'};
+  return null;
+}
+// validate the whole candidate before replacing any saved data
+function fail(condition,message) { if (!condition) throw new Error(message); }
+function record(x) { return !!x && typeof x==='object' && !Array.isArray(x); }
+function textValue(x,label) { fail(typeof x==='string' && x.length<=10000,`${label}: expected text (up to 10,000 characters).`); }
+function num(x,label,min=0,max=10000) { fail(typeof x==='number' && Number.isFinite(x) && x>=min && x<=max,`${label}: enter a number from ${min} to ${max}.`); }
+function list(x,label) { fail(Array.isArray(x) && x.length<=5000,`${label}: expected a list (up to 5,000 items).`); }
+function ident(x,label) { fail(typeof x==='string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(x) && !['__proto__','constructor','prototype'].includes(x),`${label}: use letters, numbers, hyphens or underscores.`); }
+function codeValue(x,label) { fail(typeof x==='string' && /^[A-Z][A-Z0-9-]{1,23}$/.test(x),`${label}: expected an uppercase module code.`); }
+function stringList(x,label) { list(x,label); x.forEach(v=>textValue(v,label)); }
+function validateConfig(c) {
+  fail(record(c),'Degree config must be a JSON object.'); fail(c.schemaVersion===1,'Degree schemaVersion must be 1.'); ident(c.id,'Degree id'); textValue(c.name,'Degree name'); num(c.totalUnits,'totalUnits',1);
+  fail(record(c.categories) && Object.hasOwn(c.categories,'UE'),'categories must include UE.');
+  Object.entries(c.categories).forEach(([k,v])=>{ident(k,'Category id');textValue(v,'Category label');});
+  const catList=(a,label)=>{stringList(a,label);a.forEach(k=>fail(Object.hasOwn(c.categories,k),`${label}: unknown category ${k}.`));};
+  list(c.requirements,'requirements'); const ids=new Set();
+  c.requirements.forEach(r=>{
+    fail(record(r),'Each requirement must be an object.');ident(r.id,'Requirement id');fail(!ids.has(r.id),'Requirement IDs must be unique.');
+    textValue(r.name,'Requirement name');textValue(r.group,'Requirement group');num(r.units,'Requirement units',1);catList(r.categories,'Requirement categories');list(r.codes,'Requirement codes');r.codes.forEach(k=>codeValue(k,'Requirement code'));
+    if(r.constraints!==undefined){list(r.constraints,'constraints');r.constraints.forEach(q=>{fail(record(q),'Constraint must be an object.');if(q.categories)catList(q.categories,'Constraint categories');for(const k of ['minLevel','minCount','maxCount','minNus'])if(q[k]!==undefined)num(q[k],k);});}
+    if(r.overflowFrom){stringList(r.overflowFrom,'overflowFrom');r.overflowFrom.forEach(id=>fail(ids.has(id) && !c.requirements.find(x=>x.id===id)?.overflowFrom?.length,'Overflow must refer to an earlier requirement without overflow.'));}
+    ids.add(r.id);
+  });
+  fail(record(c.specialisations),'specialisations must be an object.');Object.entries(c.specialisations).forEach(([k,s])=>{ident(k,'Specialisation id');fail(record(s),'Specialisation must be an object.');textValue(s.name,'Specialisation name');list(s.codes,'Specialisation codes');s.codes.forEach(v=>codeValue(v,'Specialisation code'));num(s.minCount,'minCount',1);num(s.minNus,'minNus');});
+  fail(record(c.minors),'minors must be an object.');Object.entries(c.minors).forEach(([k,m])=>{ident(k,'Minor id');textValue(m.name,'Minor name');textValue(m.host,'Minor host');stringList(m.notes,'Minor notes');list(m.slots,'Minor slots');const names=new Set();m.slots.forEach(s=>{textValue(s.name,'Slot name');fail(!names.has(s.name),'Minor slot names must be unique.');names.add(s.name);list(s.opts,'Slot opts');s.opts.forEach(v=>codeValue(v,'Slot module'));if(s.prefixes){list(s.prefixes,'Slot prefixes');s.prefixes.forEach(v=>codeValue(v,'Slot prefix'));}});});
+  fail(record(c.prereq),'prereq must be an object.');Object.entries(c.prereq).forEach(([k,p])=>{codeValue(k,'Prerequisite code');textValue(p.t,'Prerequisite title');num(p.u,'Prerequisite units',0.5);list(p.s,'Offering semesters');p.s.forEach(s=>fail([1,2,3].includes(s),'Offering semesters must be 1, 2 or 3.'));list(p.pre,'Prerequisites');p.pre.forEach(a=>{list(a,'Prerequisite alternative');a.forEach(g=>{list(g,'Prerequisite group');fail(g.length>0,'Prerequisite groups cannot be empty.');g.forEach(v=>codeValue(v,'Prerequisite module'));});});if(p.warn!==undefined)textValue(p.warn,'Prerequisite warning');});
+  stringList(c.notes,'Degree notes');list(c.sources,'sources');c.sources.forEach(s=>{fail(Array.isArray(s)&&s.length===2,'Source must be [label, URL].');textValue(s[0],'Source label');fail(typeof s[1]==='string' && /^https:\/\//.test(s[1]),'Sources must use https URLs.');});
+  fail(record(c.suDefaults),'suDefaults must be an object.');num(c.suDefaults.total,'S/U total');num(c.suDefaults.carryCap,'S/U carry cap');
+  return clone(c);
+}
+function validateState(s) {
+  fail(record(s),'Plan must be a JSON object.');fail(s.v===1,'Unsupported plan version. Use examples/my-plan.example.json as a starting point.');
+  fail(typeof s.setupComplete==='boolean','setupComplete must be true or false.');num(s.matricYear,'Matriculation year',2000,2100);fail(Number.isInteger(s.matricYear),'Matriculation year must be a whole year.');
+  if(s.customDegree!==null)validateConfig(s.customDegree);
+  fail(s.degree===null || Object.hasOwn(CONFIG.presets,s.degree) || s.customDegree?.id===s.degree,'Choose a known degree preset or supply customDegree.');
+  const cfg=s.customDegree || CONFIG.presets[s.degree];fail(!s.setupComplete || !!cfg,'Choose a degree before finishing setup.');
+  fail(!s.customDegree || s.customDegree.id===s.degree,'degree must match customDegree.id.');
+  const sems=semesters(s.matricYear).map(x=>x.id);const sem=(x)=>fail(sems.includes(x),'Unknown semester: '+x);
+  sem(s.currentSem);for(const k of ['gradesOut'])fail(typeof s[k]==='boolean',k+' must be true or false.');
+  for(const k of ['suTotal','suCarryCap','remainingGradedUnits'])num(s[k],k);num(s.targetGpa,'Target GPA',0,5);
+  list(s.exchangeSems,'exchangeSems');s.exchangeSems.forEach(sem);fail(new Set(s.exchangeSems).size===s.exchangeSems.length,'Exchange semesters must be unique.');
+  list(s.mods,'mods');const ids=new Set(),codes=new Set();
+  s.mods.forEach((m,i)=>{
+    const label=`Module ${i+1}`;fail(record(m),label+' must be an object.');ident(m.id,label+' id');codeValue(m.code,label+' code');fail(!ids.has(m.id)&&!codes.has(m.code),'Duplicate module id or code: '+m.code);ids.add(m.id);codes.add(m.code);
+    for(const k of ['title','minor','minorSlot','hostCourse','note'])textValue(m[k],label+' '+k);num(m.units,label+' units',0.5);sem(m.sem);
+    fail(Object.hasOwn(cfg?.categories || {UE:1},m.cat),label+': unknown category '+m.cat);fail(['G','CSU','EXCH'].includes(m.grading),label+': grading must be G, CSU or EXCH.');
+    for(const k of ['suable','su','final','spec','exch'])fail(typeof m[k]==='boolean',label+' '+k+' must be true or false.');
+    fail(['',...LETTERS,'S','U','CS','CU'].includes(m.grade),label+': unrecognised grade.');fail(['',...LETTERS].includes(m.pred),label+': unrecognised predicted grade.');
+    fail(!m.final || !!m.grade,label+': a final module needs a grade.');fail(!m.su || (m.suable && m.grading==='G'),label+': S/U requires an eligible graded module.');
+    fail(!m.exch || m.grading==='EXCH',label+': exchange modules must use EXCH grading.');
+    fail(m.grading!=='G' || !['CS','CU'].includes(m.grade),label+': use letter grades or S/U for G grading.');fail(m.grading==='G' || ['', 'CS','CU'].includes(m.grade),label+': credit-only modules use CS or CU.');
+    fail(!['S','U'].includes(m.grade) || m.su,label+': S or U requires S/U enabled.');
+    fail(!m.minor || Object.hasOwn(cfg?.minors || {},m.minor),label+': unknown minor.');
+    if(m.split!==null){fail(record(m.split),label+': split must be null or a semester-to-units object.');let n=0;Object.entries(m.split).forEach(([k,v])=>{sem(k);num(v,'Split units');n+=v;});fail(Math.abs(n-m.units)<0.001 && Object.hasOwn(m.split,m.sem),'Split units must sum to module units and include its semester.');}
+  });
+  list(s.internships,'internships');s.internships.forEach(i=>{sem(i.sem);for(const k of ['name','code','period','credit','notes'])textValue(i[k],'Internship '+k);});
+  fail(record(s.tt),'tt must be an object.');Object.entries(s.tt).forEach(([k,t])=>{sem(k);fail(record(t)&&record(t.mods),'Timetable semester must contain mods.');Object.entries(t.mods).forEach(([code,m])=>{codeValue(code,'Timetable code');fail(record(m)&&record(m.cls),'Timetable module must contain cls.');fail(/^#[0-9a-f]{6}$/i.test(m.color),'Timetable color must be a hex color.');fail(typeof m.hidden==='boolean','Timetable hidden must be a boolean.');Object.entries(m.cls).forEach(([a,b])=>{textValue(a,'Lesson type');fail(typeof b==='string'&&/^[A-Za-z0-9-]{1,20}$/.test(b),'Invalid class number.');});});});
+  return clone(s);
+}
+function matches(m,r) { return r.codes.length ? r.codes.includes(m.code) && (!r.categories.length || r.categories.includes(m.cat)) : r.categories.includes(m.cat); }
+function constraintsOK(ms,r) { return (r.constraints || []).every(q=>{const a=ms.filter(m=>(!q.categories || q.categories.includes(m.cat))&&(!q.minLevel || level(m.code)>=q.minLevel));return a.length>=(q.minCount||0) && (q.maxCount===undefined || a.length<=q.maxCount) && a.filter(m=>!m.exch).length>=(q.minNus||0);}); }
+function requirements(st) {
+  const rules=DEGREE?.requirements || [], result=[];
+  for(const r of rules){
+    const ms=st.mods.filter(m=>matches(m,r) && !(m.final && ['F','U','CU'].includes(m.grade)));
+    const sum=(a)=>a.reduce((n,m)=>n+m.units,0);
+    const overflow=(done)=>(r.overflowFrom || []).reduce((n,id)=>{const q=rules.find(x=>x.id===id);return n+Math.max(0,sum(st.mods.filter(m=>matches(m,q)&&!(m.final&&['F','U','CU'].includes(m.grade))&&(!done||taken(st,m))))-q.units);},0);
+    const tk=sum(ms.filter(m=>taken(st,m)))+overflow(true),pl=sum(ms)+overflow(false);
+    const done=tk>=r.units && constraintsOK(ms.filter(m=>taken(st,m)),r),planned=pl>=r.units&&constraintsOK(ms,r);
+    const eta=planned ? [...ms,...st.mods.filter(m=>(r.overflowFrom||[]).some(id=>matches(m,rules.find(x=>x.id===id))))].sort((a,b)=>semIdx(b.sem)-semIdx(a.sem))[0]?.sem : null;
+    result.push({g:r.group,n:r.name,need:r.units,tk:Math.min(tk,r.units),pl:Math.min(pl,r.units),eta,st:{s:done?'done':planned?'track':'gap',t:done?'Complete':planned?'Planned':'Gap / check constraints'},d:ms.map(m=>m.code).join(', ') || 'No modules'});
+  }
+  for(const [id,r] of Object.entries(DEGREE?.specialisations || {})){
+    const ms=st.mods.filter(m=>m.spec&&r.codes.includes(m.code)&&!(m.final&&['F','U','CU'].includes(m.grade)));
+    const ok=a=>a.length>=r.minCount&&a.filter(m=>!m.exch).length>=r.minNus;
+    const done=ms.filter(m=>taken(st,m));result.push({g:'Optional specialisation',n:r.name,need:r.minCount,tk:done.length,pl:ms.length,eta:null,count:true,st:{s:ok(done)?'done':ok(ms)?'track':'gap',t:ok(done)?'Complete':ok(ms)?'Planned':'Incomplete'},d:`${ms.map(m=>m.code).join(', ')} · requires ${r.minNus} NUS modules`});
+  }
+  return result;
+}
+function minorProgress(st) {
+  const result={};
+  for(const [id,m] of Object.entries(MINORS)){
+    const used=new Set();const slots=m.slots.map(sl=>{const a=st.mods.find(x=>!used.has(x.id)&&!(x.final&&['F','U','CU'].includes(x.grade))&&(sl.opts.includes(x.code)||(sl.prefixes||[]).some(p=>x.code.startsWith(p)))&&(!x.minor||x.minor===id));if(a)used.add(a.id);return {...sl,code:a?.code||'',sem:a?.sem,status:a?(taken(st,a)?'done':'planned'):'open'};});
+    result[id]={slots,complete:slots.every(s=>s.status!=='open'),allTaken:slots.every(s=>s.status==='done')};
+  }return result;
+}
+/* ---- helpers ---- */
+const level = code => { const m = (code || "").match(/[A-Z]+(\d)/i); return m ? +m[1] : 0; };
+const taken = (st, m) => m.final && !["F", "U", "CU"].includes(m.grade);
+const hasCode = (st, code, beforeIdx) => st.mods.some(m => m.code === code && !(m.final && ["F", "U", "CU"].includes(m.grade)) && (beforeIdx === undefined || semIdx(m.sem) < beforeIdx));
+
+function semUnits(st, semId) {
+  return st.mods.reduce((a, m) => a + (m.split ? (m.split[semId] || 0) : (m.sem === semId ? m.units : 0)), 0);
+}
+const totalUnits = (st, filter) => st.mods.filter(filter || (() => true)).reduce((a, m) => a + m.units, 0);
+function takenUnits(st) { return totalUnits(st, m => taken(st, m)); }
+
+/* ---- prerequisite check ---- */
+function checkPrereq(st, code, semId) {
+  const d = PREREQ[code];
+  const ti = semIdx(semId);
+  const out = { code, sem: semId, known: !!d, ok: true, issues: [], info: [] };
+  if (!d) { out.ok = null; out.issues.push("Not in the built-in database — add it to your degree config or check NUSMods."); return out; }
+  if (d.pre.length) {
+    let best = null;
+    for (const alt of d.pre) {
+      const missing = alt.filter(g => !g.some(c => hasCode(st, c, ti)));
+      if (!best || missing.length < best.length) best = missing;
+      if (!missing.length) { best = []; break; }
+    }
+    if (best.length) { out.ok = false; out.issues.push("Missing before " + semLabel(semId) + ": " + best.map(g => g.join(" / ")).join(" AND ")); }
+    else out.info.push("Prerequisites cleared before " + semLabel(semId));
+  } else out.info.push("No course prerequisites");
+  const t = (SEMS[ti] || {}).type;
+  if (d.s.length && t && !d.s.includes(t)) { out.ok = false; out.issues.push("Not offered in " + (t === 3 ? "special term" : "Sem " + t) + " (offered: " + d.s.map(x => x === 3 ? "ST" : "S" + x).join(", ") + ")"); }
+  if (!d.s.length) out.info.push("No offering listed in this preset");
+  if (d.warn) out.info.push(d.warn);
+  return out;
+}
+
+/* ---- GPA ---- */
+function gpaCalc(st, mode) {
+  // mode: 'current' (final grades only) | 'predicted' (finals + predictions of non-final)
+  let pts = 0, u = 0;
+  for (const m of st.mods) {
+    if (m.grading !== "G") continue;
+    if (m.final) {
+      if (m.su || GP[m.grade] === undefined) continue;
+      pts += GP[m.grade] * m.units; u += m.units;
+    } else if (mode === "predicted") {
+      if (m.su || GP[m.pred] === undefined) continue;
+      pts += GP[m.pred] * m.units; u += m.units;
+    }
+  }
+  return { gpa: u ? pts / u : null, units: u, pts };
+}
+function semGpa(st, semId, mode) {
+  let pts = 0, u = 0;
+  for (const m of st.mods.filter(x => x.sem === semId && x.grading === "G")) {
+    const g = m.final ? m.grade : (mode === "predicted" ? m.pred : "");
+    if (m.su || GP[g] === undefined) continue;
+    pts += GP[g] * m.units; u += m.units;
+  }
+  return u ? pts / u : null;
+}
+function suUsage(st) {
+  const post = st.mods.filter(m => m.su && semIdx(m.sem) >= semIdx("Y2S1")).reduce((a, m) => a + m.units, 0);
+  const y1 = st.mods.filter(m => m.su && semIdx(m.sem) < semIdx("Y2S1")).reduce((a, m) => a + m.units, 0);
+  const avail = Math.min(st.suCarryCap, st.suTotal - y1);
+  return { y1, post, avail, left: avail - post };
+}
+
+const KEY = "nus-acad-planner-v1";
+let ST, memStore = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = g => (g == null ? "—" : g.toFixed(2));
+
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) return validateState(JSON.parse(raw)); } catch (e) { loadError = e.message; }
+  return defaultState();
+}
+function save() {
+  const raw = JSON.stringify(ST);
+  try { localStorage.setItem(KEY, raw); flash("Saved"); } catch (e) { memStore = raw; flash("Saved in this window only — use Backup", true); }
+}
+function flash(t, warn) { const el = $("#saved"); el.textContent = t; el.className = "saved show" + (warn ? " warn" : ""); clearTimeout(flash.t); flash.t = setTimeout(() => el.className = "saved", 1600); }
+const byId = id => ST.mods.find(m => m.id === id);
+let TAB = "gpa";
+
+/* ---------- modal ---------- */
+function modal(title, body, buttons) {
+  $("#modal-title").textContent = title;
+  $("#modal-body").innerHTML = body;
+  const f = $("#modal-foot"); f.innerHTML = "";
+  for (const b of buttons) { const el = document.createElement("button"); el.className = "btn " + (b.cls || ""); el.textContent = b.t; el.onclick = () => { const result = b.fn?.(); if (result && typeof result.then === "function") { result.then(r => { if (r !== false) closeModal(); }).catch(errorMessage); return; } if (result !== false) closeModal(); }; f.appendChild(el); }
+  $("#modal").classList.add("open");
+}
+function closeModal() { $("#modal").classList.remove("open"); }
+
+/* ---------- header ---------- */
+function renderHeader() {
+  const cur = gpaCalc(ST, "current"), pre = gpaCalc(ST, "predicted");
+  const plan = totalUnits(ST), tk = takenUnits(ST);
+  $("#stats").innerHTML = `
+    <div class="stat"><span>Current GPA</span><b>${fmt(cur.gpa)}</b></div>
+    <div class="stat"><span>Predicted GPA</span><b class="accent">${fmt(pre.gpa)}</b></div>
+    <div class="stat"><span>Units taken</span><b>${tk}<small>/${DEGREE?.totalUnits || "—"}</small></b></div>
+    <div class="stat"><span>Units planned</span><b>${plan}<small>/${DEGREE?.totalUnits || "—"}</small></b></div>`;
+  $("#degree-name").textContent = DEGREE?.name || "Degree unset";
+  $("#cursem").textContent = "Current: " + semLabel(ST.currentSem) + " · " + (SEMS.find(s => s.id === ST.currentSem) || {}).ay;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.tab === TAB));
+}
+
+function render() {
+  activateConfig();
+  renderHeader();
+  if (!ST.setupComplete) { renderSetup($("#view")); return; }
+  const v = $("#view");
+  ({ gpa: renderGPA, plan: renderPlan, req: renderReq, minor: renderMinor, exch: renderExch, pre: renderPre, tt: renderTT, set: renderSettings })[TAB](v);
+}
+
+/* ---------- GPA dashboard ---------- */
+function gradeSelect(val, attrs, withBlank = true) {
+  return `<select ${attrs}>${withBlank ? `<option value="">—</option>` : ""}${LETTERS.map(l => `<option ${l === val ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+}
+function renderGPA(v) {
+  const cur = gpaCalc(ST, "current"), pre = gpaCalc(ST, "predicted");
+  const su = suUsage(ST);
+  const cs = ST.currentSem;
+  const curMods = ST.mods.filter(m => m.sem === cs || (m.split && m.split[cs] && !m.final));
+  const delta = cur.gpa != null && pre.gpa != null ? pre.gpa - cur.gpa : null;
+  // S/U what-if for each suable current module
+  const whatIf = m => {
+    if (!(m.grading === "G" && m.suable && !m.final && m.pred)) return "";
+    const orig = m.su; m.su = !orig; const alt = gpaCalc(ST, "predicted").gpa; m.su = orig;
+    const base = pre.gpa;
+    const d = alt - base;
+    return `<span class="whatif ${Math.abs(d) < 0.005 ? "muted" : d > 0 ? "up" : "down"}" title="Predicted GPA if you ${orig ? "don't S/U" : "S/U"} this">${orig ? "if graded" : "if S/U"}: ${fmt(alt)} (${d >= 0 ? "+" : ""}${d.toFixed(2)})</span>`;
+  };
+  const allFinal = curMods.filter(m => m.sem === cs).every(m => m.final || m.grading !== "G");
+  v.innerHTML = `
+  <div class="grid2">
+    <div class="card big"><div class="lbl">Current GPA <span class="muted">· final grades only</span></div><div class="num">${fmt(cur.gpa)}</div><div class="muted">${cur.units} graded units counted</div></div>
+    <div class="card big hl"><div class="lbl">Predicted GPA <span class="muted">· incl. ${semLabel(cs)} predictions</span></div><div class="num">${fmt(pre.gpa)}${delta != null ? `<span class="delta ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta).toFixed(2)}</span>` : ""}</div><div class="muted">${pre.units} graded units counted</div></div>
+  </div>
+  <div class="card">
+    <div class="row between"><h3>${semLabel(cs)} · current semester</h3>
+      <div class="row gap">
+        <label class="switch"><input type="checkbox" id="gout" ${ST.gradesOut ? "checked" : ""}><span></span> Grades are out</label>
+        <button class="btn" id="addcur">+ Add module</button>
+      </div></div>
+    <p class="muted small">Enter a <b>predicted</b> grade for each module. Final grades unlock only after you switch on “Grades are out”. S/U only shows for S/U-able modules.</p>
+    <table class="tbl"><thead><tr><th>Module</th><th>Units</th><th>Type</th><th>Predicted</th><th>S/U</th><th>Actual grade</th><th></th></tr></thead><tbody>
+    ${curMods.map(m => {
+      const g = m.grading === "G";
+      if (m.final) return `<tr class="final"><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td><td class="muted">${esc(m.pred || "—")}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td><button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.su ? suResult(m.grade) + " (" + m.grade + ")" : m.grade)}</button></td><td></td></tr>`;
+      return `<tr><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td>
+        <td>${g ? gradeSelect(m.pred, `data-pred="${m.id}"`) : `<span class="muted small">${m.grading === "CSU" ? "CS/CU" : "credit only"}</span>`}</td>
+        <td>${g && m.suable ? `<label class="chk"><input type="checkbox" data-su="${m.id}" ${m.su ? "checked" : ""}> S/U</label>${whatIf(m)}` : g ? `<span class="muted small" title="Has prerequisites / not S/U-able">not S/U-able</span>` : ""}</td>
+        <td>${g ? gradeSelect(m.grade, `data-act="${m.id}" ${ST.gradesOut ? "" : "disabled"}`) : (ST.gradesOut ? `<select data-act="${m.id}"><option value="">—</option><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>` : `<select disabled><option>—</option></select>`)}</td>
+        <td>${ST.gradesOut ? `<button class="btn sm" data-fin="${m.id}" ${m.grade ? "" : "disabled"}>Finalise</button>` : ""} <button class="icon" data-del="${m.id}" title="Remove">✕</button></td></tr>`;
+    }).join("")}
+    </tbody></table>
+    <div class="row between mt">
+      <div class="small">S/U: <b>${su.post}</b> used since Y1 · <b class="${su.left < 0 ? "bad" : ""}">${su.left}</b> of ${su.avail} units left <span class="muted">(${su.y1} used in Y1)</span></div>
+      ${ST.gradesOut && allFinal ? `<button class="btn primary" id="closesem">Close ${semLabel(cs)} → move to next semester</button>` : ""}
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>GPA trend</h3>${trendChart()}</div>
+    <div class="card"><h3>Target GPA</h3>${targetCalc(cur)}</div>
+  </div>
+  <div class="card"><h3>Past semesters</h3>${pastSems()}</div>`;
+
+  $("#gout").onchange = e => { ST.gradesOut = e.target.checked; save(); render(); };
+  $("#addcur").onclick = () => editModule(null, cs);
+  v.querySelectorAll("[data-pred]").forEach(el => el.onchange = () => { byId(el.dataset.pred).pred = el.value; save(); render(); });
+  v.querySelectorAll("[data-su]").forEach(el => el.onchange = () => {
+    const m = byId(el.dataset.su);
+    if (el.checked && suUsage(ST).left < m.units) { modal("Not enough S/U units", `<p>You have ${suUsage(ST).left} S/U units left, and ${esc(m.code)} is ${m.units} units.</p>`, [{ t: "OK" }]); el.checked = false; return; }
+    m.su = el.checked; save(); render();
+  });
+  v.querySelectorAll("[data-act]").forEach(el => el.onchange = () => { byId(el.dataset.act).grade = el.value; save(); render(); });
+  v.querySelectorAll("[data-fin]").forEach(el => el.onclick = () => {
+    const m = byId(el.dataset.fin);
+    modal("Finalise " + m.code + "?", `<p>Lock in <b>${esc(m.grade)}</b>${m.su ? " (S/U → " + suResult(m.grade) + ")" : ""} as your final grade? It will then count in your Current GPA.</p>`, [{ t: "Cancel" }, { t: "Finalise", cls: "primary", fn: () => { m.final = true; save(); render(); } }]);
+  });
+  v.querySelectorAll("[data-del]").forEach(el => el.onclick = () => delModule(el.dataset.del));
+  v.querySelectorAll("[data-edit]").forEach(el => el.onclick = () => editFinal(el.dataset.edit));
+  const cb = $("#closesem"); if (cb) cb.onclick = closeSem;
+  const tg = $("#tg"); if (tg) { tg.onchange = () => { ST.targetGpa = +tg.value; save(); render(); }; $("#tu").onchange = () => { ST.remainingGradedUnits = +$("#tu").value; save(); render(); }; }
+}
+function badgeG(m) { return m.grading === "G" ? `<span class="b g">Graded</span>` : m.grading === "CSU" ? `<span class="b c">CS/CU</span>` : `<span class="b x">Exchange</span>`; }
+
+function editFinal(id) {
+  const m = byId(id);
+  modal("This grade is final", `<p><b>${esc(m.code)}</b> already has a final grade of <b>${esc(m.grade)}</b>${m.su ? " (S/U exercised)" : ""}. Only change it to correct a mistake.</p>
+    <div class="form"><label>Grade ${m.grading === "G" ? gradeSelect(m.grade, 'id="fg"', false) : `<select id="fg"><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>`}</label>
+    ${m.grading === "G" && m.suable ? `<label class="chk"><input type="checkbox" id="fsu" ${m.su ? "checked" : ""}> S/U exercised</label>` : ""}
+    <label class="chk"><input type="checkbox" id="unfin"> Un-finalise (back to predicted)</label></div>`,
+    [{ t: "Cancel" }, { t: "Save change", cls: "danger", fn: () => {
+      const g = $("#fg").value; if (m.su && !["CS", "CU"].includes(g)) {} m.grade = g;
+      const f = $("#fsu"); if (f) m.su = f.checked;
+      if ($("#unfin").checked) m.final = false;
+      save(); render();
+    } }]);
+}
+function closeSem() {
+  const i = semIdx(ST.currentSem);
+  let next = SEMS[i + 1];
+  while (next && next.type === 3 && !ST.mods.some(m => m.sem === next.id)) next = SEMS[semIdx(next.id) + 1];
+  if (!next) return;
+  modal("Move to " + next.label + "?", `<p>${semLabel(ST.currentSem)} is fully finalised. ${next.label} becomes the current semester, and its planned modules appear for predictions.</p>`, [{ t: "Cancel" }, { t: "Move on", cls: "primary", fn: () => { ST.currentSem = next.id; ST.gradesOut = false; save(); render(); } }]);
+}
+function pastSems() {
+  const ci = semIdx(ST.currentSem);
+  const out = [];
+  let pts = 0, u = 0;
+  for (const s of SEMS) {
+    if (semIdx(s.id) >= ci) break;
+    const ms = ST.mods.filter(m => m.sem === s.id);
+    if (!ms.length) continue;
+    for (const m of ms) if (m.grading === "G" && m.final && !m.su && GP[m.grade] !== undefined) { pts += GP[m.grade] * m.units; u += m.units; }
+    out.push(`<details open><summary><b>${s.label}</b> <span class="muted">${s.ay}</span><span class="right">Sem GPA <b>${fmt(semGpa(ST, s.id, "current"))}</b> · Cumulative <b>${fmt(u ? pts / u : null)}</b> · ${semUnits(ST, s.id)} units</span></summary>
+      <table class="tbl compact"><tbody>${ms.map(m => `<tr><td><b>${esc(m.code)}</b> <span class="muted">${esc(m.title)}</span></td><td>${m.units}u</td><td>${badgeG(m)}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td>${m.final ? `<button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.grade)}</button>` : `<span class="muted">pending</span>`}</td></tr>`).join("")}</tbody></table></details>`);
+  }
+  return out.join("") || `<p class="muted">No past semesters yet.</p>`;
+}
+function trendChart() {
+  const ci = semIdx(ST.currentSem);
+  const pts = []; let p = 0, u = 0;
+  for (const s of SEMS) {
+    const si = semIdx(s.id); if (si > ci) break;
+    const ms = ST.mods.filter(m => m.sem === s.id && m.grading === "G");
+    if (!ms.length) continue;
+    for (const m of ms) {
+      const g = m.final ? m.grade : (si === ci ? m.pred : "");
+      if (!m.su && GP[g] !== undefined) { p += GP[g] * m.units; u += m.units; }
+    }
+    if (u) pts.push({ l: s.label, v: p / u, pred: si === ci && ms.some(m => !m.final) });
+  }
+  if (!pts.length) return `<p class="muted">No grades yet.</p>`;
+  const W = 420, H = 170, pad = 30, lo = 0, hi = 5;
+  const x = i => pad + (pts.length === 1 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (pts.length - 1));
+  const y = v => H - pad - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (H - 2 * pad);
+  const grid = [0, 1, 2, 3, 4, 5].map(g => `<line x1="${pad}" x2="${W - 10}" y1="${y(g)}" y2="${y(g)}" class="gl"/><text x="4" y="${y(g) + 4}" class="ax">${g.toFixed(1)}</text>`).join("");
+  const line = pts.map((q, i) => `${i ? "L" : "M"}${x(i)},${y(q.v)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart">${grid}<path d="${line}" class="ln"/>${pts.map((q, i) => `<circle cx="${x(i)}" cy="${y(q.v)}" r="4.5" class="${q.pred ? "dp" : "dt"}"/><text x="${x(i)}" y="${y(q.v) - 10}" class="vl">${q.v.toFixed(2)}</text><text x="${x(i)}" y="${H - 8}" class="ax c">${q.l}${q.pred ? "*" : ""}</text>`).join("")}</svg><div class="muted small">Cumulative GPA · * includes predicted grades</div>`;
+}
+function targetCalc(cur) {
+  const t = ST.targetGpa, ru = ST.remainingGradedUnits;
+  const pre = gpaCalc(ST, "predicted");
+  const base = pre.units ? pre : cur;
+  let msg = "";
+  if (base.units && ru > 0) {
+    const need = (t * (base.units + ru) - base.pts) / ru;
+    const letter = LETTERS.slice().reverse().find(l => GP[l] >= need);
+    msg = need > 5 ? `<p class="bad">Not reachable: you'd need an average above 5.0.</p>` : need <= 0 ? `<p class="good">Already secured, even with the lowest grades.</p>` : `<p>You need an average of <b>${need.toFixed(2)}</b> (about <b>${letter}</b>) across the next ${ru} graded units.</p>`;
+  }
+  return `<div class="form inline"><label>Target GPA <input id="tg" type="number" step="0.05" min="0" max="5" value="${t}"></label><label>Graded units still to take <input id="tu" type="number" min="0" value="${ru}"></label></div>${msg}<p class="muted small">Based on your predicted GPA so far. S/U'd and CS/CU modules don't count.</p>`;
+}
+
+/* ---------- module editor ---------- */
+function editModule(id, semDefault) {
+  const m = id ? byId(id) : null;
+  const d = m || { code: "", title: "", units: 4, sem: semDefault || ST.currentSem, cat: "UE", grading: "G", suable: true, spec: false, minor: "", minorSlot: "", exch: false, hostCourse: "", note: "" };
+  const semOpts = SEMS.map(s => `<option value="${s.id}" ${s.id === d.sem ? "selected" : ""}>${s.label} · ${s.ay}</option>`).join("");
+  const catOpts = Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === d.cat ? "selected" : ""}>${esc(v)}</option>`).join("");
+  modal(m ? "Edit " + m.code : "Add module", `<div class="form">
+    <div class="two"><label>Code <input id="f-code" value="${esc(d.code)}" placeholder="e.g. IS4243"></label><label>Units <input id="f-units" type="number" min="0" step="1" value="${d.units}"></label></div>
+    <label>Title <input id="f-title" value="${esc(d.title)}"></label>
+    <div class="two"><label>Semester <select id="f-sem">${semOpts}</select></label><label>Counts towards <select id="f-cat">${catOpts}</select></label></div>
+    <div class="two"><label>Grading <select id="f-grading"><option value="G" ${d.grading === "G" ? "selected" : ""}>Graded (letter)</option><option value="CSU" ${d.grading === "CSU" ? "selected" : ""}>CS/CU</option><option value="EXCH" ${d.grading === "EXCH" ? "selected" : ""}>Exchange (credit only)</option></select></label>
+      <label>Minor <select id="f-minor"><option value="">—</option>${Object.entries(MINORS).map(([k,v]) => `<option value="${esc(k)}" ${d.minor === k ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label></div>
+    <label class="chk"><input type="checkbox" id="f-pre" ${d.grading === "G" && !d.suable ? "checked" : ""}> Has prerequisites / not S/U-able</label>
+    <label class="chk"><input type="checkbox" id="f-spec" ${d.spec ? "checked" : ""}> Counts for selected preset specialisation</label>
+    <label class="chk"><input type="checkbox" id="f-exch" ${d.exch ? "checked" : ""}> Taken on exchange</label>
+    <label>Host course (if exchange) <input id="f-utr" value="${esc(d.hostCourse)}"></label>
+    <div class="two"><label>Actual grade<select id="f-grade"><option value="">—</option>${[...LETTERS,"S","U","CS","CU"].map(g=>`<option ${d.grade===g?"selected":""}>${g}</option>`).join("")}</select></label><label class="chk"><input id="f-final" type="checkbox" ${d.final?"checked":""}> Final result (completed)</label></div><label class="chk"><input id="f-su" type="checkbox" ${d.su?"checked":""}> S/U exercised</label><label>Notes <input id="f-note" value="${esc(d.note)}"></label>
+    <div id="f-check" class="small"></div></div>`,
+    [...(m ? [{ t: "Delete", cls: "danger left", fn: () => { delModule(m.id); return false; } }] : []), { t: "Cancel" }, { t: m ? "Save" : "Add", cls: "primary", fn: () => {
+      const code = $("#f-code").value.trim().toUpperCase(); if (!/^[A-Z][A-Z0-9-]{1,23}$/.test(code) || !Number.isFinite(+$("#f-units").value) || +$("#f-units").value <= 0) { $("#f-check").textContent = "Enter a valid module code and positive units."; return false; }
+      if (ST.mods.some(x => x.id !== id && x.code === code)) { $("#f-check").textContent = "This module is already in your plan. Edit it in Planner."; return false; }
+      const o = m ? clone(m) : M({});
+      Object.assign(o, { code, title: $("#f-title").value.trim() || (PREREQ[code] || {}).t || code, units: +$("#f-units").value || 0, sem: $("#f-sem").value, cat: $("#f-cat").value, grading: $("#f-grading").value, suable: !$("#f-pre").checked, spec: $("#f-spec").checked, minor: $("#f-minor").value, exch: $("#f-exch").checked, hostCourse: $("#f-utr").value.trim(), note: $("#f-note").value.trim() });
+      if (o.exch) o.grading = "EXCH";
+      o.grade = $("#f-grade").value; o.final = $("#f-final").checked; o.su = $("#f-su").checked;
+      const candidate = clone(ST); candidate.mods = [...candidate.mods.filter(x => x.id !== o.id), o];
+      try { validateState(candidate); } catch (e) { $("#f-check").textContent = e.message; return false; }
+      if (!m) ST.mods.push(o); else Object.assign(m,o);
+      save(); render();
+    } }]);
+  let catTouched = false; const code0 = (m && m.code) || "";
+  $("#f-cat").onchange = () => { catTouched = true; chk(); };
+  const chk = () => {
+    const c = $("#f-code").value.trim().toUpperCase(), s = $("#f-sem").value, g = suggestCat(c);
+    if (g && !catTouched && c !== code0) { $("#f-cat").value = g.cat; if (g.spec) $("#f-spec").checked = true; if (g.minor && !$("#f-minor").value) $("#f-minor").value = g.minor; }
+    const hint = g ? (g.cat === $("#f-cat").value ? `<div class="muted">↳ Counts towards <b>${esc(CATS[g.cat])}</b>, because ${esc(g.why)}.</div>` : `<div class="bad">↳ ${esc(c)} is normally <b>${esc(CATS[g.cat])}</b> (${esc(g.why)}). Check “Counts towards”.</div>`) : "";
+    setTimeout(() => { const el = $("#f-check"); if (el && hint && !el.innerHTML.includes("↳")) el.insertAdjacentHTML("beforeend", hint); }, 0);
+    if (PREREQ[c] && !$("#f-title").value) { $("#f-title").value = PREREQ[c].t; $("#f-units").value = PREREQ[c].u; }
+    if (!c) { $("#f-check").innerHTML = ""; return; }
+    const r = checkPrereq(ST, c, s);
+    $("#f-check").innerHTML = r.ok === null ? `<span class="muted">${esc(r.issues[0])}</span>` : r.ok ? `<span class="good">✓ Feasible in ${semLabel(s)}</span> <span class="muted">${esc(r.info.join(" · "))}</span>` : `<span class="bad">✗ ${esc(r.issues.join(" · "))}</span>`;
+  };
+  $("#f-code").oninput = chk; $("#f-sem").onchange = chk; chk();
+}
+function delModule(id) {
+  const m = byId(id);
+  modal("Remove " + m.code + "?", `<p>This removes ${esc(m.code)} from your plan${m.final ? " and its final grade" : ""}.</p>`, [{ t: "Cancel" }, { t: "Remove", cls: "danger", fn: () => { ST.mods = ST.mods.filter(x => x.id !== id); save(); render(); } }]);
+}
+
+/* ---------- Planner ---------- */
+function renderPlan(v) {
+  const ci = semIdx(ST.currentSem);
+  const cols = SEMS;
+  const unpl = Math.max(0, (DEGREE?.totalUnits || 0) - totalUnits(ST));
+  v.innerHTML = `<div class="row between"><div><h2>Academic plan · Y1 → Y4</h2><p class="muted small">Click a module to edit or move it. Red = a prerequisite or offering problem. <b>${unpl}</b> units still unplanned to reach ${DEGREE?.totalUnits || "your degree target"}.</p></div><button class="btn primary" id="xl">⬇ Export JSON</button></div>
+  <div class="years">${[1, 2, 3, 4].map(y => `<div class="year"><div class="yh">Year ${y}</div><div class="semrow">${cols.filter(s => s.id[1] == y).map(s => {
+    const ms = ST.mods.filter(m => m.sem === s.id || (m.split && m.split[s.id] && m.sem !== s.id));
+    const su = semUnits(ST, s.id); const past = semIdx(s.id) < ci, cur = s.id === ST.currentSem;
+    const intern = ST.internships.find(i => i.sem === s.id);
+    return `<div class="sem ${past ? "past" : ""} ${cur ? "cur" : ""} ${ST.exchangeSems.includes(s.id) ? "ex" : ""}"><div class="sh"><b>${s.label}</b><span>${su}u</span></div><div class="muted small">${s.ay}${cur ? " · now" : ""}</div>
+      ${intern ? `<div class="intern">💼 ${esc(intern.name)}</div>` : ""}
+      ${ms.map(m => { const r = !taken(ST, m) && !m.exch && m.sem === s.id ? checkPrereq(ST, m.code, m.sem) : null; const half = m.sem !== s.id;
+        return `<div class="chip c-${m.cat.split("-")[0]} ${r && r.ok === false ? "err" : ""}" data-m="${m.id}" title="${esc((r && r.issues.join("; ")) || m.note)}"><div class="row between"><b>${esc(m.code)}</b><span>${half ? m.split[s.id] : m.split ? m.split[s.id] : m.units}u</span></div><div class="ct">${esc(m.exch && m.hostCourse ? m.hostCourse : m.title)}</div><div class="tags">${CATS[m.cat] ? `<i>${esc(m.cat)}</i>` : ""}${m.spec ? "<i class=t-d>specialisation</i>" : ""}${m.minor ? `<i class=t-m>${m.minor}</i>` : ""}${m.exch ? "<i class=t-x>EX</i>" : ""}${m.final ? `<i class=t-g>${esc(m.grade)}</i>` : ""}${half ? "<i>year-long</i>" : ""}${r && r.ok === false ? "<i class=t-e>prereq</i>" : ""}</div></div>`; }).join("")}
+      <button class="add" data-add="${s.id}">+ add</button></div>`; }).join("")}</div></div>`).join("")}</div>
+  <div class="legend small"><i class="c-CORE">Core</i><i class="c-PE">Prog. elective</i><i class="c-UE">UE / minor</i><i class="c-GE">GE pillar</i><i class="c-ID">ID</i><i class="c-CD">CD</i><i class="c-IER">IER</i><i class="c-ETH">Ethics</i></div>`;
+  v.querySelectorAll("[data-m]").forEach(el => el.onclick = () => editModule(el.dataset.m));
+  v.querySelectorAll("[data-add]").forEach(el => el.onclick = () => editModule(null, el.dataset.add));
+  $("#xl").onclick = exportJSON;
+}
+
+/* ---------- Requirements, minors, exchange ---------- */
+function renderReq(v) {
+  const rows=requirements(ST),groups=[...new Set(rows.map(r=>r.g))];
+  v.innerHTML=`<h2>Graduation requirements</h2><p class="muted">${esc(DEGREE?.name || 'Choose a degree in Settings')} · ${DEGREE?.totalUnits || '—'} units</p><div class="card note">Completed progress counts final, passed modules. Planned progress assumes future modules pass. Category assignments and official approval still need checking.</div>${groups.map(g=>`<div class="card"><h3>${esc(g)}</h3><table class="tbl"><thead><tr><th>Requirement</th><th>Completed / planned / target</th><th>Status</th><th>Courses</th></tr></thead><tbody>${rows.filter(r=>r.g===g).map(r=>`<tr><td>${esc(r.n)}</td><td>${r.tk} / ${r.pl} / ${r.need} ${r.count?'courses':'units'}</td><td><span class="st ${r.st.s}">${esc(r.st.t)}</span></td><td>${esc(r.d)}</td></tr>`).join('')}</tbody></table></div>`).join('')}<div class="card"><h3>Preset notes</h3><ul>${(DEGREE?.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Optional minors and specialisations do not add to degree unit totals. Check exemptions, alternative pathways, residency, preclusions and double counting manually.</p></div>`;
+}
+function renderMinor(v) {
+  const p=minorProgress(ST);
+  v.innerHTML=`<h2>Minors</h2><p class="muted">Use the module editor to assign a minor. Slots are matched against eligible module codes, once per minor. This is a planning aid; faculty approval and double counting are separate checks.</p>${Object.keys(MINORS).length?'':'<div class="card">No minors in this preset. Add them in a custom degree config.</div>'}${Object.entries(MINORS).map(([id,d])=>`<div class="card"><h3>${esc(d.name)}</h3><p>${esc(d.host)}</p><table class="tbl"><thead><tr><th>Slot</th><th>Eligible codes / prefixes</th><th>Your module</th><th>Status</th></tr></thead><tbody>${p[id].slots.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc([...s.opts,...(s.prefixes||[]).map(x=>x+'*')].join(' / '))}</td><td>${esc(s.code || '—')}</td><td>${esc(s.status)}</td></tr>`).join('')}</tbody></table><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}`;
+}
+function renderExch(v) {
+  v.innerHTML=`<h2>Exchange & internships</h2><div class="card"><h3>Exchange semesters</h3><p>Select semesters to exclude from the NUS timetable. Mark individual modules as exchange in their editor and enter the host course mapping. Exchange credit uses CS/CU and does not affect GPA.</p><div class="row gap wrap">${SEMS.filter(s=>s.type!==3).map(s=>`<label><input type="checkbox" data-ex="${s.id}" ${ST.exchangeSems.includes(s.id)?'checked':''}>${s.label}</label>`).join('')}</div><ul>${ST.mods.filter(m=>m.exch).map(m=>`<li>${esc(m.code)} ← ${esc(m.hostCourse || 'Mapping pending')} · ${semLabel(m.sem)}</li>`).join('')}</ul><button id="addex" class="btn">+ Add exchange module</button></div><div class="card"><h3>Internships</h3><button class="btn" id="add-int">+ Add internship</button>${ST.internships.map((i,n)=>`<div class="card"><b>${esc(i.name)}</b> · ${semLabel(i.sem)}<p>${esc(i.code)} · ${esc(i.period)} · ${esc(i.credit)}</p><p>${esc(i.notes)}</p><button class="btn sm" data-int-edit="${n}">Edit</button> <button class="btn sm danger" data-int-del="${n}">Remove</button></div>`).join('')}</div>`;
+  v.querySelectorAll('[data-ex]').forEach(e=>e.onchange=()=>{ST.exchangeSems=e.checked?[...ST.exchangeSems,e.dataset.ex]:ST.exchangeSems.filter(x=>x!==e.dataset.ex);save();});
+  $('#addex').onclick=()=>{editModule(null,ST.exchangeSems[0]||ST.currentSem);$('#f-exch').checked=true;$('#f-grading').value='EXCH';};
+  $('#add-int').onclick=()=>editInternship();
+  v.querySelectorAll('[data-int-edit]').forEach(e=>e.onclick=()=>editInternship(+e.dataset.intEdit));
+  v.querySelectorAll('[data-int-del]').forEach(e=>e.onclick=()=>{ST.internships.splice(+e.dataset.intDel,1);save();render();});
+}
+function editInternship(n) {
+  const d=ST.internships[n] || {sem:ST.currentSem,name:'',code:'',period:'',credit:'',notes:''};
+  modal('Internship',`<div class="form"><label>Semester<select id="i-sem">${SEMS.map(s=>`<option value="${s.id}" ${s.id===d.sem?'selected':''}>${s.label}</option>`).join('')}</select></label>${['name','code','period','credit','notes'].map(k=>`<label>${k}<input id="i-${k}" value="${esc(d[k])}"></label>`).join('')}</div>`,[{t:'Cancel'},{t:'Save',cls:'primary',fn:()=>{const o={sem:$('#i-sem').value};for(const k of ['name','code','period','credit','notes'])o[k]=$('#i-'+k).value.trim();if(!o.name)return false;if(n===undefined)ST.internships.push(o);else ST.internships[n]=o;save();render();}}]);
+}
+
+/* ---------- Prereq checker ---------- */
+function renderPre(v) {
+  const upcoming = ST.mods.filter(m => !taken(ST, m) && !m.exch);
+  const future = SEMS.filter(s => semIdx(s.id) > semIdx(ST.currentSem) && s.type !== 3 && !ST.exchangeSems.includes(s.id));
+  v.innerHTML = `<h2>Prerequisite & feasibility checker</h2>
+  <div class="card"><h3>Check any module</h3><div class="form inline"><label>Code <input id="pc" placeholder="e.g. IS4262"></label><label>Planned semester <select id="ps">${SEMS.map(s => `<option value="${s.id}" ${s.id === "Y4S2" ? "selected" : ""}>${s.label}</option>`).join("")}</select></label><button class="btn primary" id="pgo">Check</button></div><div id="pres" class="mt"></div>
+  <p class="muted small">It checks against everything in your plan before that semester (so a Y2S2 course counts as done for a Y3S2 course), and preset semester offerings. Planned earlier courses are assumed to pass; preclusions and non-course criteria need manual checking. Unknown codes need a config entry or manual check.</p></div>
+  <div class="card"><h3>Your upcoming NUS modules</h3><table class="tbl"><thead><tr><th>Module</th><th>Sem</th><th>Feasible?</th><th>Details</th></tr></thead><tbody>
+  ${upcoming.map(m => { const r = checkPrereq(ST, m.code, m.sem); return `<tr><td><b>${esc(m.code)}</b> <span class="muted small">${esc(m.title)}</span></td><td>${semLabel(m.sem)}</td><td>${r.ok === null ? '<span class="st idle">unknown</span>' : r.ok ? '<span class="st done">Yes</span>' : '<span class="st gap">Not feasible</span>'}</td><td class="small">${esc([...r.issues, ...r.info].join(" · "))}</td></tr>`; }).join("")}
+  </tbody></table></div>
+  <div class="card"><h3>Preset module matrix <span class="muted small">(by remaining NUS semesters)</span></h3><table class="tbl matrix"><thead><tr><th>Course</th>${future.map(s => `<th>${s.label}</th>`).join("")}<th>Note</th></tr></thead><tbody>
+  ${Object.keys(PREREQ).map(c => `<tr><td><b>${c}</b> <span class="muted small">${esc(PREREQ[c].t)}</span></td>${future.map(s => { const r = checkPrereq(ST, c, s.id); return `<td class="${r.ok ? "ok" : "no"}" title="${esc(r.issues.join("; "))}">${r.ok ? "✓" : "✗"}</td>`; }).join("")}<td class="small">${ST.mods.find(m => m.code === c) ? "In plan · " + semLabel(ST.mods.find(m => m.code === c).sem) : ""}${PREREQ[c].warn ? " · " + esc(PREREQ[c].warn) : ""}</td></tr>`).join("")}
+  </tbody></table></div>`;
+  const go = () => {
+    const c = $("#pc").value.trim().toUpperCase(), s = $("#ps").value; if (!c) return;
+    const r = checkPrereq(ST, c, s);
+    $("#pres").innerHTML = `<div class="result ${r.ok === null ? "" : r.ok ? "okb" : "nob"}"><b>${esc(c)} in ${semLabel(s)}: ${r.ok === null ? "Unknown" : r.ok ? "Feasible ✓" : "Not feasible ✗"}</b><div class="small">${esc([...r.issues, ...r.info].join(" · "))}</div></div>`;
+  };
+  $("#pgo").onclick = go; $("#pc").onkeydown = e => { if (e.key === "Enter") go(); };
+}
+
+/* ---------- Timetable (NUSMods-style, live NUSMods API) ---------- */
+const TT_API = "https://api.nusmods.com/v2/";
+const TT_LATEST = "2026-2027";
+const LT_ABBR = { "Lecture": "LEC", "Tutorial": "TUT", "Laboratory": "LAB", "Recitation": "REC", "Sectional Teaching": "SEC", "Seminar-Style Module Class": "SEM", "Packaged Lecture": "PLEC", "Packaged Tutorial": "PTUT", "Design Lecture": "DLEC", "Tutorial Type 2": "TUT2", "Tutorial Type 3": "TUT3", "Workshop": "WS", "Mini-Project": "MP" };
+const ABBR_LT = Object.fromEntries(Object.entries(LT_ABBR).map(([a, b]) => [b, a]));
+const TT_COLORS = ["#f97316", "#3b82f6", "#10b981", "#a855f7", "#ef4444", "#0ea5e9", "#eab308", "#ec4899", "#14b8a6", "#6366f1", "#84cc16", "#f43f5e"];
+const TT_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const TT_ROW = 60;
+const TTC = { mod: {}, list: {}, ay: {} };
+let TT_SEM = null, TT_PICK = null, TT_SEQ = 0;
+
+const ttSems = () => SEMS.filter(s => s.type !== 3 && !ST.exchangeSems.includes(s.id));
+const ttAY = id => { const y = ST.matricYear + Math.floor(semIdx(id) / 3); return y + "-" + (y + 1); };
+const ttSemNo = id => SEMS[semIdx(id)].type;
+const ttMin = t => +String(t).slice(0, 2) * 60 + +String(t).slice(2, 4);
+const ttHM = m => String(Math.floor(m / 60)).padStart(2, "0") + String(m % 60).padStart(2, "0");
+const ttSort = a => a.sort((x, y) => x.localeCompare(y, undefined, { numeric: true }));
+function ttState(id) { ST.tt = ST.tt || {}; return ST.tt[id] = ST.tt[id] || { mods: {} }; }
+async function ttGet(url) { const r = await fetch(url, { signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }
+async function ttList(ay) { if (TTC.list[ay]) return TTC.list[ay]; try { return TTC.list[ay] = await ttGet(TT_API + ay + "/moduleList.json"); } catch (e) { return []; } }
+async function ttDataAY(id) {
+  if (TTC.ay[id]) return TTC.ay[id];
+  const want = ttAY(id);
+  if ((await ttList(want)).length) return TTC.ay[id] = want;
+  const thisYear = new Date().getFullYear();
+  for (let y = thisYear; y >= thisYear - 5; y--) {
+    const ay = y + "-" + (y + 1);
+    if (ay !== want && (await ttList(ay)).length) return TTC.ay[id] = ay;
+  }
+  ttMsg("Couldn't reach NUSMods or find published data. Check your internet connection; other tabs work offline.", true);
+  return TTC.ay[id] = TT_LATEST;
+}
+async function ttMod(ay, code) {
+  const k = ay + "/" + code;
+  if (TTC.mod[k]) return TTC.mod[k];
+  try {
+    const d = await ttGet(TT_API + ay + "/modules/" + encodeURIComponent(code) + ".json");
+    const m = { code: d.moduleCode, title: d.title, mc: +d.moduleCredit || 0, sems: {} };
+    for (const s of d.semesterData || []) m.sems[s.semester] = { tt: (s.timetable || []).map(l => ({ c: String(l.classNo), t: l.lessonType, d: l.day, s: l.startTime, e: l.endTime, v: l.venue, w: l.weeks })), ex: s.examDate || null, dur: s.examDuration || 0 };
+    try { localStorage.setItem("nus-acad-tt-cache:" + k, JSON.stringify(m)); } catch (e) {}
+    return TTC.mod[k] = m;
+  } catch (e) {
+    try { const c = localStorage.getItem("nus-acad-tt-cache:" + k); if (c) return TTC.mod[k] = Object.assign(JSON.parse(c), { cached: true }); } catch (x) {}
+    return { code, err: String(e.message).includes("404") ? "Not found on NUSMods (AY" + ay.replace("-", "/") + ")" : "Couldn't reach NUSMods. Check your internet connection." };
+  }
+}
+function ttGroups(m, sem) { const g = {}; for (const l of ((m.sems || {})[sem] || {}).tt || []) { g[l.t] = g[l.t] || {}; (g[l.t][l.c] = g[l.t][l.c] || []).push(l); } return g; }
+function ttDefaults(m, sem) { const g = ttGroups(m, sem), o = {}; for (const lt in g) o[lt] = ttSort(Object.keys(g[lt]))[0]; return o; }
+function ttColor(s) { const used = Object.values(s.mods).map(x => x.color); return TT_COLORS.find(c => !used.includes(c)) || TT_COLORS[Object.keys(s.mods).length % TT_COLORS.length]; }
+function ttRanges(a) { const o = []; let i = 0; while (i < a.length) { let j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++; o.push(i === j ? a[i] : a[i] + "–" + a[j]); i = j + 1; } return o.join(", "); }
+function ttWk(w) { if (Array.isArray(w)) return w.length === 13 && w.every((x, i) => x === i + 1) ? "Weeks 1–13" : "Weeks " + ttRanges(w); if (w && w.start) return w.start + " to " + w.end; return ""; }
+function ttWkOverlap(a, b) { return Array.isArray(a) && Array.isArray(b) ? a.some(x => b.includes(x)) : true; }
+function ttMsg(html, warn) { const el = $("#tt-msg"); if (el) el.innerHTML = html ? `<div class="result small mt ${warn ? "nob" : ""}">${html}</div>` : ""; }
+const ttExDate = iso => new Date(iso).toLocaleString("en-SG", { timeZone: "Asia/Singapore", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+async function ttAdd(codes) {
+  ttMsg("");
+  const id = TT_SEM, s = ttState(id), ay = await ttDataAY(id), sem = ttSemNo(id), msgs = [];
+  for (let code of codes) {
+    code = code.trim().toUpperCase(); if (!code) continue;
+    if (s.mods[code]) { msgs.push(esc(code) + " is already on this timetable."); continue; }
+    const m = await ttMod(ay, code);
+    if (m.err) { msgs.push(`<b>${esc(code)}</b>: ${esc(m.err)}`); continue; }
+    if (!m.sems[sem]) { msgs.push(`<b>${esc(code)}</b> isn't offered in Sem ${sem} (AY${ay.replace("-", "/")}), so it wasn't added.`); continue; }
+    s.mods[code] = { cls: ttDefaults(m, sem), color: ttColor(s), hidden: false };
+  }
+  save(); await ttDraw(); if (msgs.length) ttMsg(msgs.join("<br>"), true);
+}
+function ttShareURL() {
+  const s = ttState(TT_SEM);
+  const q = Object.entries(s.mods).map(([c, st]) => c + "=" + Object.entries(st.cls).map(([lt, cn]) => (LT_ABBR[lt] || lt) + ":" + cn).join(",")).join("&");
+  return "https://nusmods.com/timetable/sem-" + ttSemNo(TT_SEM) + "/share?" + q;
+}
+async function ttImport(url) {
+  ttMsg("");
+  let u; try { u = new URL(url.trim()); } catch (e) { ttMsg("That doesn't look like a NUSMods link.", true); return; }
+  if (u.protocol !== "https:" || u.hostname !== "nusmods.com" || !/^\/timetable\/sem-[12]\/share$/.test(u.pathname)) { ttMsg("Use a https://nusmods.com/timetable/sem-1/share or sem-2/share link.", true); return; }
+  const s = ttState(TT_SEM), ay = await ttDataAY(TT_SEM), sem = ttSemNo(TT_SEM), msgs = [];
+  const sm = u.pathname.match(/sem-(\d)/);
+  if (sm && +sm[1] !== sem) msgs.push(`That link is for Sem ${sm[1]}, but you're viewing a Sem ${sem} timetable. Its courses were added here anyway.`);
+  let n = 0;
+  for (const [k, val] of u.searchParams.entries()) {
+    const code = k.toUpperCase(); if (!/^[A-Z]{2,4}\d{4}[A-Z]{0,3}$/.test(code)) continue;
+    const m = await ttMod(ay, code);
+    if (m.err || !m.sems[sem]) { msgs.push(`<b>${esc(code)}</b>: ${m.err ? esc(m.err) : "not offered this semester"}`); continue; }
+    const g = ttGroups(m, sem), cls = ttDefaults(m, sem), tt = m.sems[sem].tt;
+    for (const part of val.split(/[;,](?![^(]*\))/)) {
+      const i = part.indexOf(":"); if (i < 0) continue;
+      const ab = part.slice(0, i), rest = part.slice(i + 1), lt = ABBR_LT[ab] || ab, idx = rest.match(/^\(([\d,]+)\)$/);
+      if (idx) { const l = tt[+idx[1].split(",")[0]]; if (l) cls[l.t] = l.c; }
+      else if (g[lt] && g[lt][rest]) cls[lt] = rest;
+    }
+    s.mods[code] = { cls, color: (s.mods[code] || {}).color || ttColor(s), hidden: false }; n++;
+  }
+  save(); await ttDraw();
+  ttMsg((n ? `Imported ${n} course${n > 1 ? "s" : ""}.` : "No courses found in that link.") + (msgs.length ? "<br>" + msgs.join("<br>") : ""), !n || msgs.length > 0);
+}
+
+function renderTT(v) {
+  const sems = ttSems();
+  if (!sems.length) { v.innerHTML = "<h2>Timetable</h2><div class=card>All regular semesters are marked as exchange. Change exchange semesters in Settings to build a NUS timetable.</div>"; return; }
+  if (!TT_SEM || !sems.find(s => s.id === TT_SEM)) { const nx = sems.find(s => semIdx(s.id) > semIdx(ST.currentSem)); TT_SEM = (nx || sems[sems.length - 1]).id; }
+  v.innerHTML = `<h2>Timetable</h2><p class="muted small" style="margin:0">Works like NUSMods. Add courses, then click any lesson to see its other class slots (dashed) and click one to switch. Uses live data from the NUSMods API.</p>
+  <div class="card"><div class="tt-ctl">
+    <label>Semester<select id="tt-sem">${sems.map(s => `<option value="${s.id}" ${s.id === TT_SEM ? "selected" : ""}>${s.label} · ${s.ay}</option>`).join("")}</select></label>
+    <label>Add course<input id="tt-add" list="tt-dl" placeholder="e.g. IS3150, ST1131" autocomplete="off" style="width:220px"></label><datalist id="tt-dl"></datalist>
+    <button class="btn primary" id="tt-addb">Add</button><button class="btn" id="tt-plan">+ This semester's planner courses</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="tt-share">🔗 NUSMods link</button><button class="btn" id="tt-imp">⬆ Import NUSMods link</button><button class="btn danger" id="tt-clr">Clear</button>
+  </div><div id="tt-msg"></div></div>
+  <div id="tt-body"><div class="card muted">Loading timetable data from NUSMods…</div></div>
+  <p class="muted small">Timetable data comes from <a href="https://api.nusmods.com/v2/" target="_blank">api.nusmods.com</a>. Your class choices save with the rest of the planner and are included in your backup file. Exchange semesters selected in Settings are excluded.</p>`;
+  $("#tt-sem").onchange = e => { TT_SEM = e.target.value; TT_PICK = null; render(); };
+  const add = () => { const val = $("#tt-add").value; $("#tt-add").value = ""; ttAdd(val.split(/[\s,;]+/)); };
+  $("#tt-addb").onclick = add; $("#tt-add").onkeydown = e => { if (e.key === "Enter") add(); };
+  $("#tt-add").onfocus = async () => {
+    const ay = await ttDataAY(TT_SEM), sem = ttSemNo(TT_SEM), l = await ttList(ay), dl = $("#tt-dl");
+    if (!dl || !l.length || dl.dataset.k === ay + sem) return;
+    dl.dataset.k = ay + sem; dl.innerHTML = l.filter(x => !x.semesters || x.semesters.includes(sem)).map(x => `<option value="${esc(x.moduleCode)}">${esc(x.title)}</option>`).join("");
+  };
+  $("#tt-plan").onclick = () => { const s = ttState(TT_SEM), codes = ST.mods.filter(m => m.sem === TT_SEM && !m.exch && !s.mods[m.code]).map(m => m.code); if (!codes.length) return ttMsg("There are no NUS planner courses for this semester that aren't already on the timetable."); ttAdd(codes); };
+  $("#tt-share").onclick = () => {
+    if (!Object.keys(ttState(TT_SEM).mods).length) return ttMsg("Add some courses first.", true);
+    const url = ttShareURL();
+    modal("Open in NUSMods", `<p class="small">This link opens the same timetable on nusmods.com.</p><input id="tt-url" readonly value="${esc(url)}" style="width:100%">`, [{ t: "Close" }, { t: "Copy", fn: async () => { try { await navigator.clipboard.writeText(url); flash("Link copied"); } catch (e) { $("#tt-url").select(); flash("Select and copy the link manually", true); return false; } } }, { t: "Open NUSMods", cls: "primary", fn: () => { window.open(url, "_blank"); } }]);
+  };
+  $("#tt-imp").onclick = () => modal("Import a NUSMods timetable", `<p class="small">In NUSMods, click <b>Share/Sync</b> and copy the link, then paste it here. Its courses and class slots are added to <b>${semLabel(TT_SEM)}</b>.</p><input id="tt-in" placeholder="https://nusmods.com/timetable/sem-2/share?..." style="width:100%">`, [{ t: "Cancel" }, { t: "Import", cls: "primary", fn: () => { ttImport($("#tt-in").value); } }]);
+  $("#tt-clr").onclick = () => modal("Clear this timetable?", `<p>This removes every course from the ${semLabel(TT_SEM)} timetable. Your planner isn't affected.</p>`, [{ t: "Cancel" }, { t: "Clear", cls: "danger", fn: () => { ttState(TT_SEM).mods = {}; TT_PICK = null; save(); ttDraw(); } }]);
+  $("#tt-body").onclick = e => {
+    const s = ttState(TT_SEM), t = e.target;
+    const rm = t.closest("[data-rm]"); if (rm) { delete s.mods[rm.dataset.rm]; if (TT_PICK && TT_PICK.code === rm.dataset.rm) TT_PICK = null; save(); ttDraw(); return; }
+    const hd = t.closest("[data-hide]"); if (hd) { const st = s.mods[hd.dataset.hide]; st.hidden = !st.hidden; save(); ttDraw(); return; }
+    const co = t.closest("[data-col]"); if (co) { const st = s.mods[co.dataset.col]; st.color = TT_COLORS[(TT_COLORS.indexOf(st.color) + 1) % TT_COLORS.length]; save(); ttDraw(); return; }
+    const b = t.closest(".lsn");
+    if (b) {
+      const { code, lt, cn, sel, n } = b.dataset;
+      if (sel === "0") { s.mods[code].cls[lt] = cn; TT_PICK = null; save(); ttDraw(); return; }
+      if (TT_PICK && TT_PICK.code === code && TT_PICK.lt === lt) { TT_PICK = null; ttDraw(); return; }
+      if (+n <= 1) { ttMsg(`${esc(code)} only has one ${esc(lt.toLowerCase())} slot, so there's nothing to switch to.`); return; }
+      TT_PICK = { code, lt }; ttMsg(""); ttDraw(); return;
+    }
+    if (TT_PICK) { TT_PICK = null; ttDraw(); }
+  };
+  ttDraw();
+}
+
+function ttBlock(l, pct, span) {
+  const cls = ["lsn", l.sel ? "" : "ghost", l.sel && l.pick ? "sel" : "", l.clash ? "clash" : "", TT_PICK && !l.pick ? "dim" : ""].join(" ");
+  const w = ((ttMin(l.e) - ttMin(l.s)) / span * 100).toFixed(3) + "%", wk = ttWk(l.w);
+  const tip = `${l.code} ${l.t} [${l.c}]\n${l.d} ${l.s}–${l.e}\n${l.v || "No venue listed"}\n${wk}${l.clash ? "\n⚠ Clashes with another lesson" : ""}${l.sel && l.n > 1 ? "\nClick to see other slots" : l.sel ? "" : "\nClick to choose this slot"}`;
+  return `<div class="${cls}" style="--c:${l.color};left:${pct(ttMin(l.s))};width:calc(${w} - 3px);top:${l.row * TT_ROW + 2}px" data-code="${esc(l.code)}" data-lt="${esc(l.t)}" data-cn="${esc(l.c)}" data-sel="${l.sel ? 1 : 0}" data-n="${l.n}" title="${esc(tip)}"><b>${esc(l.code)}</b>${esc(LT_ABBR[l.t] || l.t)} [${esc(l.c)}]<br>${esc(l.v || "")}${wk && wk !== "Weeks 1–13" ? `<br><i>${esc(wk.replace("Weeks", "Wk"))}</i>` : ""}</div>`;
+}
+
+async function ttDraw() {
+  const seq = ++TT_SEQ, id = TT_SEM, s = ttState(id), sem = ttSemNo(id);
+  const ay = await ttDataAY(id), codes = Object.keys(s.mods), mods = {};
+  await Promise.all(codes.map(async c => { mods[c] = await ttMod(ay, c); }));
+  const body = $("#tt-body");
+  if (seq !== TT_SEQ || TAB !== "tt" || !body) return;
+  const shown = [], ghosts = [];
+  for (const c of codes) {
+    const m = mods[c], st = s.mods[c]; if (m.err || st.hidden) continue;
+    const g = ttGroups(m, sem);
+    for (const lt in g) {
+      const n = Object.keys(g[lt]).length, pick = !!(TT_PICK && TT_PICK.code === c && TT_PICK.lt === lt);
+      for (const cn in g[lt]) {
+        const sel = cn === st.cls[lt]; if (!sel && !pick) continue;
+        for (const l of g[lt][cn]) (sel ? shown : ghosts).push(Object.assign({}, l, { code: c, color: st.color, n, sel, pick }));
+      }
+    }
+  }
+  let clashes = 0;
+  for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++) {
+    const a = shown[i], b = shown[j];
+    if (a.d === b.d && ttMin(a.s) < ttMin(b.e) && ttMin(b.s) < ttMin(a.e) && ttWkOverlap(a.w, b.w)) { a.clash = b.clash = true; clashes++; }
+  }
+  const all = shown.concat(ghosts);
+  let lo = 8 * 60, hi = 18 * 60;
+  for (const l of all) { lo = Math.min(lo, Math.floor(ttMin(l.s) / 60) * 60); hi = Math.max(hi, Math.ceil(ttMin(l.e) / 60) * 60); }
+  const span = hi - lo, hrs = span / 60, pct = m => ((m - lo) / span * 100).toFixed(3) + "%";
+  const days = TT_DAYS.filter((d, i) => i < 5 || all.some(l => l.d === d));
+  const rowsHtml = days.map(d => {
+    const ls = all.filter(l => l.d === d).sort((a, b) => ttMin(a.s) - ttMin(b.s) || b.sel - a.sel), ends = [];
+    for (const l of ls) { let r = ends.findIndex(e => e <= ttMin(l.s)); if (r < 0) { r = ends.length; ends.push(0); } ends[r] = ttMin(l.e); l.row = r; }
+    return `<div class="tt-row"><div class="tt-dl">${d.slice(0, 3)}</div><div class="tt-track" style="height:${Math.max(1, ends.length) * TT_ROW + 4}px">${ls.map(l => ttBlock(l, pct, span)).join("")}</div></div>`;
+  }).join("");
+  const exs = codes.filter(c => !mods[c].err && (mods[c].sems[sem] || {}).ex).map(c => { const x = mods[c].sems[sem], t = new Date(x.ex).getTime(); return { c, s: t, e: t + (x.dur || 120) * 60000 }; });
+  const exClash = new Set(); for (const a of exs) for (const b of exs) if (a !== b && a.s < b.e && b.s < a.e) { exClash.add(a.c); exClash.add(b.c); }
+  let units = 0;
+  const list = codes.map(c => {
+    const m = mods[c], st = s.mods[c], acts = `<button class="icon" data-hide="${esc(c)}" title="${st.hidden ? "Show" : "Hide"} on timetable">${st.hidden ? "🙈" : "👁"}</button><button class="icon" data-rm="${esc(c)}" title="Remove">✕</button>`;
+    if (m.err) return `<tr><td><span class="sw" style="--c:${st.color}"></span></td><td><b>${esc(c)}</b> <span class="bad small">${esc(m.err)}</span></td><td></td><td></td><td></td><td style="text-align:right">${acts}</td></tr>`;
+    units += m.mc;
+    const x = m.sems[sem] || {}, pr = checkPrereq(ST, c, id);
+    const prTxt = pr.ok === null ? "" : pr.ok ? `<span class="st done">Prereqs ✓</span>` : `<span class="st gap" title="${esc(pr.issues.join("; "))}">Prereq issue</span>`;
+    const ex = x.ex ? `<span class="${exClash.has(c) ? "bad" : ""}">${esc(ttExDate(x.ex))} · ${x.dur || 120} min${exClash.has(c) ? " ⚠ clash" : ""}</span>` : `<span class="muted">No exam</span>`;
+    return `<tr class="${st.hidden ? "hidden" : ""}"><td><button class="sw" style="--c:${st.color}" data-col="${esc(c)}" title="Change colour"></button></td><td><b>${esc(c)}</b> <span class="muted small">${esc(m.title)}</span>${m.cached ? ' <span class="pill" title="NUSMods unreachable; showing saved copy">offline copy</span>' : ""}${x.tt ? "" : ' <span class="bad small">not offered this sem</span>'}</td><td>${m.mc}</td><td class="small">${ex}</td><td>${prTxt}</td><td style="text-align:right;white-space:nowrap">${acts}</td></tr>`;
+  }).join("");
+  const preview = ay !== ttAY(id) ? `<div class="result small" style="margin-bottom:12px">⚠ The AY${ttAY(id).replace("-", "/")} timetable isn't on NUSMods yet, so this is a <b>preview using AY${ay.replace("-", "/")} Sem ${sem}</b> slots. Expect some changes when the real timetable comes out. Exam dates are from that year too.</div>` : "";
+  const pickHint = TT_PICK ? `<div class="result small" style="margin-bottom:12px">Choosing a <b>${esc(TT_PICK.lt.toLowerCase())}</b> slot for <b>${esc(TT_PICK.code)}</b>: click a dashed slot. Click anywhere else or press Esc to cancel.</div>` : "";
+  body.innerHTML = `${preview}${pickHint}
+  <div class="row between wrap gap"><div class="small"><b>${codes.length}</b> course${codes.length === 1 ? "" : "s"} · <b>${units}</b> units${clashes ? ` · <span class="bad"><b>${clashes}</b> lesson clash${clashes > 1 ? "es" : ""}</span>` : codes.length ? ` · <span class="good">no lesson clashes</span>` : ""}${exClash.size ? ` · <span class="bad">exam clash</span>` : ""}</div><div class="muted small">${esc(semLabel(id))} · data: AY${ay.replace("-", "/")} Sem ${sem}</div></div>
+  <div class="tt-wrap"><div class="tt" style="--hrs:${hrs}"><div class="tt-row"><div class="tt-dl"></div><div class="tt-hours">${Array.from({ length: hrs }, (_, i) => `<span style="left:${pct(lo + i * 60)}">${ttHM(lo + i * 60)}</span>`).join("")}</div></div>${rowsHtml}</div></div>
+  <div class="card">${codes.length ? `<table class="tbl tt-list"><thead><tr><th></th><th>Course</th><th>Units</th><th>Exam (SGT)</th><th>Prereqs</th><th></th></tr></thead><tbody>${list}</tbody></table>` : `<p class="muted" style="margin:0">No courses yet. Type a code above, or click <b>+ This semester's planner courses</b>.</p>`}</div>`;
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && TT_PICK) { TT_PICK = null; if (TAB === "tt") ttDraw(); } });
+
+/* ---------- Setup and portable backups ---------- */
+function errorMessage(e) { modal('Please check your file',`<p>${esc(e.message || 'Invalid JSON. Check commas, quotes and the example schema.')}</p>`,[{t:'OK'}]); }
+function exportJSON() { download(new Blob([JSON.stringify(ST,null,2)],{type:'application/json'}),'my-plan.json'); }
+async function importPlan(file) {
+  if(!file)return;try{fail(file.size<=5*1024*1024,'Please choose a JSON file smaller than 5 MB.');const candidate=validateState(JSON.parse(await file.text()));
+    modal('Import this plan?',`<p>${candidate.mods.length} modules · matriculation ${candidate.matricYear}. This replaces your current plan. Export a backup first if you need to keep it.</p>`,[{t:'Cancel'},{t:'Import',cls:'primary',fn:()=>{ST=candidate;TT_SEM=null;TT_PICK=null;TTC.ay={};save();render();flash('Plan imported');}}]);
+  }catch(e){errorMessage(e);}
+}
+async function importDegree(file,after) {
+  if(!file)return;try{fail(file.size<=2*1024*1024,'Degree config must be smaller than 2 MB.');const candidate=validateConfig(JSON.parse(await file.text()));after(candidate);}catch(e){errorMessage(e);}
+}
+function presetOptions(value) { return '<option value="">Choose a degree…</option>'+Object.entries(CONFIG.presets).map(([k,d])=>`<option value="${k}" ${value===k?'selected':''}>${esc(d.name)}</option>`).join('')+(ST.customDegree?`<option value="custom" ${value==='custom'?'selected':''}>${esc(ST.customDegree.name)} (imported)</option>`:''); }
+function renderSetup(v) {
+  v.innerHTML=`<h2>Make this planner yours</h2><p class="muted">No personal plan is included. Your data stays in this browser. You can change everything later.</p>${loadError?`<div class="card note">Saved data could not be loaded: ${esc(loadError)}. The saved copy has not been overwritten. Import a backup or start a new plan.</div>`:''}<div class="card form"><h3>1 · Your degree</h3><label>Matriculation year<input id="setup-year" type="number" min="2000" max="2100" value="${ST.matricYear}"></label><label>Degree preset<select id="setup-degree">${presetOptions(ST.customDegree?'custom':ST.degree)}</select></label><label>Or import a custom degree JSON<input id="setup-config" type="file" accept=".json,application/json"></label><p id="setup-custom" class="muted">${esc(ST.customDegree?.name||'Use config/template.json to write your own rules.')}</p><h3>2 · Completed modules and grades</h3><p class="small">One module per line: CODE, units, semester, grade, category. For example: DEMO1000, 4, Y1S1, B+, UE. Use S/U or CS/CU grades for credit-only results.</p><label>Completed modules<textarea id="setup-done" rows="4" placeholder="CODE, units, Y1S1, grade, UE"></textarea></label><h3>3 · Planned future modules</h3><p class="small">One module per line: CODE, units, semester, category. For example: DEMO2000, 4, Y2S1, UE.</p><label>Planned modules<textarea id="setup-plan" rows="4" placeholder="CODE, units, Y2S1, UE"></textarea></label><p id="setup-error" class="bad" role="alert"></p><button class="btn primary" id="setup-start">Create my plan</button></div><div class="card"><h3>Already have a plan?</h3><label class="btn">Import plan JSON<input id="setup-import" type="file" accept=".json,application/json" hidden></label></div>`;
+  let custom=ST.customDegree;
+  $('#setup-config').onchange=e=>importDegree(e.target.files[0],c=>{custom=c;$('#setup-custom').textContent=c.name;const o=document.createElement('option');o.value='custom';o.textContent=c.name+' (imported)';$('#setup-degree').appendChild(o);$('#setup-degree').value='custom';});
+  $('#setup-import').onchange=e=>importPlan(e.target.files[0]);
+  $('#setup-start').onclick=()=>{
+    try{
+      const candidate=defaultState(),choice=$('#setup-degree').value;
+      fail(!!choice,'Choose a degree preset or import a custom degree first.');candidate.matricYear=+$('#setup-year').value;
+      candidate.degree=choice==='custom'?custom.id:choice;candidate.customDegree=choice==='custom'?custom:null;
+      const degree=candidate.customDegree || CONFIG.presets[candidate.degree];candidate.suTotal=degree.suDefaults.total;candidate.suCarryCap=degree.suDefaults.carryCap;
+      const parse=(selector,done)=>$('#'+selector).value.split('\n').filter(l=>l.trim()).map((line,i)=>{const a=line.split(',').map(x=>x.trim());fail(a.length===(done?5:4),`${done?'Completed':'Planned'} line ${i+1}: expected ${done?5:4} comma-separated fields.`);const grade=done?a[3].toUpperCase():'';const credit=['CS','CU'].includes(grade),su=['S','U'].includes(grade);return M({code:a[0].toUpperCase(),title:a[0].toUpperCase(),units:+a[1],sem:a[2].toUpperCase(),cat:a[done?4:3],grading:credit?'CSU':'G',grade,final:done,su,suable:su});});
+      candidate.mods=[...parse('setup-done',true),...parse('setup-plan',false)];candidate.setupComplete=true;
+      ST=validateState(candidate);loadError='';save();render();
+    }catch(e){$('#setup-error').textContent=e.message;}
+  };
+}
+function switchDegree(c,id) {
+  const candidate=clone(ST);candidate.degree=c?c.id:id;candidate.customDegree=c;
+  const degree=c || CONFIG.presets[id];
+  // retain modules with an explicit warning when categories no longer exist
+  const changed=[];for(const m of candidate.mods){if(!Object.hasOwn(degree.categories,m.cat)){m.cat='UE';changed.push(m.code);}if(m.minor&&!Object.hasOwn(degree.minors,m.minor)){m.minor='';m.minorSlot='';}}
+  modal('Use this degree?',`<p>Switch to ${esc(degree.name)}? Existing modules and grades are retained. Review categories, minor tags and specialisation flags against the new rules.</p>${changed.length?`<p>These modules will move to UE because their category is absent: ${esc(changed.join(', '))}.</p>`:''}`, [{t:'Cancel',fn:()=>render()},{t:'Use degree',cls:'primary',fn:()=>{ST=validateState(candidate);save();render();}}]);
+}
+function renderSettings(v) {
+  v.innerHTML=`<h2>Settings & backup</h2><div class="grid2"><div class="card form"><h3>Degree & semesters</h3><label>Degree preset<select id="s-degree">${presetOptions(ST.customDegree?'custom':ST.degree)}</select></label><label>Import custom degree JSON<input type="file" id="s-config" accept=".json,application/json"></label><label>Matriculation year<input id="s-year" type="number" min="2000" max="2100" value="${ST.matricYear}"></label><label>Current semester<select id="s-cur">${SEMS.map(s=>`<option value="${s.id}" ${s.id===ST.currentSem?'selected':''}>${s.label} · ${s.ay}</option>`).join('')}</select></label><div class="two"><label>Total S/U units<input id="s-tot" type="number" min="0" value="${ST.suTotal}"></label><label>Max carried past Y1<input id="s-cap" type="number" min="0" value="${ST.suCarryCap}"></label></div><p class="small muted">Check your cohort's S/U entitlement. Exchange semesters are set in Exchange & Internships and excluded from Timetable.</p><div id="settings-error" role="alert" class="bad"></div></div><div class="card"><h3>Your data</h3><p>Data lives only in this browser's localStorage. Export regularly. Clearing browser data or moving this file may make saved data unavailable. Private browsing and browser settings may prevent persistence.</p><div class="row gap wrap"><button class="btn primary" id="b-bk">Export JSON</button><label class="btn">Import JSON<input id="b-rs" type="file" accept=".json,application/json" hidden></label><button id="b-config" class="btn">Export degree JSON</button><button class="btn danger" id="b-reset">Reset to empty plan</button></div><p class="muted small">Import validates the whole file before replacing anything. Backups include custom degree rules and timetable selections. Never commit your personal my-plan.json.</p></div></div><div class="card"><h3>Requirement sources</h3><ul>${(DEGREE?.sources||[]).map(([a,b])=>`<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul><p class="small muted">Unofficial; not affiliated with NUS. Presets and prerequisites may be outdated. Verify requirements against official NUS / faculty pages and EduRec.</p></div>`;
+  $('#s-degree').onchange=e=>{const id=e.target.value;if(!id){render();return;}switchDegree(id==='custom'?ST.customDegree:null,id);};
+  $('#s-config').onchange=e=>importDegree(e.target.files[0],c=>switchDegree(c,c.id));
+  for(const [id,key] of [['s-year','matricYear'],['s-tot','suTotal'],['s-cap','suCarryCap'],['s-cur','currentSem']])$('#'+id).onchange=e=>{try{const candidate=clone(ST);candidate[key]=key==='currentSem'?e.target.value:+e.target.value;ST=validateState(candidate);TTC.ay={};save();render();}catch(x){$('#settings-error').textContent=x.message;}};
+  $('#b-bk').onclick=exportJSON;$('#b-rs').onchange=e=>importPlan(e.target.files[0]);
+  $('#b-config').onclick=()=>download(new Blob([JSON.stringify(DEGREE,null,2)],{type:'application/json'}),'degree.json');
+  $('#b-reset').onclick=()=>modal('Reset to empty plan?','<p>Export first to keep your plan. Reset removes modules, grades and degree selection from this browser.</p>',[{t:'Cancel'},{t:'Reset',cls:'danger',fn:()=>{ST=defaultState();save();render();}}]);
+}
+function download(blob,name) {const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+/* ---------- boot ---------- */
+ST=load();
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{TT_SEQ++;TAB=t.dataset.tab;render();window.scrollTo(0,0);});
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+render();
+
+</script>
+</body></html>

@@ -1,0 +1,202 @@
+# NUS Academic Planner
+
+A free, unofficial academic planner that runs in your browser. Choose a degree preset, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
+
+![Planner with fictional demo data](docs/planner-demo.png)
+
+## Features
+
+| Tab | What you can do |
+| --- | --- |
+| GPA Dashboard | Track unit-weighted current and predicted GPA, enter final grades, explore S/U choices, view trends and calculate a target GPA. |
+| Planner | Add, edit, move and delete modules across four academic years, including summer terms; record notes and host course mappings. |
+| Requirements | Compare completed and planned units against your selected degree, elective constraints and optional specialisations. |
+| Minors | Match modules against the preset's minor slots. Check residency, eligibility and double counting separately. |
+| Exchange & Internships | Choose exchange semesters, record exchange mappings and manage internship entries. |
+| Prereq Checker | Check listed course prerequisites and semester offerings, and compare preset modules across future NUS semesters. |
+| Timetable | Fetch NUSMods lessons and exams, choose classes, see clashes, and import/export NUSMods share links. Requires internet. |
+| Settings & Backup | Change degree, import custom rules, set matriculation year/current semester/S/U allowance, and import/export plan JSON. |
+
+## Quick start
+
+1. Select **Code → Download ZIP** on GitHub, then extract the ZIP. Alternatively:
+
+   ```sh
+   git clone https://github.com/shounakm4/nus-academic-planner.git
+   cd nus-academic-planner
+   ```
+
+2. Double-click **index.html**. Chrome, Safari and Firefox all work with the app's standard browser features. Use a recent version. Safari was checked manually; see [validation details](docs/validation.md) for the exact scope tested.
+3. Complete the setup screen. Everything except live timetable data works offline, including setup and JSON imports. Keep the HTML in a stable location and export backups.
+
+Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets are embedded. There are no remote fonts, libraries, analytics or login services. The JSON files in `config/` are editable copies, not files the app fetches on startup.
+
+## First-time setup
+
+Enter your matriculation year and select a preset:
+
+- **BAIS AY2025/26**: an example based on a supplied planner, with common curriculum, core, industry experience, programme electives, unrestricted electives, DPPM specialisation, and two example minors.
+- **Custom degree (blank)**: no requirements, minors or prerequisites. Edit and import `config/template.json` to add your own rules.
+- **Custom JSON**: use the file picker to load your own degree config. This works offline. Your custom config is stored with your plan and included in every backup.
+
+The BAIS preset is **not an official or complete degree audit**. It retains the example planner's rules; alternative industry-experience routes, exemptions, preclusions and detailed double counting need manual verification. Choosing a preset does not insert any modules into your plan.
+
+You may leave the module fields empty. To enter modules during setup, use one line per module:
+
+```text
+Completed: CODE, units, semester, grade, category
+Planned:   CODE, units, semester, category
+```
+
+Enter only the values, without the `Completed:` / `Planned:` labels. For example:
+
+```text
+DEMO1000, 4, Y1S1, B+, UE
+```
+
+The `DEMO` codes in the examples and screenshot are fictional. Replace them with your own codes. Semester IDs are `Y1S1`, `Y1S2`, `Y1ST` (summer), continuing through `Y4ST`. Category IDs come from the chosen degree config; `UE` is always available. Completed grades can be letter grades, `S`, `U`, `CS`, or `CU`.
+
+## Entering and changing modules
+
+Use **Planner → + add** in the desired semester, or **GPA Dashboard → + Add module** in the current semester. Enter the code, title, units, semester and requirement category. Click a planner module to edit or move it. Duplicate codes are rejected; the app models one attempt per code. For retakes, keep the official GPA history separately rather than assuming this planner models every retake policy.
+
+For a completed module, choose its actual grade and tick **Final result (completed)** in its editor. Tick **S/U exercised** only for eligible graded modules. Alternatively, in the GPA tab, turn on **Grades are out**, enter actual grades and finalise each result. Predicted grades remain separate from actual results. Change the current semester in Settings to show that semester on the dashboard.
+
+- Current GPA uses final letter grades, weighted by units. F contributes zero grade points.
+- Predicted GPA includes final results plus entered predictions. Empty predictions do not contribute.
+- S/U, CS/CU and exchange modules do not contribute to GPA.
+- Requirements count final passed results as completed; F, U and CU earn no completed units. Planned progress assumes non-final modules pass.
+- Units planned includes all entries in the planner; it is a workload total, not a certification of graduation credit.
+- Check S/U eligibility and entitlement for your cohort; preset defaults are examples. Update the total and carry cap in Settings.
+
+Mark exchange modules in their editor, select credit-only grading, and enter the host course mapping. In **Exchange & Internships**, tick exchange semesters to exclude them from the NUS timetable. No semester is excluded by default. Add and edit internships in that tab.
+
+Changing degree in Settings retains your modules and grades. You see a confirmation before the change; categories absent from the new preset move to UE, and unavailable minor tags are removed. Review all category assignments and specialisation flags afterward. Reset returns to an empty plan and unset degree.
+
+## Bulk entry with JSON
+
+1. Copy [examples/my-plan.example.json](examples/my-plan.example.json) to `my-plan.json`.
+2. Edit the copied file in a text editor, preserving valid JSON (double quotes, no trailing commas or JavaScript comments).
+3. Open **Settings & Backup → Import JSON**. The setup screen also has an **Import plan JSON** option.
+4. Review the module count and confirm replacement. Invalid files show an error and leave your current plan intact.
+5. Export JSON after importing and whenever you make substantial changes.
+
+`my-plan.json` is ignored by Git. Do not publish your personal backups or grades. Degree config JSON and plan JSON have different schemas: use **Import custom degree JSON** for rules, and **Import JSON** for a complete plan. Imports are limited to 2 MB for degree configs and 5 MB for plans.
+
+### Full plan schema
+
+The example contains every state field, and every module field, including fields you can leave empty:
+
+| Field | Meaning |
+| --- | --- |
+| `v` | Plan schema version: `1`. |
+| `setupComplete` | `true` for a ready-to-use imported plan; `false` to show setup. |
+| `matricYear` | Whole calendar year, 2000–2100; used to derive semester academic years. |
+| `degree` | Built-in preset ID (`bais-ay2526`, `template`) or the ID of `customDegree`. |
+| `customDegree` | `null` for a built-in preset, or a complete degree config object. Its `id` must equal `degree`. |
+| `currentSem` | Current semester ID, for example `Y2S1`. |
+| `gradesOut` | Whether final-grade controls are enabled in GPA Dashboard. |
+| `suTotal`, `suCarryCap` | Your total S/U allowance and maximum carried beyond Year 1, in units. |
+| `targetGpa`, `remainingGradedUnits` | Inputs for the target calculator, not graduation requirements. |
+| `exchangeSems` | Array of semester IDs to exclude from NUS timetable building; default `[]`. |
+| `internships` | Array of `{sem,name,code,period,credit,notes}` objects; text fields describe your placement and credit approval. Default `[]`. |
+| `mods` | Array of module objects described below. Default `[]`. |
+| `tt` | Timetable choices by semester, described below. Default `{}`. |
+
+A module has:
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Unique letters/numbers/hyphens/underscores identifier; use a new value for every module. |
+| `code`, `title` | Uppercase module code and readable title. Codes must be unique. |
+| `units` | Positive number, at least 0.5. |
+| `sem`, `cat` | Semester ID and one category ID from your degree config. |
+| `grading` | `G` for letter grading, `CSU` for CS/CU, `EXCH` for exchange credit. |
+| `suable`, `su` | Whether S/U is eligible and whether exercised. Both are booleans. `su` requires eligible `G` grading. |
+| `grade`, `pred` | Actual and predicted grades. Empty string means unset. `pred` accepts letter grades. `G` accepts letter grades or S/U; credit-only grading accepts CS/CU. |
+| `final` | `true` if the actual result is final. A final result needs a grade. |
+| `spec` | Include this module in matching preset specialisations; it must also be in their code lists. |
+| `minor`, `minorSlot` | Minor ID or empty string; `minorSlot` is retained metadata. Minor progress matches configured eligible codes/prefixes automatically. |
+| `exch`, `hostCourse` | Exchange boolean and host course mapping text. `exch` requires `EXCH` grading. |
+| `note` | Your optional note. |
+| `split` | Usually `null`; for a module spanning semesters use e.g. `{"Y1S1":2,"Y1S2":2}`. Values must sum to `units` and include `sem`. The grade belongs to `sem`; split only changes planner workload. |
+
+`tt` uses `{ "Y2S1": { "mods": { "CS1010": { "cls": { "Lecture": "01" }, "color": "#3b82f6", "hidden": false } } } }`. Lesson types map to class-number strings. Choices are backed up; live lesson data is fetched separately and may change. Leave this empty and use the UI unless you know the NUSMods lesson types and class numbers.
+
+## Writing a degree config
+
+Copy [config/template.json](config/template.json), rename its ID and name, then edit it. Standard JSON cannot contain comments, so the template has a `_comments` object documenting each field. The app ignores that documentation object. See [config/bais-ay2526.json](config/bais-ay2526.json) for populated examples.
+
+| Field | Explanation |
+| --- | --- |
+| `schemaVersion` | Must be `1`. |
+| `id` | Unique degree/cohort ID using letters, numbers, hyphens or underscores. Prefer lowercase. |
+| `name` | Display name, including degree and admission cohort. |
+| `totalUnits` | Positive total graduation requirement. |
+| `categories` | Object mapping category IDs to labels. Include `UE`. Each module is assigned one category. |
+| `requirements` | Array of rule objects; see below. An empty list means no tracked requirements. |
+| `specialisations` | Object mapping IDs to `{name,codes,minCount,minNus}`. Counts matching modules with `spec: true`; `minNus` excludes exchange. Multiple specialisations can be represented. |
+| `minors` | Object mapping IDs to `{name,host,slots,notes}`. Each slot has `{name,opts}` and optional `prefixes`. `opts` lists exact codes; `prefixes` match code beginnings. Each module fills at most one slot per minor; untagged modules may match automatically. Tag a module with a minor ID to limit matching to that minor. Residency and double counting are manual checks. |
+| `prereq` | Map of module codes to prerequisite records, described below. |
+| `sources` | Array of `[label, httpsURL]` pairs pointing to official sources for your cohort. |
+| `notes` | Array of degree-level guidance strings displayed in Requirements. |
+| `suDefaults` | `{total,carryCap}` used at setup. Confirm the values for the cohort. Switching degree later preserves your current S/U settings. |
+| `_comments` | Optional documentation object. Does not affect calculations. |
+
+Each requirement has `id`, `name`, `group`, `units`, `categories` and `codes`. With `codes` present, a module must match a listed code and, if categories are supplied, a listed category. With no codes, it matches the categories. Both lists empty matches nothing. Use distinct rules/category assignments to avoid accidental double counting. The engine does not solve competing allocations between overlapping rules.
+
+Optional `constraints` is a list of subset checks. Each check can have `categories`, `minLevel`, `minCount`, `maxCount` and `minNus`. For example, `{"minLevel":4,"minCount":3}` requires three Level-4000-or-higher modules among those matching the requirement. Level is inferred from the first digit in a module code. All constraints must pass before the row reports Complete/Planned.
+
+Optional `overflowFrom` lists earlier requirement IDs whose units above their targets count here. A referenced rule must not itself receive overflow. Avoid overlapping source rules. The BAIS example uses excess ID/CD and programme-elective units toward UE. Constraint failures still need manual checking even if units overflow.
+
+A prerequisite record is `{t,u,s,pre,warn?}`:
+
+- `t`: title; `u`: units, used to suggest module details in the editor.
+- `s`: offered semesters, e.g. `[1,2]`; `3` means special term. `[]` means offerings are unknown.
+- `pre`: alternatives (**OR**). Within each alternative, groups are **AND**. Within each group, codes are **OR**. For example, `[[["CS1010","CS1101S"],["MA1521"]]]` means `(CS1010 or CS1101S) and MA1521`.
+- `pre: []`: no listed course prerequisites. Unknown module codes remain **Unknown**, rather than being declared eligible.
+- `warn`: optional text shown with the check. Encode qualifications the simple course checker cannot evaluate here.
+
+The checker considers earlier planned courses as assumed passes, ignores final F/U/CU results, and requires a prerequisite to be in an earlier semester. It does not verify enrolment rights, preclusions, minimum GPA, A-Level qualifications, concurrent prerequisites, or official exchange mapping approval.
+
+To make a preset available offline in the built-in selector, maintain its entry in the clearly marked `CONFIG.presets` block near the top of the script in `index.html`, and keep the corresponding JSON file identical. Simply editing a JSON file on disk does not change embedded presets; import that file in Settings to use it immediately.
+
+## Timetable and NUSMods
+
+The Timetable tab needs internet and uses the public [NUSMods API](https://api.nusmods.com/v2/). It requests module data at `https://api.nusmods.com/v2/<AY>/modules/<CODE>.json`. Other tabs make no network requests. External source links open only when you click them.
+
+Choose a semester, add module codes or use **This semester's planner courses**, then click a lesson to choose another class. Lesson and exam clashes are highlighted. Hidden courses remain saved. Timetable choices do not add modules to your degree plan.
+
+For future academic years without published data, the app searches recent academic years for the latest available data (current calendar year back through five previous start years). A notice identifies the actual data year. **Fallback lessons and exam dates are previews from that year**, not promises about future offerings. Network failures show a clear error; previously cached module data may be displayed as an offline copy. Reload the page to retry discovery after reconnecting.
+
+- **Export/share**: click **NUSMods link**, then copy the URL or open NUSMods. The link includes module codes and class choices, so share it only if you intend to share those details.
+- **Import**: in NUSMods, use **Share/Sync**, copy the full `https://nusmods.com/timetable/sem-1/share?...` (or `sem-2`) link, then choose **Import NUSMods link** here. Select the right target semester first. The app warns on semester mismatch and uses available classes where a shared class is unavailable.
+- A share link does not contain your degree plan, grades or backups. It does not encode the academic year; choose the correct semester/year in the receiving app.
+
+## Backup and restore
+
+There is no cloud sync. Data lives only in your browser under localStorage key `nus-acad-planner-v1`, with a separate `nus-acad-tt-cache:` namespace for timetable cache. **Export JSON regularly. Clearing browser data erases your plan.** Each browser has separate storage. Private browsing, browser policies, and `file://` storage differences can prevent reliable persistence; moving/renaming the HTML may also separate it from saved data. If saving is unavailable, the app warns that the plan is only in the current window: export before closing it.
+
+To move computers/browsers, export JSON, transfer the file privately, then import it on the other device. A backup contains custom degree rules, module notes, grades, exchange semesters, internships and timetable class selections. Import validates the entire candidate before confirmation and replacement. Keep your old export until you have checked the restored plan.
+
+## Contributing
+
+To submit a new degree preset:
+
+1. Fork the repo, copy `config/template.json`, and name your preset by degree and cohort.
+2. Fill every applicable field, cite official faculty/cohort sources in `sources`, and describe unsupported rules in `notes`.
+3. Add the same object to `CONFIG.presets` in `index.html` for offline selection.
+4. Run `npm ci && npm test` (development only; Node 20.19+ or a current LTS). Test the preset manually in your browser using fictional data and check any borderline rules.
+5. Open a PR explaining the cohort, official sources, rule interpretation and checks performed. Include no personal plan, grades, API keys, or browser data. Conventional commit titles such as `feat: add degree cohort preset` are welcome.
+
+No Node installation or `npm` command is needed to **use** the planner. Development tests use jsdom for DOM and calculation checks, plus manual Safari checks; they are not a substitute for full real-browser coverage.
+
+## GitHub Pages
+
+To offer a hosted version, the repository owner can enable **Settings → Pages → Deploy from a branch → main → / (root)**. The same `index.html` works as a static site. Hosted and downloaded copies have separate browser storage: export/import JSON to move between them. GitHub Pages is optional; downloading the HTML continues to work offline.
+
+## Disclaimer and license
+
+Unofficial and **not affiliated with NUS**. Always verify requirements against official NUS / faculty pages and EduRec. The prerequisite database and degree/minor presets may be outdated or incomplete. This tool cannot confirm graduation eligibility, course access or mapping approval.
+
+[MIT license](LICENSE).
