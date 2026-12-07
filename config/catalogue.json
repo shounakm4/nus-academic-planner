@@ -5,6 +5,352 @@
   "latestResearchedCohort": 2026,
   "faculties": [
     {
+      "id": "chs",
+      "name": "College of Humanities and Sciences (CHS)",
+      "source": "https://chs.nus.edu.sg/programmes/",
+      "degrees": [
+        {
+          "id": "chs-fass-anthropology",
+          "name": "BSocSci (Honours) — Anthropology",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-anthropology"
+        },
+        {
+          "id": "chs-fass-communications-new-media",
+          "name": "BSocSci (Honours) — Communications and New Media",
+          "family": "cnm",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-communications-new-media"
+        },
+        {
+          "id": "chs-fass-economics",
+          "name": "BSocSci (Honours) — Economics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-economics"
+        },
+        {
+          "id": "chs-fass-english-language-linguistics",
+          "name": "BA (Honours) — English Language and Linguistics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-english-language-linguistics"
+        },
+        {
+          "id": "chs-fass-english-literature",
+          "name": "BA (Honours) — English Literature",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-english-literature"
+        },
+        {
+          "id": "chs-fass-geography",
+          "name": "BSocSci (Honours) — Geography",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-geography"
+        },
+        {
+          "id": "chs-fass-global-studies",
+          "name": "BA (Honours) — Global Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-global-studies"
+        },
+        {
+          "id": "chs-fass-history",
+          "name": "BA (Honours) — History",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-history"
+        },
+        {
+          "id": "chs-fass-japanese-studies",
+          "name": "BA (Honours) — Japanese Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-japanese-studies"
+        },
+        {
+          "id": "chs-fass-malay-studies",
+          "name": "BA (Honours) — Malay Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-malay-studies"
+        },
+        {
+          "id": "chs-fass-philosophy",
+          "name": "BA (Honours) — Philosophy",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-philosophy"
+        },
+        {
+          "id": "chs-fass-political-science",
+          "name": "BSocSci (Honours) — Political Science",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-political-science"
+        },
+        {
+          "id": "chs-fass-psychology",
+          "name": "BSocSci (Honours) — Psychology",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-psychology"
+        },
+        {
+          "id": "chs-fass-social-work",
+          "name": "BSocSci (Honours) — Social Work",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-social-work"
+        },
+        {
+          "id": "chs-fass-sociology",
+          "name": "BSocSci (Honours) — Sociology",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-sociology"
+        },
+        {
+          "id": "chs-fass-south-asian-studies",
+          "name": "BA (Honours) — South Asian Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-south-asian-studies"
+        },
+        {
+          "id": "chs-fass-southeast-asian-studies",
+          "name": "BA (Honours) — Southeast Asian Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-southeast-asian-studies"
+        },
+        {
+          "id": "chs-fass-theatre-performance-studies",
+          "name": "BA (Honours) — Theatre and Performance Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "courseProgrammeId": "fass-theatre-performance-studies"
+        },
+        {
+          "id": "chs-fass-chinese-language",
+          "name": "BA (Honours) — Chinese Language",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
+          "endYear": 2025,
+          "courseProgrammeId": "fass-chinese-language"
+        },
+        {
+          "id": "chs-fass-chinese-studies",
+          "name": "BA (Honours) — Chinese Studies",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
+          "endYear": 2025,
+          "courseProgrammeId": "fass-chinese-studies"
+        },
+        {
+          "id": "chs-fass-chinese-languages-cultures",
+          "name": "BA (Honours) — Chinese Languages and Cultures",
+          "family": "chs",
+          "startYear": 2026,
+          "years": 4,
+          "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
+          "courseProgrammeId": "fass-chinese-languages-cultures"
+        },
+        {
+          "id": "chs-fass-chinese-studies-bilingual",
+          "name": "BA (Honours) — Chinese Studies (Bilingual)",
+          "family": "chs",
+          "startYear": 2026,
+          "years": 4,
+          "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
+          "courseProgrammeId": "fass-chinese-studies-bilingual"
+        },
+        {
+          "id": "chs-fass-ppe",
+          "name": "BA (Honours) — Philosophy, Politics and Economics",
+          "family": "ppe",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://chs.nus.edu.sg/programmes/ppe/",
+          "notes": [
+            "Direct-admission cross-disciplinary programme; use its own major requirements."
+          ],
+          "courseProgrammeId": "fass-ppe"
+        },
+        {
+          "id": "chs-fass-gix",
+          "name": "BSc (Honours) — Geospatial Intelligence",
+          "family": "gi",
+          "startYear": 2026,
+          "years": 4,
+          "source": "https://fass.nus.edu.sg/news/2026/03/08/nus-to-offer-asias-first-bachelors-level-geospatial-intelligence-programme/",
+          "notes": [
+            "CHS cross-disciplinary programme led by FASS Geography with School of Computing; not in AY2024/25 or AY2025/26."
+          ],
+          "courseProgrammeId": "fass-gix"
+        },
+        {
+          "id": "chs-fos-chemistry",
+          "name": "BSc (Honours) — Chemistry",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-chemistry"
+        },
+        {
+          "id": "chs-fos-food-science-technology",
+          "name": "BSc (Honours) — Food Science and Technology",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-food-science-technology"
+        },
+        {
+          "id": "chs-fos-life-sciences",
+          "name": "BSc (Honours) — Life Sciences",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-life-sciences"
+        },
+        {
+          "id": "chs-fos-mathematics",
+          "name": "BSc (Honours) — Mathematics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-mathematics"
+        },
+        {
+          "id": "chs-fos-pharmaceutical-science",
+          "name": "BSc (Honours) — Pharmaceutical Science",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-pharmaceutical-science"
+        },
+        {
+          "id": "chs-fos-physics",
+          "name": "BSc (Honours) — Physics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-physics"
+        },
+        {
+          "id": "chs-fos-quantitative-finance",
+          "name": "BSc (Honours) — Quantitative Finance",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-quantitative-finance"
+        },
+        {
+          "id": "chs-fos-statistics",
+          "name": "BSc (Honours) — Statistics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
+          "courseProgrammeId": "fos-statistics"
+        },
+        {
+          "id": "chs-fos-dsa",
+          "name": "BSc (Honours) — Data Science and Analytics",
+          "family": "chs",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://chs.nus.edu.sg/programmes/common-curriculum/social-sciences/",
+          "endYear": 2025,
+          "courseProgrammeId": "fos-dsa"
+        },
+        {
+          "id": "chs-fos-dsaai",
+          "name": "BSc (Honours) — Data Science and Applied AI",
+          "family": "chs",
+          "startYear": 2026,
+          "years": 4,
+          "source": "https://chs.nus.edu.sg/programmes/common-curriculum/social-sciences/",
+          "courseProgrammeId": "fos-dsaai"
+        },
+        {
+          "id": "chs-fos-dse",
+          "name": "BSc (Honours) — Data Science and Economics",
+          "family": "dse",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://chs.nus.edu.sg/programmes/dse/",
+          "notes": [
+            "Cross-disciplinary programme; do not assume the standard 60-unit primary-major block without checking programme requirements."
+          ],
+          "courseProgrammeId": "fos-dse"
+        },
+        {
+          "id": "chs-fos-bes",
+          "name": "Bachelor of Environmental Studies (Honours)",
+          "family": "bes",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://chs.nus.edu.sg/programmes/bes/",
+          "notes": [
+            "Joint FASS/FoS cross-disciplinary degree; grouped here for a single catalogue entry."
+          ],
+          "courseProgrammeId": "fos-bes"
+        }
+      ]
+    },
+    {
       "id": "fass",
       "name": "Faculty of Arts and Social Sciences (CHS)",
       "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
@@ -411,7 +757,8 @@
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-computing/undergraduate-education/",
           "notes": [
             "Joint CDE/Computing programme; uses the same CDE framework through either faculty selection."
-          ]
+          ],
+          "courseProgrammeId": "cde-computer-engineering"
         }
       ]
     },
@@ -728,6 +1075,240 @@
         {
           "id": "music-bmus",
           "name": "Bachelor of Music (Honours)",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-violin",
+          "name": "BMus (Honours) — Violin Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-viola",
+          "name": "BMus (Honours) — Viola Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-cello",
+          "name": "BMus (Honours) — Cello Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-double-bass",
+          "name": "BMus (Honours) — Double Bass Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-flute",
+          "name": "BMus (Honours) — Flute Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-oboe",
+          "name": "BMus (Honours) — Oboe Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-clarinet",
+          "name": "BMus (Honours) — Clarinet Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-bassoon",
+          "name": "BMus (Honours) — Bassoon Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-french-horn",
+          "name": "BMus (Honours) — French Horn Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-trumpet",
+          "name": "BMus (Honours) — Trumpet Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-trombone",
+          "name": "BMus (Honours) — Trombone Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-tuba",
+          "name": "BMus (Honours) — Tuba Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-percussion",
+          "name": "BMus (Honours) — Percussion Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-harp",
+          "name": "BMus (Honours) — Harp Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ],
+          "courseProgrammeId": "music-orchestral"
+        },
+        {
+          "id": "music-piano",
+          "name": "BMus (Honours) — Piano Performance",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-voice",
+          "name": "BMus (Honours) — Voice",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-composition",
+          "name": "BMus (Honours) — Composition",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-audio",
+          "name": "BMus (Honours) — Audio Arts and Sciences",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-society",
+          "name": "BMus (Honours) — Music and Society",
+          "family": "music",
+          "startYear": 2024,
+          "years": 4,
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
+          "notes": [
+            "20 major-study areas; programme total160 units, but major-specific courses differ. Do not treat each instrumental specialisation as a separate degree."
+          ]
+        },
+        {
+          "id": "music-production",
+          "name": "BMus (Honours) — Music, Collaboration and Production",
           "family": "music",
           "startYear": 2024,
           "years": 4,

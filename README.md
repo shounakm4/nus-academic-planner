@@ -4,16 +4,18 @@ A free, unofficial academic planner that runs in your browser. Choose your matri
 
 ![Planner with fictional demo data](docs/planner-demo.png)
 
+![CHS compulsory-course checklist with fictional demo grades](docs/compulsory-demo.png)
+
 ## Features
 
 | Tab | What you can do |
 | --- | --- |
 | GPA Dashboard | Track unit-weighted current and predicted GPA, enter final grades, explore S/U choices, view trends and calculate a target GPA. |
 | Planner | Add, edit, move and delete modules across programme-appropriate academic years, including summer terms; record notes and host course mappings. |
-| Requirements | Compare completed and planned units against your selected degree, elective constraints and optional specialisations. |
+| Requirements | Track compulsory course/choice groups, plan missing courses, inspect official sources and manual checks, and compare degree unit targets. |
 | Minors | Match modules against the preset's minor slots. Check residency, eligibility and double counting separately. |
 | Exchange & Internships | Choose exchange semesters, record exchange mappings and manage internship entries. |
-| Prereq Checker | Check listed course prerequisites and semester offerings, and compare preset modules across future NUS semesters. |
+| Prereq Checker | Check dated prerequisite AND/OR trees and minimum grades offline; inspect published prerequisite/preclusion text and semester offerings. |
 | Timetable | Fetch NUSMods lessons and exams, choose classes, see clashes, and import/export NUSMods share links. Requires internet. |
 | Settings & Backup | Change degree, import custom rules, set matriculation year/current semester/S/U allowance, and import/export plan JSON. |
 
@@ -39,6 +41,7 @@ The catalogue covers admission cohorts **AY2024/25 onward**, with researched ver
 
 | Faculty / school | Built-in curriculum coverage |
 | --- | --- |
+| **College of Humanities and Sciences (CHS)** | Explicit combined bucket for the ordinary FASS/FoS majors and CHS cross-disciplinary programmes; professional Pharmacy stays outside CHS. |
 | Arts and Social Sciences (CHS) | BA/BSocSci major choices, including separate CNM, PPE and Geospatial Intelligence allocations. |
 | Science (CHS) | BSc majors; separate Data Science and Economics, Environmental Studies and professional Pharmacy frameworks. |
 | Computing | BComp programmes and Business Analytics; Computer Engineering uses the joint CDE framework. |
@@ -48,18 +51,22 @@ The catalogue covers admission cohorts **AY2024/25 onward**, with researched ver
 | Law | LLB minimum-credit framework; AY2024/25 CWNA and AY2025/26+ GPA handled separately. |
 | Medicine | Five-year MBBS planner; no assumed modular-credit total or standard GPA. |
 | Nursing | BSc, honours and post-registration Nursing Practice pathways with distinct totals. |
-| Music | BMus curriculum unit structure; music-major course/ensemble details require individual checking. |
+| Music | Twenty named music-major choices with shared and major-specific compulsory lists; ensembles and open baskets remain manual. |
 | SCALE | BIT, BTech Engineering and archived 2024 Computing routes, with programme-specific totals and advanced-placement notes. |
 
-There are 86 catalogue degree/major options across these 11 provider groups, including historical name variants and joint provision. Choices are filtered for each cohort; this is not 86 independent full course audits. New programmes such as AI/Robotics (2025) and Geospatial Intelligence (2026) are not offered to earlier matriculation years. Historical Chinese and Data Science programme names are retained for their older cohorts. Graduate-only units and NUS College are shown as nonselectable explanations; NUSC students choose their home degree and must account for their NUSC substitutions separately.
+The catalogue has 142 selector entries across 11 undergraduate provider groups plus the explicit CHS bucket. This includes CHS aliases, music majors, historical names and joint provision; these are not 142 separate degrees. Choices are filtered by admission cohort. New programmes such as AI/Robotics (2025) and Geospatial Intelligence (2026) are unavailable to earlier cohorts. Historical Chinese and Data Science programme names remain loadable. Graduate-only units and NUS College appear as nonselectable explanations; NUSC students select their home degree and check substitutions separately.
 
-**Coverage matters:** built-in presets track researched **faculty/common, major/programme and elective unit buckets**, not every compulsory module, level restriction, track or minor. A status of **Unit target met** is not a graduation certification. Double degrees, NUSC/UTCP/RVRC/SPS arrangements, transfers, exemptions, approved overlaps and special tracks need manual verification or a custom degree config. Presets do not insert modules or awarded exemption credits into your plan. Ordinary GE is not added again on top of CHS or healthcare common curricula.
+**Requirements now includes actual compulsory course lists and one-of choices**, researched from official NUS curricula. Select a course beside a missing requirement and click **Add to plan** to open its editable module form. Nothing is inserted automatically. A course choice is satisfied by the stated number of distinct eligible codes, with final passing grades needed for completed status. The course checklist is separate from category-based unit totals; an approved overlap does not create extra earned units.
 
-To use your own exact rules, choose **Custom degree JSON → Blank custom degree**, or use the custom-config file picker with [config/template.json](config/template.json). Import works offline and your custom config is saved in backups. **Export degree JSON** produces the resolved faculty/degree/cohort config, which you can extend with exact course requirements before re-importing.
+**Coverage matters:** compulsory core is not a complete graduation audit. Open elective baskets, level minima, optional tracks, placements, exemptions, NUSC/UTCP/RVRC/SPS arrangements and double-counting approvals remain visible manual checks. Dentistry's public curriculum supplies compulsory subjects without a definitive module-code mapping, so those subjects appear as manual requirements. Historical AY2024/25–AY2025/26 SCALE engineering compulsory-code lists were not established from cohort-specific public evidence; current lists are labelled baselines. MBBS phase codes are cross-referenced to the later official table. See the [course research and coverage notes](docs/research/course-data.md) for source-specific limitations. **Unit target met** and **course conditions matched** are planning results, not graduation or registration approval.
+
+To use your own exact rules, choose **Custom degree JSON → Blank custom degree**, or use the custom-config file picker with [config/template.json](config/template.json). Import works offline and your custom config is saved in backups. **Export degree JSON** produces the resolved faculty/degree/cohort config, which you can extend and re-import.
 
 The former BAIS example is no longer offered in the new-plan selector. Its old rules remain hidden under `config/legacy/` solely to keep existing local plans and JSON backups loadable; existing users can switch to a researched faculty framework without losing their modules.
 
-Research and source details: [faculty/degree catalogue](docs/research/faculty-degree-catalogue.md), [common curricula](docs/research/common-curriculum.md), [professional programmes](docs/research/professional-degrees.md), [SCALE frameworks](docs/research/scale-frameworks.md). Every resolved preset also includes source links under Settings.
+Course-level evidence: [CHS](docs/research/chs-compulsory-modules.md), [Computing/Business](docs/research/computing-business-compulsory-modules.md), [CDE/SCALE](docs/research/cde-scale-compulsory-modules.md), [professional/music](docs/research/professional-music-compulsory-modules.md).
+
+Framework research and source details: [faculty/degree catalogue](docs/research/faculty-degree-catalogue.md), [common curricula](docs/research/common-curriculum.md), [professional programmes](docs/research/professional-degrees.md), [SCALE frameworks](docs/research/scale-frameworks.md). Every resolved preset also includes source links under Settings.
 
 You may leave the module fields empty. To enter modules during setup, use one line per module:
 
@@ -92,6 +99,12 @@ For a completed module, choose its actual grade and tick **Final result (complet
 Mark exchange modules in their editor, select credit-only grading, and enter the host course mapping. In **Exchange & Internships**, tick exchange semesters to exclude them from the NUS timetable. No semester is excluded by default. Add and edit internships in that tab.
 
 Changing degree in Settings retains your modules and grades. You see a confirmation before the change; categories absent from the new preset move to UE, and unavailable minor tags are removed. Review all category assignments and specialisation flags afterward. Reset returns to an empty plan and unset degree.
+
+## Offline prerequisite checks
+
+Compulsory choices and their prerequisite dependency chains have bundled AY2024/25, AY2025/26 and AY2026/27 course snapshots. [NUS CourseReg directs students to NUSMods for prerequisites and preclusions](https://nus.edu.sg/coursereg/course_information_undergraduate.html); these dated NUSMods records complement direct departmental sources where available. The checker displays the published text and source. It does not fetch new data while checking.
+
+Curriculum selection uses **admission cohort**; prerequisite metadata uses **the academic year when you plan to take the course**. Future or missing-year records use a visibly dated preceding snapshot and remain unconfirmed. Arbitrary electives outside the bundled catalogue remain unknown. AND/OR course conditions retain minimum grades: an S/U result or predicted pass cannot establish an unknown minimum letter grade. Corequisites, preclusions, qualifications, progression and programme restrictions can require manual confirmation even when course conditions match. Check current official advice and EduRec before registration.
 
 ## Bulk entry with JSON
 
@@ -159,6 +172,8 @@ Copy [config/template.json](config/template.json), rename its ID and name, then 
 | `requirements` | Array of rule objects; see below. An empty list means no tracked requirements. |
 | `specialisations` | Object mapping IDs to `{name,codes,minCount,minNus}`. Counts matching modules with `spec: true`; `minNus` excludes exchange. Multiple specialisations can be represented. |
 | `minors` | Object mapping IDs to `{name,host,slots,notes}`. Each slot has `{name,opts}` and optional `prefixes`. `opts` lists exact codes; `prefixes` match code beginnings. Each module fills at most one slot per minor; untagged modules may match automatically. Tag a module with a minor ID to limit matching to that minor. Residency and double counting are manual checks. |
+| `requiredCourses` | Optional array of `{id,name,codes,choose,units,category,source?,notes?}` for compulsory checklists. Exact codes; `choose` distinct alternatives required. `units:null` means unverified units. Does not automatically award credit. |
+| `manualChecks` | Optional array of `{name,detail,source?}` for conditions/baskets that require human review. |
 | `prereq` | Map of module codes to prerequisite records, described below. |
 | `sources` | Array of `[label, httpsURL]` pairs pointing to official sources for your cohort. |
 | `notes` | Array of degree-level guidance strings displayed in Requirements. |
@@ -171,12 +186,13 @@ Optional `constraints` is a list of subset checks. Each check can have `categori
 
 Optional `overflowFrom` lists earlier requirement IDs whose units above their targets count here. A referenced rule must not itself receive overflow. Avoid overlapping source rules. Legacy/custom rules may use overflow; the faculty frameworks do not automatically allocate excess units across buckets. Constraint failures still need manual checking even if units overflow.
 
-A prerequisite record is `{t,u,s,pre,warn?}`:
+A custom prerequisite record is `{t,u,s,pre,warn?,source?}`. This simple custom format differs from the dated built-in catalogue tree:
 
 - `t`: title; `u`: units, used to suggest module details in the editor.
 - `s`: offered semesters, e.g. `[1,2]`; `3` means special term. `[]` means offerings are unknown.
 - `pre`: alternatives (**OR**). Within each alternative, groups are **AND**. Within each group, codes are **OR**. For example, `[[["CS1010","CS1101S"],["MA1521"]]]` means `(CS1010 or CS1101S) and MA1521`.
 - `pre: []`: no listed course prerequisites. Unknown module codes remain **Unknown**, rather than being declared eligible.
+- `source`: optional HTTPS source URL.
 - `warn`: optional text shown with the check. Encode qualifications the simple course checker cannot evaluate here.
 
 The checker considers earlier planned courses as assumed passes, ignores final F/U/CU results, and requires a prerequisite to be in an earlier semester. It does not verify enrolment rights, preclusions, minimum GPA, A-Level qualifications, concurrent prerequisites, or official exchange mapping approval.
@@ -209,7 +225,7 @@ To submit a new degree preset:
 
 1. Fork the repo, copy `config/template.json`, and name your preset by degree and cohort.
 2. Fill every applicable field, cite official faculty/cohort sources in `sources`, and describe unsupported rules in `notes`. Future or unverified cohorts must remain labelled as baselines.
-3. For shared faculty support, update `config/catalogue.json` and the dated version in `config/faculties/`, then run `npm run sync-config`. Keep degree/cohort exceptions separate and cite official sources. A standalone custom config can also be submitted with import instructions.
+3. For course-level support, add a cited programme/cohort version under `config/course-research/`. Preserve one-of choices, manual conditions and honest cohort coverage. Update dated prerequisite metadata separately as described in [course data maintenance](docs/research/course-data.md). For shared faculty support, update `config/catalogue.json` and the dated version in `config/faculties/`, then run `npm run sync-config`. Keep degree/cohort exceptions separate and cite official sources. A standalone custom config can also be submitted with import instructions.
 4. Run `npm ci && npm test` (development only; Node 20.19+ or a current LTS). Test the preset manually in your browser using fictional data and check any borderline rules.
 5. Open a PR explaining the cohort, official sources, rule interpretation and checks performed. Include no personal plan, grades, API keys, or browser data. Conventional commit titles such as `feat: add degree cohort preset` are welcome.
 
@@ -217,7 +233,7 @@ No Node installation or `npm` command is needed to **use** the planner. Developm
 
 ## GitHub Pages
 
-To offer a hosted version, the repository owner can enable **Settings → Pages → Deploy from a branch → main → / (root)**. The same `index.html` works as a static site. Hosted and downloaded copies have separate browser storage: export/import JSON to move between them. GitHub Pages is optional; downloading the HTML continues to work offline.
+The [hosted planner](https://shounakm4.github.io/nus-academic-planner/) is already enabled. Deployment uses **Settings → Pages → Deploy from a branch → main → / (root)**. The same `index.html` works as a static site. Hosted and downloaded copies have separate browser storage: export/import JSON to move between them. GitHub Pages is optional; downloading the HTML continues to work offline.
 
 ## Disclaimer and license
 

@@ -32,9 +32,13 @@
     "sources": "Array of [label, https URL].",
     "notes": "Degree notes displayed in Requirements.",
     "suDefaults": "{total:32,carryCap:12}; examples only; verify your entitlement.",
-    "durationYears": "Planning horizon1–8 years; existing plan semesters remain preserved when switching.",
-    "gradingSystem": "nus-gpa, professional or law-legacy. Nonstandard systems disable the GPA dashboard."
+    "durationYears": "Planning horizon1\u20138 years; existing plan semesters remain preserved when switching.",
+    "gradingSystem": "nus-gpa, professional or law-legacy. Nonstandard systems disable the GPA dashboard.",
+    "requiredCourses": "Optional course checklist: [{id,name,codes:[exact codes],choose:1,units:4,category:CORE,source:https URL,notes:optional}]. choose is distinct alternatives needed. units may be null. No automatic credit or exemptions.",
+    "manualChecks": "Optional [{name,detail,source:https URL}] for open baskets, conditional requirements or requirements without verified course codes."
   },
   "durationYears": 4,
-  "gradingSystem": "nus-gpa"
+  "gradingSystem": "nus-gpa",
+  "requiredCourses": [],
+  "manualChecks": []
 }

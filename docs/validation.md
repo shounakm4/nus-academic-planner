@@ -6,7 +6,7 @@ Checked on 7 December 2026.
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.
 
-24 core DOM/calculation checks and 16 faculty/cohort checks pass using jsdom:
+24 core DOM/calculation checks, 16 faculty/cohort checks and 14 course/prerequisite checks pass using jsdom:
 
 - Empty first launch, unset degree and generic storage key.
 - Embedded presets match the JSON copies and pass config validation.
@@ -28,9 +28,9 @@ Network behavior tests use deterministic mock responses. A separate live request
 
 ## Faculty/cohort extension
 
-The faculty suite validates and renders **316 degree/cohort combinations** across2024,2025,2026 and a future baseline. It checks:
+The faculty suite validates and renders **526 degree/cohort combinations** across2024,2025,2026 and a future baseline. It checks:
 
-- All11 undergraduate provider groups and source JSON/embedded-config consistency.
+- All11 undergraduate provider groups plus the combined CHS bucket and source JSON/embedded-config consistency.
 - Faculty filtering, degree introductions/renames and baseline warnings.
 - CDE2024 common60 versus2025+ common40, CHS XDP exceptions, Business Accountancy/Real Estate, Pharmacy and joint CEG.
 - MBBS five-year horizon and professional/non-GPA treatment; Law2024 CWNA versus2025+GPA.
@@ -38,6 +38,21 @@ The faculty suite validates and renders **316 degree/cohort combinations** acros
 - Confirmation before degree/year changes, retaining module grades and handling incompatible categories.
 - Compatibility with old BAIS backups and imported custom configs.
 - Zero-unit milestones and the researched S/U conversion/window policies.
+
+## Course-level extension
+
+The added course suite checks:
+
+- Every selector/cohort resolves a course list or explicit research gap; CHS aliases match their home-major lists.
+- Programme-prescribed CHS pillars replace generic choices.
+- Alternative choices, passing/failed results, and one-course planning buttons.
+- Pharmacy cohort changes, Law zero-unit milestones and Dentistry subject-only gaps.
+- Nested AND/OR prerequisite trees, semester ordering and minimum-grade thresholds.
+- Qualification alternatives omitted from a course tree remain manual, rather than falsely rejecting an eligible A-level route.
+- Unconfirmed/S/U grades remain manual where a letter-grade threshold cannot be established.
+- Snapshot selection follows planned academic year; future and unknown data stay cautious.
+- Direct departmental source links, custom-degree export/import round trips and unsafe URL rejection.
+- No runtime errors or live data fetches in these offline flows.
 
 ## Safari checks
 
@@ -49,6 +64,8 @@ Manually checked in Safari through a local HTTP preview:
 - Settings → matriculation2028 presents a confirmation with an explicit unverified2026 baseline notice.
 - After confirmation, all three modules/grades remain and the framework changes to40 common /80 major /40UE.
 - Updated `planner-demo.png` captures the2024 CDE requirements with fictional DEMO codes.
+
+The course extension was also opened in Safari: CHS bucket → Statistics → confirmation → Requirements displayed16 course/choice groups with sources and eligibility notes. Fictional DEMO modules/grades remained intact. `compulsory-demo.png` records that view.
 
 Earlier Safari checks also exercised module addition, predicted grading and example-file import. See the first published commit for that snapshot; the current tests retain export/import coverage.
 

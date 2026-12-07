@@ -1,0 +1,6492 @@
+[
+  {
+    "programmeId": "soc-common",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "Computing common curriculum and cohort requirements",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "is1108",
+            "name": "Digital and AI Ethics",
+            "codes": [
+              "IS1108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only exact shared ethics course is listed here. Programming and communication GE defaults are degree-specific. Other GE pillars and ID/CD baskets require approved choices, not invented compulsory codes."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Remaining common curriculum",
+            "detail": "Pass approved GE courses and 12 units of ID/CD with at least 2 ID and at most 1 CD course.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "Computing common curriculum and cohort requirements",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "is1108",
+            "name": "Digital and AI Ethics",
+            "codes": [
+              "IS1108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only exact shared ethics course is listed here. Programming and communication GE defaults are degree-specific. Other GE pillars and ID/CD baskets require approved choices, not invented compulsory codes."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Remaining common curriculum",
+            "detail": "Pass approved GE courses and 12 units of ID/CD with at least 2 ID and at most 1 CD course.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "Computing common curriculum and cohort requirements",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "is1108",
+            "name": "Digital and AI Ethics",
+            "codes": [
+              "IS1108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only exact shared ethics course is listed here. Programming and communication GE defaults are degree-specific. Other GE pillars and ID/CD baskets require approved choices, not invented compulsory codes."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Remaining common curriculum",
+            "detail": "Pass approved GE courses and 12 units of ID/CD with at least 2 ID and at most 1 CD course.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-cs",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS Computing CS cohort 2024/2025",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1101s",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1101S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2660",
+            "name": "Communicating in the Information Age",
+            "codes": [
+              "ES2660"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030s",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040s",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2109s",
+            "name": "Introduction to AI and Machine Learning",
+            "codes": [
+              "CS2109S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3230",
+            "name": "Design and Analysis of Algorithms",
+            "codes": [
+              "CS3230"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T must be taken in the same semester."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Breadth, depth and industry experience",
+            "detail": "32-unit breadth/depth basket has focus-area, Level 4000, code and industry-experience constraints. At least 6 and at most 12 industry units; approved dissertation substitution has GPA/unit conditions. No single internship code is universally compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computing CS cohort 2025/2026",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1101s",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1101S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2660",
+            "name": "Communicating in the Information Age",
+            "codes": [
+              "ES2660"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030s",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040s",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2109s",
+            "name": "Introduction to AI and Machine Learning",
+            "codes": [
+              "CS2109S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3230",
+            "name": "Design and Analysis of Algorithms",
+            "codes": [
+              "CS3230"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T must be taken in the same semester."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Breadth, depth and industry experience",
+            "detail": "32-unit breadth/depth basket has focus-area, Level 4000, code and industry-experience constraints. At least 6 and at most 12 industry units; approved dissertation substitution has GPA/unit conditions. No single internship code is universally compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computing CS cohort 2026/2027",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1101s",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1101S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2660",
+            "name": "Communicating in the Information Age",
+            "codes": [
+              "ES2660"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030s",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040s",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2109s",
+            "name": "Introduction to AI and Machine Learning",
+            "codes": [
+              "CS2109S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3230",
+            "name": "Design and Analysis of Algorithms",
+            "codes": [
+              "CS3230"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T must be taken in the same semester.",
+          "AY2026/27 allows eligible UTW/RVX CELC courses instead of ES2660; these prefix-based substitutions need manual verification."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Breadth, depth and industry experience",
+            "detail": "32-unit breadth/depth basket has focus-area, Level 4000, code and industry-experience constraints. At least 6 and at most 12 industry units; approved dissertation substitution has GPA/unit conditions. No single internship code is universally compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/cs/cs-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-infosec",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS Computing ISC cohort 2024/2025",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2105",
+            "name": "Introduction to Computer Networks",
+            "codes": [
+              "CS2105"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2107",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "CS2107"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3235",
+            "name": "Computer Security",
+            "codes": [
+              "CS3235"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4231",
+            "name": "Information Security Management",
+            "codes": [
+              "IS4231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T are twinned."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Security capstone/practice pathway",
+            "detail": "AY2024/25 and 2025/26: IFS4205(8 units) OR both CS4238 and IFS4103(4+4). AY2026/27 also permits 8 units from CS4105, CS4238, IFS4103; IFS4205 discontinued from AY2027/28. Do not treat these as independent choose-one 4-unit options.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-24-25/"
+          },
+          {
+            "name": "Programme electives and computing breadth",
+            "detail": "8 security elective units plus 12 computing breadth units, with at least 6 units approved industrial experience; check course-level/code/residency restrictions.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computing ISC cohort 2025/2026",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2105",
+            "name": "Introduction to Computer Networks",
+            "codes": [
+              "CS2105"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2107",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "CS2107"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3235",
+            "name": "Computer Security",
+            "codes": [
+              "CS3235"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4231",
+            "name": "Information Security Management",
+            "codes": [
+              "IS4231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T are twinned."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Security capstone/practice pathway",
+            "detail": "AY2024/25 and 2025/26: IFS4205(8 units) OR both CS4238 and IFS4103(4+4). AY2026/27 also permits 8 units from CS4105, CS4238, IFS4103; IFS4205 discontinued from AY2027/28. Do not treat these as independent choose-one 4-unit options.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-25-26/"
+          },
+          {
+            "name": "Programme electives and computing breadth",
+            "detail": "8 security elective units plus 12 computing breadth units, with at least 6 units approved industrial experience; check course-level/code/residency restrictions.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computing ISC cohort 2026/2027",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computer Organisation",
+            "codes": [
+              "CS2100"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2105",
+            "name": "Introduction to Computer Networks",
+            "codes": [
+              "CS2105"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2106",
+            "name": "Introduction to Operating Systems",
+            "codes": [
+              "CS2106"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2107",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "CS2107"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3235",
+            "name": "Computer Security",
+            "codes": [
+              "CS3235"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4231",
+            "name": "Information Security Management",
+            "codes": [
+              "IS4231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "CS2101 and CS2103T are twinned."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Security capstone/practice pathway",
+            "detail": "AY2024/25 and 2025/26: IFS4205(8 units) OR both CS4238 and IFS4103(4+4). AY2026/27 also permits 8 units from CS4105, CS4238, IFS4103; IFS4205 discontinued from AY2027/28. Do not treat these as independent choose-one 4-unit options.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-26-27/"
+          },
+          {
+            "name": "Programme electives and computing breadth",
+            "detail": "8 security elective units plus 12 computing breadth units, with at least 6 units approved industrial experience; check course-level/code/residency restrictions.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/isc/isc-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-bza",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS Computing BA cohort 2024/2025",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010A",
+              "CS1010S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "CS1010S is the stated Semester 2 substitution for cohort 2024; residential substitutions require approval."
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra: choose one",
+            "codes": [
+              "MA1522",
+              "MA2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2101",
+            "name": "Econometrics Modeling for Business Analytics",
+            "codes": [
+              "BT2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt3103",
+            "name": "Application Systems Development for Business Analytics",
+            "codes": [
+              "BT3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt4103",
+            "name": "Business Analytics Capstone Project",
+            "codes": [
+              "BT4103"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units of approved industry experience or BT4101 dissertation; alternatives and GPA/unit eligibility are not represented as one compulsory internship.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-24-25/"
+          },
+          {
+            "name": "Business Analytics electives",
+            "detail": "5 approved electives, at least 3 Level 4000 and at least 3 BT-coded.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computing BA cohort 2025/2026",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "CS1010S is the stated Semester 2 substitution for cohort 2024; residential substitutions require approval."
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra: choose one",
+            "codes": [
+              "MA1522",
+              "MA2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2101",
+            "name": "Econometrics Modeling for Business Analytics",
+            "codes": [
+              "BT2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt3103",
+            "name": "Application Systems Development for Business Analytics",
+            "codes": [
+              "BT3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt4103",
+            "name": "Business Analytics Capstone Project",
+            "codes": [
+              "BT4103"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units of approved industry experience or BT4101 dissertation; alternatives and GPA/unit eligibility are not represented as one compulsory internship.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-25-26/"
+          },
+          {
+            "name": "Business Analytics electives",
+            "detail": "5 approved electives, at least 3 Level 4000 and at least 3 BT-coded.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computing BA cohort 2026/2027",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "CS1010S is the stated Semester 2 substitution for cohort 2024; residential substitutions require approval."
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra: choose one",
+            "codes": [
+              "MA1522",
+              "MA2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2101",
+            "name": "Econometrics Modeling for Business Analytics",
+            "codes": [
+              "BT2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt3103",
+            "name": "Application Systems Development for Business Analytics",
+            "codes": [
+              "BT3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bt4103",
+            "name": "Business Analytics Capstone Project",
+            "codes": [
+              "BT4103"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units of approved industry experience or BT4101 dissertation; alternatives and GPA/unit eligibility are not represented as one compulsory internship.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-26-27/"
+          },
+          {
+            "name": "Business Analytics electives",
+            "detail": "5 approved electives, at least 3 Level 4000 and at least 3 BT-coded.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ba/ba-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-is",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS Computing IS cohort 2024/2025",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/is/is-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010j",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010J"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt2102",
+            "name": "Database course: choose one",
+            "codes": [
+              "BT2102",
+              "CS2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2102",
+            "name": "Requirements Analysis for Business IT Systems",
+            "codes": [
+              "IS2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2103",
+            "name": "Server-side/full-stack software engineering I",
+            "codes": [
+              "IS2103",
+              "IS2108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3106",
+            "name": "Interface/full-stack software engineering II",
+            "codes": [
+              "IS3106",
+              "IS3108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4103",
+            "name": "Information Systems/AI solutioning capstone",
+            "codes": [
+              "IS4103",
+              "IS4108"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1312",
+            "name": "Calculus: choose one",
+            "codes": [
+              "MA1312",
+              "MA1521",
+              "MA2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "AY2024/25 Information Systems curriculum, for students who did not opt into BAIS. New course titles/approved replacements appear on the current cohort page."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation and electives",
+            "detail": "12-unit industry/dissertation route and 5 approved programme electives with at least 3 Level 4000. Internship/dissertation eligibility and alternative routes require separate checks.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/is/is-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-bais",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS Computing BAIS cohort 2024/2025",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-24-25/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology: approved opt-in equivalents",
+            "codes": [
+              "CS1010A",
+              "CS1010J",
+              "CS1010S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "2024 opt-in page explicitly allowsCS1010J/CS1010S instead ofCS1010A."
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "The cohort page flags transition footnotes. Confirm any priorCS2102 approval withSoC; not added as unconditional alternative."
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2108",
+            "name": "Full-stack Software Engineering for AI Solutions I",
+            "codes": [
+              "IS2108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2109",
+            "name": "AI and Machine Learning Techniques I",
+            "codes": [
+              "IS2109"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4108",
+            "name": "AI Solutioning Capstone Project",
+            "codes": [
+              "IS4108"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus: approved opt-in equivalents",
+            "codes": [
+              "MA1521",
+              "MA1312",
+              "MA2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "MA1312 orMA2002 allowed if already completed before opting in; otherwise useMA1521. Source footnote hasMA521 typo but summary table identifiesMA1521."
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "For opt-in BAIS students from cohort 2024; IS2102 is an elective, not BAIS compulsory core."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units approved industry experience or CP4101 subject to eligibility. Alternative routes include one 6-month internship, two 3-month internships, or a 3-month internship plus specified additional courses.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-24-25/"
+          },
+          {
+            "name": "Programme elective constraints",
+            "detail": "5 approved electives, at least 3 Level 4000; do not treat every specialisation/elective option as compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-24-25/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computing BAIS cohort 2025/2026",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2108",
+            "name": "Full-stack Software Engineering for AI Solutions I",
+            "codes": [
+              "IS2108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2109",
+            "name": "AI and Machine Learning Techniques I",
+            "codes": [
+              "IS2109"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4108",
+            "name": "AI Solutioning Capstone Project",
+            "codes": [
+              "IS4108"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units approved industry experience or CP4101 subject to eligibility. Alternative routes include one 6-month internship, two 3-month internships, or a 3-month internship plus specified additional courses.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-25-26/"
+          },
+          {
+            "name": "Programme elective constraints",
+            "detail": "5 approved electives, at least 3 Level 4000; do not treat every specialisation/elective option as compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computing BAIS cohort 2026/2027",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1010a",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt1101",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "BT1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bt2102",
+            "name": "Data Management and Visualisation",
+            "codes": [
+              "BT2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2030",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2101",
+            "name": "Business and Technical Communication",
+            "codes": [
+              "IS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2108",
+            "name": "Full-stack Software Engineering for AI Solutions I",
+            "codes": [
+              "IS2108"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is2109",
+            "name": "AI and Machine Learning Techniques I",
+            "codes": [
+              "IS2109"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is3103",
+            "name": "Digital Transformation and Leadership Communication",
+            "codes": [
+              "IS3103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "is4108",
+            "name": "AI Solutioning Capstone Project",
+            "codes": [
+              "IS4108"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "Industry/dissertation route",
+            "detail": "12 units approved industry experience or CP4101 subject to eligibility. Alternative routes include one 6-month internship, two 3-month internships, or a 3-month internship plus specified additional courses.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-26-27/"
+          },
+          {
+            "name": "Programme elective constraints",
+            "detail": "5 approved electives, at least 3 Level 4000; do not treat every specialisation/elective option as compulsory.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/bais/bais-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "soc-ai",
+    "versions": [
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computing AI cohort 2025/2026",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/ai/ai-25-26/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1101s",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1101S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2660",
+            "name": "Communicating in the Information Age",
+            "codes": [
+              "ES2660"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs2030s",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040s",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3230",
+            "name": "Design and Analysis of Algorithms",
+            "codes": [
+              "CS3230"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2109s",
+            "name": "Introduction to AI and Machine Learning",
+            "codes": [
+              "CS2109S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3263",
+            "name": "Foundations of Artificial Intelligence",
+            "codes": [
+              "CS3263"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3264",
+            "name": "Foundations of Machine Learning",
+            "codes": [
+              "CS3264"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3268",
+            "name": "Responsible AI: from Algorithms to Impact",
+            "codes": [
+              "CS3268"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2251",
+            "name": "Optimization for Machine Learning",
+            "codes": [
+              "CS2251"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs4243",
+            "name": "Perception: choose Computer Vision or NLP",
+            "codes": [
+              "CS4243",
+              "CS4248"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2100",
+            "name": "Computing systems/software engineering choice",
+            "codes": [
+              "CS2100",
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101x",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101X"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "or faculty-approved equivalent"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "Deduplicated the source page repeated CS3263/CS3264 bullet points; each course is required once."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "AI breadth/depth and industrial experience",
+            "detail": "20 breadth/depth units with technical-elective, Level 4000, code and 6\u201312 industry-unit constraints; dissertation substitution is conditional.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ai/ai-25-26/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computing AI cohort 2026/2027",
+            "https://www.comp.nus.edu.sg/cug/per-cohort/ai/ai-26-27/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cs1101s",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1101S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2660",
+            "name": "Communicating in the Information Age",
+            "codes": [
+              "ES2660"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Data Literacy: choose one approved course",
+            "codes": [
+              "GEA1000",
+              "BT1101",
+              "ST1131",
+              "DSA1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs2030s",
+            "name": "Programming Methodology II",
+            "codes": [
+              "CS2030S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040s",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3230",
+            "name": "Design and Analysis of Algorithms",
+            "codes": [
+              "CS3230"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2109s",
+            "name": "Introduction to AI and Machine Learning",
+            "codes": [
+              "CS2109S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3263",
+            "name": "Foundations of Artificial Intelligence",
+            "codes": [
+              "CS3263"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3264",
+            "name": "Foundations of Machine Learning",
+            "codes": [
+              "CS3264"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs3268",
+            "name": "Responsible AI: from Algorithms to Impact",
+            "codes": [
+              "CS3268"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1231s",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231S"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2251",
+            "name": "Optimization for Machine Learning",
+            "codes": [
+              "CS2251"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1521",
+            "name": "Calculus for Computing",
+            "codes": [
+              "MA1521"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1522",
+            "name": "Linear Algebra for Computing",
+            "codes": [
+              "MA1522"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "st2334",
+            "name": "Probability and Statistics",
+            "codes": [
+              "ST2334"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs4243",
+            "name": "Perception: choose Computer Vision or NLP",
+            "codes": [
+              "CS4243",
+              "CS4248"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2101",
+            "name": "Effective Communication for Computing Professionals",
+            "codes": [
+              "CS2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2103t",
+            "name": "Software Engineering",
+            "codes": [
+              "CS2103T"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Standard single-degree curriculum. Approved exemptions, residential-college substitutions and double-degree rules may replace listed defaults.",
+          "Deduplicated the source page repeated CS3263/CS3264 bullet points; each course is required once.",
+          "CS2101 and CS2103T must be taken in same semester."
+        ],
+        "includes": [
+          "soc-common"
+        ],
+        "manual": [
+          {
+            "name": "AI breadth/depth and industrial experience",
+            "detail": "20 breadth/depth units with technical-elective, Level 4000, code and 6\u201312 industry-unit constraints; dissertation substitution is conditional.",
+            "source": "https://www.comp.nus.edu.sg/cug/per-cohort/ai/ai-26-27/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-common",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA cohort curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ],
+          [
+            "Field Service Project",
+            "https://bba.nus.edu.sg/field-service-project-fsp4003/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsp1702",
+            "name": "Legal Environment of Business",
+            "codes": [
+              "BSP1702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bsp1703",
+            "name": "Managerial Economics",
+            "codes": [
+              "BSP1703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "dao1704",
+            "name": "Decision Analytics using Spreadsheets and AI",
+            "codes": [
+              "DAO1704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2002",
+            "name": "Business Communication for Leaders",
+            "codes": [
+              "ES2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "re1707",
+            "name": "Real Estate, Society and Enterprise",
+            "codes": [
+              "RE1707"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "mno2707",
+            "name": "Business Ethics",
+            "codes": [
+              "MNO2707"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "fsp4003",
+            "name": "Field Service Project",
+            "codes": [
+              "FSP4003"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "acc1701",
+            "name": "Accounting for Decision Makers",
+            "codes": [
+              "ACC1701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt1705",
+            "name": "Principles of Marketing",
+            "codes": [
+              "MKT1705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno1706",
+            "name": "Organisational Behaviour",
+            "codes": [
+              "MNO1706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2702",
+            "name": "Programming for Business Analytics and AI",
+            "codes": [
+              "DAO2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2703",
+            "name": "Operations and Technology Management",
+            "codes": [
+              "DAO2703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin2704",
+            "name": "Finance",
+            "codes": [
+              "FIN2704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Shared Environment and Function courses are compulsory for standard BBA single-degree students; module exemptions/college variants can change defaults.",
+          "DAO1704 normally classifies under GEI; if used for GEI an extra 4 UE units are required. RE1707 and MNO2707 are 2 units each."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Other General Education pillars",
+            "detail": "Pass one approved course in each of six GE pillars; do not replace approved baskets by arbitrary exact codes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          },
+          {
+            "name": "Work Experience Milestone",
+            "detail": "Includes required Career Compass Starter Workshops and approved work experience; verify completion independently.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          },
+          {
+            "name": "Global Experience Milestone",
+            "detail": "Complete a significant approved overseas experience; source lists eligible routes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA cohort curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ],
+          [
+            "Field Service Project",
+            "https://bba.nus.edu.sg/field-service-project-fsp4003/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsp1702",
+            "name": "Legal Environment of Business",
+            "codes": [
+              "BSP1702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bsp1703",
+            "name": "Managerial Economics",
+            "codes": [
+              "BSP1703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "dao1704",
+            "name": "Decision Analytics using Spreadsheets and AI",
+            "codes": [
+              "DAO1704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2002",
+            "name": "Business Communication for Leaders",
+            "codes": [
+              "ES2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "re1707",
+            "name": "Real Estate, Society and Enterprise",
+            "codes": [
+              "RE1707"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "mno2707",
+            "name": "Business Ethics",
+            "codes": [
+              "MNO2707"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "fsp4003",
+            "name": "Field Service Project",
+            "codes": [
+              "FSP4003"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "acc1701",
+            "name": "Accounting for Decision Makers",
+            "codes": [
+              "ACC1701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt1705",
+            "name": "Principles of Marketing",
+            "codes": [
+              "MKT1705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno1706",
+            "name": "Organisational Behaviour",
+            "codes": [
+              "MNO1706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2702",
+            "name": "Programming for Business Analytics and AI",
+            "codes": [
+              "DAO2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2703",
+            "name": "Operations and Technology Management",
+            "codes": [
+              "DAO2703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin2704",
+            "name": "Finance",
+            "codes": [
+              "FIN2704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Shared Environment and Function courses are compulsory for standard BBA single-degree students; module exemptions/college variants can change defaults.",
+          "DAO1704 normally classifies under GEI; if used for GEI an extra 4 UE units are required. RE1707 and MNO2707 are 2 units each."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Other General Education pillars",
+            "detail": "Pass one approved course in each of six GE pillars; do not replace approved baskets by arbitrary exact codes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          },
+          {
+            "name": "Work Experience Milestone",
+            "detail": "Includes required Career Compass Starter Workshops and approved work experience; verify completion independently.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          },
+          {
+            "name": "Global Experience Milestone",
+            "detail": "Complete a significant approved overseas experience; source lists eligible routes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA cohort curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ],
+          [
+            "Field Service Project",
+            "https://bba.nus.edu.sg/field-service-project-fsp4003/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsp1702",
+            "name": "Legal Environment of Business",
+            "codes": [
+              "BSP1702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "bsp1703",
+            "name": "Managerial Economics",
+            "codes": [
+              "BSP1703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "dao1704",
+            "name": "Decision Analytics using Spreadsheets and AI",
+            "codes": [
+              "DAO1704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2002",
+            "name": "Business Communication for Leaders",
+            "codes": [
+              "ES2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "re1708",
+            "name": "Real Estate, Society and Enterprise",
+            "codes": [
+              "RE1708"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "mno2708",
+            "name": "Business Ethics and Society",
+            "codes": [
+              "MNO2708"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "fsp4003",
+            "name": "Field Service Project",
+            "codes": [
+              "FSP4003"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "acc1701",
+            "name": "Accounting for Decision Makers",
+            "codes": [
+              "ACC1701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt1705",
+            "name": "Principles of Marketing",
+            "codes": [
+              "MKT1705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno1706",
+            "name": "Organisational Behaviour",
+            "codes": [
+              "MNO1706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2702",
+            "name": "Programming for Business Analytics and AI",
+            "codes": [
+              "DAO2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dao2703",
+            "name": "Operations and Technology Management",
+            "codes": [
+              "DAO2703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin2704",
+            "name": "Finance",
+            "codes": [
+              "FIN2704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Shared Environment and Function courses are compulsory for standard BBA single-degree students; module exemptions/college variants can change defaults.",
+          "DAO1704 compulsory and classified under Digital Literacy for cohort 2026."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "Other General Education pillars",
+            "detail": "Pass one approved course in each of six GE pillars; do not replace approved baskets by arbitrary exact codes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          },
+          {
+            "name": "Work Experience Milestone",
+            "detail": "Includes required Career Compass Starter Workshops and approved work experience; verify completion independently.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          },
+          {
+            "name": "Global Experience Milestone",
+            "detail": "Complete a significant approved overseas experience; source lists eligible routes.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-accountancy",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "acc2706",
+            "name": "ACC2706",
+            "codes": [
+              "ACC2706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2707",
+            "name": "ACC2707",
+            "codes": [
+              "ACC2707"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2708",
+            "name": "ACC2708",
+            "codes": [
+              "ACC2708"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2727",
+            "name": "ACC2727",
+            "codes": [
+              "ACC2727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3702",
+            "name": "ACC3702",
+            "codes": [
+              "ACC3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3703",
+            "name": "ACC3703",
+            "codes": [
+              "ACC3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3706",
+            "name": "ACC3706",
+            "codes": [
+              "ACC3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3727",
+            "name": "ACC3727",
+            "codes": [
+              "ACC3727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4701",
+            "name": "ACC4701",
+            "codes": [
+              "ACC4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4702",
+            "name": "ACC4702",
+            "codes": [
+              "ACC4702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4703",
+            "name": "ACC4703",
+            "codes": [
+              "ACC4703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses.",
+          "Transition: students who completed BOTH ACC2709 and ACC3701 by AY2025/26 Semester 1 need not read the new ACC2727+ACC3727 pair. This requires a joint/date check, not independent substitutions."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "acc2706",
+            "name": "ACC2706",
+            "codes": [
+              "ACC2706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2707",
+            "name": "ACC2707",
+            "codes": [
+              "ACC2707"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2708",
+            "name": "ACC2708",
+            "codes": [
+              "ACC2708"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2727",
+            "name": "ACC2727",
+            "codes": [
+              "ACC2727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3702",
+            "name": "ACC3702",
+            "codes": [
+              "ACC3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3703",
+            "name": "ACC3703",
+            "codes": [
+              "ACC3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3706",
+            "name": "ACC3706",
+            "codes": [
+              "ACC3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3727",
+            "name": "ACC3727",
+            "codes": [
+              "ACC3727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4701",
+            "name": "ACC4701",
+            "codes": [
+              "ACC4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4702",
+            "name": "ACC4702",
+            "codes": [
+              "ACC4702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4703",
+            "name": "ACC4703",
+            "codes": [
+              "ACC4703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses.",
+          "Transition: students who completed BOTH ACC2709 and ACC3701 by AY2025/26 Semester 1 need not read the new ACC2727+ACC3727 pair. This requires a joint/date check, not independent substitutions."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "acc2706",
+            "name": "ACC2706",
+            "codes": [
+              "ACC2706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2707",
+            "name": "ACC2707",
+            "codes": [
+              "ACC2707"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2708",
+            "name": "ACC2708",
+            "codes": [
+              "ACC2708"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc2727",
+            "name": "ACC2727",
+            "codes": [
+              "ACC2727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3702",
+            "name": "ACC3702",
+            "codes": [
+              "ACC3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3703",
+            "name": "ACC3703",
+            "codes": [
+              "ACC3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3706",
+            "name": "ACC3706",
+            "codes": [
+              "ACC3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc3727",
+            "name": "ACC3727",
+            "codes": [
+              "ACC3727"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4701",
+            "name": "ACC4701",
+            "codes": [
+              "ACC4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4702",
+            "name": "ACC4702",
+            "codes": [
+              "ACC4702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "acc4703",
+            "name": "ACC4703",
+            "codes": [
+              "ACC4703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-applied-business-analytics",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dba3702",
+            "name": "DBA3702",
+            "codes": [
+              "DBA3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dba3803",
+            "name": "DBA3803",
+            "codes": [
+              "DBA3803"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "it3010",
+            "name": "IT3010",
+            "codes": [
+              "IT3010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dba3702",
+            "name": "DBA3702",
+            "codes": [
+              "DBA3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dba3803",
+            "name": "DBA3803",
+            "codes": [
+              "DBA3803"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "it3010",
+            "name": "IT3010",
+            "codes": [
+              "IT3010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dba3702",
+            "name": "DBA3702",
+            "codes": [
+              "DBA3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dba3803",
+            "name": "DBA3803",
+            "codes": [
+              "DBA3803"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "it3010",
+            "name": "IT3010",
+            "codes": [
+              "IT3010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-business-economics",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bse3702",
+            "name": "BSE3702",
+            "codes": [
+              "BSE3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bse3703",
+            "name": "BSE3703",
+            "codes": [
+              "BSE3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bse3702",
+            "name": "BSE3702",
+            "codes": [
+              "BSE3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bse3703",
+            "name": "BSE3703",
+            "codes": [
+              "BSE3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bse3702",
+            "name": "BSE3702",
+            "codes": [
+              "BSE3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bse3703",
+            "name": "BSE3703",
+            "codes": [
+              "BSE3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-finance",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "fin3701",
+            "name": "FIN3701",
+            "codes": [
+              "FIN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3702",
+            "name": "FIN3702",
+            "codes": [
+              "FIN3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3703",
+            "name": "FIN3703",
+            "codes": [
+              "FIN3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "fin3701",
+            "name": "FIN3701",
+            "codes": [
+              "FIN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3702",
+            "name": "FIN3702",
+            "codes": [
+              "FIN3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3703",
+            "name": "FIN3703",
+            "codes": [
+              "FIN3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "fin3701",
+            "name": "FIN3701",
+            "codes": [
+              "FIN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3702",
+            "name": "FIN3702",
+            "codes": [
+              "FIN3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "fin3703",
+            "name": "FIN3703",
+            "codes": [
+              "FIN3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-innovation-entrepreneurship",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsn3701",
+            "name": "BSN3701",
+            "codes": [
+              "BSN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsn3702",
+            "name": "BSN3702",
+            "codes": [
+              "BSN3702",
+              "TR3002N",
+              "ETP3211"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses.",
+          "TR3002N/ETP3211 are approved New Venture Creation substitutions with NOC/letter-grading conditions."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsn3701",
+            "name": "BSN3701",
+            "codes": [
+              "BSN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsn3702",
+            "name": "BSN3702",
+            "codes": [
+              "BSN3702",
+              "TR3002N",
+              "ETP3211"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses.",
+          "TR3002N/ETP3211 are approved New Venture Creation substitutions with NOC/letter-grading conditions."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "bsn3701",
+            "name": "BSN3701",
+            "codes": [
+              "BSN3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsn3702",
+            "name": "BSN3702",
+            "codes": [
+              "BSN3702",
+              "TR3002N",
+              "ETP3211"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses.",
+          "TR3002N/ETP3211 are approved New Venture Creation substitutions with NOC/letter-grading conditions."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-leadership-human-capital-management",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mno3701",
+            "name": "MNO3701",
+            "codes": [
+              "MNO3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3702",
+            "name": "MNO3702",
+            "codes": [
+              "MNO3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3703",
+            "name": "MNO3703",
+            "codes": [
+              "MNO3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mno3701",
+            "name": "MNO3701",
+            "codes": [
+              "MNO3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3702",
+            "name": "MNO3702",
+            "codes": [
+              "MNO3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3703",
+            "name": "MNO3703",
+            "codes": [
+              "MNO3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mno3701",
+            "name": "MNO3701",
+            "codes": [
+              "MNO3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3702",
+            "name": "MNO3702",
+            "codes": [
+              "MNO3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno3703",
+            "name": "MNO3703",
+            "codes": [
+              "MNO3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-marketing",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mkt3701",
+            "name": "MKT3701",
+            "codes": [
+              "MKT3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt3702",
+            "name": "MKT3702",
+            "codes": [
+              "MKT3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mkt3701",
+            "name": "MKT3701",
+            "codes": [
+              "MKT3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt3702",
+            "name": "MKT3702",
+            "codes": [
+              "MKT3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "mkt3701",
+            "name": "MKT3701",
+            "codes": [
+              "MKT3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mkt3702",
+            "name": "MKT3702",
+            "codes": [
+              "MKT3702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-operations-supply-chain-management",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dos3701",
+            "name": "DOS3701",
+            "codes": [
+              "DOS3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3703",
+            "name": "DOS3703",
+            "codes": [
+              "DOS3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3704",
+            "name": "DOS3704",
+            "codes": [
+              "DOS3704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dos3701",
+            "name": "DOS3701",
+            "codes": [
+              "DOS3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3703",
+            "name": "DOS3703",
+            "codes": [
+              "DOS3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3704",
+            "name": "DOS3704",
+            "codes": [
+              "DOS3704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dos3701",
+            "name": "DOS3701",
+            "codes": [
+              "DOS3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3703",
+            "name": "DOS3703",
+            "codes": [
+              "DOS3703"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "dos3704",
+            "name": "DOS3704",
+            "codes": [
+              "DOS3704"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "mno2705",
+            "name": "Leadership and Decision Making under Uncertainty",
+            "codes": [
+              "MNO2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "bsp4701",
+            "name": "Strategic Management",
+            "codes": [
+              "BSP4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-real-estate",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "re2702",
+            "name": "RE2702",
+            "codes": [
+              "RE2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re2705",
+            "name": "RE2705",
+            "codes": [
+              "RE2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3701",
+            "name": "RE3701",
+            "codes": [
+              "RE3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3705",
+            "name": "RE3705",
+            "codes": [
+              "RE3705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3706",
+            "name": "RE3706",
+            "codes": [
+              "RE3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re4701",
+            "name": "RE4701",
+            "codes": [
+              "RE4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "re2702",
+            "name": "RE2702",
+            "codes": [
+              "RE2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re2705",
+            "name": "RE2705",
+            "codes": [
+              "RE2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3701",
+            "name": "RE3701",
+            "codes": [
+              "RE3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3705",
+            "name": "RE3705",
+            "codes": [
+              "RE3705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3706",
+            "name": "RE3706",
+            "codes": [
+              "RE3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re4701",
+            "name": "RE4701",
+            "codes": [
+              "RE4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA compulsory major courses",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "re2702",
+            "name": "RE2702",
+            "codes": [
+              "RE2702"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re2705",
+            "name": "RE2705",
+            "codes": [
+              "RE2705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3701",
+            "name": "RE3701",
+            "codes": [
+              "RE3701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3705",
+            "name": "RE3705",
+            "codes": [
+              "RE3705"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re3706",
+            "name": "RE3706",
+            "codes": [
+              "RE3706"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "re4701",
+            "name": "RE4701",
+            "codes": [
+              "RE4701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Add shared biz-common exact courses. Major elective baskets have additional level/unit requirements and are not all compulsory individual courses."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Restricted major elective requirements",
+            "detail": "Check the chosen major level 3000/4000 elective counts and permitted course pool in the source; optional courses are not all mandatory.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "biz-bba",
+    "versions": [
+      {
+        "fromYear": 2024,
+        "verifiedCohorts": [
+          2024
+        ],
+        "sources": [
+          [
+            "NUS BBA curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "Primary major undecided: shared faculty courses are available, but a major must be selected before its compulsory-course list can be determined."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Select a primary major",
+            "detail": "Choose one of the 9 primary majors and fulfil its required/elective courses.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS BBA curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "Primary major undecided: shared faculty courses are available, but a major must be selected before its compulsory-course list can be determined."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Select a primary major",
+            "detail": "Choose one of the 9 primary majors and fulfil its required/elective courses.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2023-2024-for-students-who-switched-ay2024-2025-and-ay2025-2026/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS BBA curriculum",
+            "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "Primary major undecided: shared faculty courses are available, but a major must be selected before its compulsory-course list can be determined."
+        ],
+        "includes": [
+          "biz-common"
+        ],
+        "manual": [
+          {
+            "name": "Select a primary major",
+            "detail": "Choose one of the 9 primary majors and fulfil its required/elective courses.",
+            "source": "https://bba.nus.edu.sg/curriculum-ay2026-2027-onwards/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  },
+  {
+    "programmeId": "cde-computer-engineering",
+    "versions": [
+      {
+        "fromYear": 2025,
+        "verifiedCohorts": [
+          2025
+        ],
+        "sources": [
+          [
+            "NUS Computer Engineering standard programme requirements: AY2025/26 and after",
+            "https://ceg.nus.edu.sg/curriculum/requirements/"
+          ],
+          [
+            "NUS Computer Engineering industrial attachment routes",
+            "https://ceg.nus.edu.sg/ia/"
+          ],
+          [
+            "NUS ECE new curriculum structure from August2025",
+            "https://cde.nus.edu.sg/ece/undergraduate/new-curriculum-structure/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cde2501",
+            "name": "Sustainable Systems for Liveable Cities",
+            "codes": [
+              "CDE2501"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2631",
+            "name": "Critique and Communication of Thinking and Design",
+            "codes": [
+              "ES2631"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Quantitative Reasoning with Data",
+            "codes": [
+              "GEA1000"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "The source permits an approved equivalent for Data Literacy; check faculty approval for other codes."
+          },
+          {
+            "id": "dtk1234",
+            "name": "Design Thinking",
+            "codes": [
+              "DTK1234"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "eg1311",
+            "name": "Design and Make: choose an approved variant",
+            "codes": [
+              "EG1311",
+              "EG1311BE"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ee2211",
+            "name": "Artificial Intelligence common course: choose one",
+            "codes": [
+              "EE2211",
+              "EE2213"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "pf1101a",
+            "name": "Project Management and Finance",
+            "codes": [
+              "PF1101A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ma1511",
+            "name": "Engineering Calculus",
+            "codes": [
+              "MA1511"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1512",
+            "name": "Differential Equations for Engineering",
+            "codes": [
+              "MA1512"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1508e",
+            "name": "Linear Algebra for Engineering",
+            "codes": [
+              "MA1508E"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "eg2401a",
+            "name": "Engineering Professionalism",
+            "codes": [
+              "EG2401A"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "eg3611a",
+            "name": "Industrial attachment: choose approved internship route",
+            "codes": [
+              "EG3611A",
+              "CP3880"
+            ],
+            "units": 10,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "Requirement is 10 internship units. EG3611A is 10 units; CP3880 awards 12, of which only 10 count toward the major internship requirement and excess counts toward UE. Other approved equivalent/combined routes require manual verification."
+          },
+          {
+            "id": "cg1111a",
+            "name": "Engineering Principles and Practice I",
+            "codes": [
+              "CG1111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1231",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2023",
+            "name": "Signals and Systems",
+            "codes": [
+              "CG2023"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2027",
+            "name": "Transistor-level Digital Circuit",
+            "codes": [
+              "CG2027"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2028",
+            "name": "Computer Organization",
+            "codes": [
+              "CG2028"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2111a",
+            "name": "Engineering Principles and Practice II",
+            "codes": [
+              "CG2111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2271",
+            "name": "Real-time Operating System",
+            "codes": [
+              "CG2271"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg3201",
+            "name": "Machine Learning and Deep Learning",
+            "codes": [
+              "CG3201"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg3207",
+            "name": "Computer Architecture",
+            "codes": [
+              "CG3207"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2107",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "CS2107"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2113",
+            "name": "Software Engineering and Object-Oriented Programming",
+            "codes": [
+              "CS2113"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee2026",
+            "name": "Digital Design",
+            "codes": [
+              "EE2026"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee4204",
+            "name": "Computer Networks",
+            "codes": [
+              "EE4204"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg4002",
+            "name": "Integrated project or approved final-year-project route",
+            "codes": [
+              "CG4002",
+              "CG4001",
+              "CP4106",
+              "EE4002D",
+              "EE4002R",
+              "CDE4301",
+              "CDE4301A"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "Standard CG4002 capstone or approved FYP over two semesters. Each alternative follows its actual course credits and eligibility; this row represents the 8-unit requirement, not identical course workload. CDE4301/A source notation is expanded as CDE4301 or CDE4301A."
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "This version is transcribed from the standard CEG programme page, not carried forward from the 2024 iDP schedule.",
+          "40 common curriculum + 80 major requirements + 40 UE units. The major includes 20 engineering-core units and 60 discipline-core units.",
+          "The exact common-course list is included here; do not additionally import cde-common, which may duplicate or apply different degree defaults.",
+          "For AY2026/27, CG3201 and CG3207 are offered in both semesters; later offerings may change."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "General Education choices",
+            "detail": "Pass an approved Cultures and Connections course and Communities and Engagement course (4 units each). Remaining prescribed GE pillars are in the exact common-course list.",
+            "source": "https://ceg.nus.edu.sg/curriculum/requirements/"
+          },
+          {
+            "name": "Approved project/internship routes",
+            "detail": "Check route-specific eligibility and actual course units. A 12-unit CP3880 internship supplies 10 major internship units; excess internship units and all internship courses are subject to faculty caps. The approved FYP route runs over two semesters.",
+            "source": "https://ceg.nus.edu.sg/ia/"
+          },
+          {
+            "name": "Other graduation requirements",
+            "detail": "Fulfil 40 UE units, approved exemptions/residential-college substitutions, any physics bridging requirement and applicable degree/professional conditions. This is a partial course checklist, not a graduation certification.",
+            "source": "https://ceg.nus.edu.sg/curriculum/requirements/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
+        "fromYear": 2026,
+        "verifiedCohorts": [
+          2026
+        ],
+        "sources": [
+          [
+            "NUS Computer Engineering standard programme requirements: AY2025/26 and after",
+            "https://ceg.nus.edu.sg/curriculum/requirements/"
+          ],
+          [
+            "NUS Computer Engineering industrial attachment routes",
+            "https://ceg.nus.edu.sg/ia/"
+          ],
+          [
+            "NUS ECE new curriculum structure from August2025",
+            "https://cde.nus.edu.sg/ece/undergraduate/new-curriculum-structure/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "cde2501",
+            "name": "Sustainable Systems for Liveable Cities",
+            "codes": [
+              "CDE2501"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2631",
+            "name": "Critique and Communication of Thinking and Design",
+            "codes": [
+              "ES2631"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Quantitative Reasoning with Data",
+            "codes": [
+              "GEA1000"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "The source permits an approved equivalent for Data Literacy; check faculty approval for other codes."
+          },
+          {
+            "id": "dtk1234",
+            "name": "Design Thinking",
+            "codes": [
+              "DTK1234"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "eg1311",
+            "name": "Design and Make: choose an approved variant",
+            "codes": [
+              "EG1311",
+              "EG1311BE"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ee2211",
+            "name": "Artificial Intelligence common course: choose one",
+            "codes": [
+              "EE2211",
+              "EE2213"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "pf1101a",
+            "name": "Project Management and Finance",
+            "codes": [
+              "PF1101A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ma1511",
+            "name": "Engineering Calculus",
+            "codes": [
+              "MA1511"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1512",
+            "name": "Differential Equations for Engineering",
+            "codes": [
+              "MA1512"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1508e",
+            "name": "Linear Algebra for Engineering",
+            "codes": [
+              "MA1508E"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "eg2401a",
+            "name": "Engineering Professionalism",
+            "codes": [
+              "EG2401A"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "eg3611a",
+            "name": "Industrial attachment: choose approved internship route",
+            "codes": [
+              "EG3611A",
+              "CP3880"
+            ],
+            "units": 10,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "Requirement is 10 internship units. EG3611A is 10 units; CP3880 awards 12, of which only 10 count toward the major internship requirement and excess counts toward UE. Other approved equivalent/combined routes require manual verification."
+          },
+          {
+            "id": "cg1111a",
+            "name": "Engineering Principles and Practice I",
+            "codes": [
+              "CG1111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1231",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2023",
+            "name": "Signals and Systems",
+            "codes": [
+              "CG2023"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2027",
+            "name": "Transistor-level Digital Circuit",
+            "codes": [
+              "CG2027"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2028",
+            "name": "Computer Organization",
+            "codes": [
+              "CG2028"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2111a",
+            "name": "Engineering Principles and Practice II",
+            "codes": [
+              "CG2111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2271",
+            "name": "Real-time Operating System",
+            "codes": [
+              "CG2271"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg3201",
+            "name": "Machine Learning and Deep Learning",
+            "codes": [
+              "CG3201"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg3207",
+            "name": "Computer Architecture",
+            "codes": [
+              "CG3207"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2107",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "CS2107"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2113",
+            "name": "Software Engineering and Object-Oriented Programming",
+            "codes": [
+              "CS2113"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee2026",
+            "name": "Digital Design",
+            "codes": [
+              "EE2026"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee4204",
+            "name": "Computer Networks",
+            "codes": [
+              "EE4204"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg4002",
+            "name": "Integrated project or approved final-year-project route",
+            "codes": [
+              "CG4002",
+              "CG4001",
+              "CP4106",
+              "EE4002D",
+              "EE4002R",
+              "CDE4301",
+              "CDE4301A"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "Standard CG4002 capstone or approved FYP over two semesters. Each alternative follows its actual course credits and eligibility; this row represents the 8-unit requirement, not identical course workload. CDE4301/A source notation is expanded as CDE4301 or CDE4301A."
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "This version is transcribed from the standard CEG programme page, not carried forward from the 2024 iDP schedule.",
+          "40 common curriculum + 80 major requirements + 40 UE units. The major includes 20 engineering-core units and 60 discipline-core units.",
+          "The exact common-course list is included here; do not additionally import cde-common, which may duplicate or apply different degree defaults.",
+          "For AY2026/27, CG3201 and CG3207 are offered in both semesters; later offerings may change."
+        ],
+        "includes": [],
+        "manual": [
+          {
+            "name": "General Education choices",
+            "detail": "Pass an approved Cultures and Connections course and Communities and Engagement course (4 units each). Remaining prescribed GE pillars are in the exact common-course list.",
+            "source": "https://ceg.nus.edu.sg/curriculum/requirements/"
+          },
+          {
+            "name": "Approved project/internship routes",
+            "detail": "Check route-specific eligibility and actual course units. A 12-unit CP3880 internship supplies 10 major internship units; excess internship units and all internship courses are subject to faculty caps. The approved FYP route runs over two semesters.",
+            "source": "https://ceg.nus.edu.sg/ia/"
+          },
+          {
+            "name": "Other graduation requirements",
+            "detail": "Fulfil 40 UE units, approved exemptions/residential-college substitutions, any physics bridging requirement and applicable degree/professional conditions. This is a partial course checklist, not a graduation certification.",
+            "source": "https://ceg.nus.edu.sg/curriculum/requirements/"
+          }
+        ],
+        "coverage": "partial"
+      }
+    ]
+  }
+]
