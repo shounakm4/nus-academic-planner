@@ -1,0 +1,84 @@
+{
+  "family": "nursing",
+  "versions": [
+    {
+      "fromYear": 2024,
+      "referenceYear": 2024,
+      "verifiedCohorts": [
+        2024,
+        2025,
+        2026
+      ],
+      "config": {
+        "schemaVersion": 1,
+        "id": "nursing-2024",
+        "name": "nursing faculty framework",
+        "totalUnits": 120,
+        "categories": {
+          "COMMON": "Healthcare common curriculum",
+          "CORE": "Major / programme requirements",
+          "UE": "Unrestricted electives"
+        },
+        "requirements": [
+          {
+            "id": "common",
+            "name": "Healthcare common curriculum",
+            "group": "Curriculum unit targets",
+            "units": 20,
+            "categories": [
+              "COMMON"
+            ],
+            "codes": []
+          },
+          {
+            "id": "major",
+            "name": "Major / programme requirements",
+            "group": "Curriculum unit targets",
+            "units": 96,
+            "categories": [
+              "CORE"
+            ],
+            "codes": []
+          },
+          {
+            "id": "ue",
+            "name": "Unrestricted electives",
+            "group": "Curriculum unit targets",
+            "units": 4,
+            "categories": [
+              "UE"
+            ],
+            "codes": []
+          }
+        ],
+        "specialisations": {},
+        "minors": {},
+        "prereq": {},
+        "sources": [
+          [
+            "Nursing entry-level curriculum from AY2023/24",
+            "https://medicine.nus.edu.sg/nursing/wp-content/uploads/sites/2/2023/07/AY2023-Curriculum-Structure-for-BSc-Nursing-_-Entry-Level_.pdf"
+          ],
+          [
+            "Healthcare common curriculum",
+            "https://medicine.nus.edu.sg/nursing/education-programmes/undergraduate/bachelor-of-science-nursing-honours/nus-common-curriculum-for-health-professional-education/"
+          ]
+        ],
+        "notes": [
+          "Entry-level BSc Nursing three-year exit pathway; total 120 including 4 UE. The96 nursing/core units are the arithmetic balance after 20 healthcare-common and 4 UE.",
+          "Clinical placements, clinical hours, professional progression and advanced placement exemptions require separate verification.",
+          "Healthcare common curriculum replaces ordinary GE; no CHS common curriculum applies.",
+          "Current published rules are a reference for future cohorts, not a guarantee of unchanged requirements.",
+          "Unit allocations are a curriculum framework, not a complete course-by-course graduation audit. Assign each course/approved credit once. Verify prerequisites, compulsory courses, level limits, GPA, residency and double counting with the official sources."
+        ],
+        "suDefaults": {
+          "total": 32,
+          "carryCap": 12
+        },
+        "durationYears": 3,
+        "gradingSystem": "nus-gpa",
+        "coverage": "faculty-framework"
+      }
+    }
+  ]
+}

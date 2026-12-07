@@ -1,6 +1,6 @@
 # NUS Academic Planner
 
-A free, unofficial academic planner that runs in your browser. Choose a degree preset, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
+A free, unofficial academic planner that runs in your browser. Choose your matriculation year, faculty and degree, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
 
 ![Planner with fictional demo data](docs/planner-demo.png)
 
@@ -9,7 +9,7 @@ A free, unofficial academic planner that runs in your browser. Choose a degree p
 | Tab | What you can do |
 | --- | --- |
 | GPA Dashboard | Track unit-weighted current and predicted GPA, enter final grades, explore S/U choices, view trends and calculate a target GPA. |
-| Planner | Add, edit, move and delete modules across four academic years, including summer terms; record notes and host course mappings. |
+| Planner | Add, edit, move and delete modules across programme-appropriate academic years, including summer terms; record notes and host course mappings. |
 | Requirements | Compare completed and planned units against your selected degree, elective constraints and optional specialisations. |
 | Minors | Match modules against the preset's minor slots. Check residency, eligibility and double counting separately. |
 | Exchange & Internships | Choose exchange semesters, record exchange mappings and manage internship entries. |
@@ -33,13 +33,33 @@ Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets
 
 ## First-time setup
 
-Enter your matriculation year and select a preset:
+Enter your **matriculation year**, choose a **faculty / school**, then choose a **degree / major**. The degree selector is filtered by faculty and admission year. The planner loads that faculty's curriculum version, with programme exceptions where required.
 
-- **BAIS AY2025/26**: an example based on a supplied planner, with common curriculum, core, industry experience, programme electives, unrestricted electives, DPPM specialisation, and two example minors.
-- **Custom degree (blank)**: no requirements, minors or prerequisites. Edit and import `config/template.json` to add your own rules.
-- **Custom JSON**: use the file picker to load your own degree config. This works offline. Your custom config is stored with your plan and included in every backup.
+The catalogue covers admission cohorts **AY2024/25 onward**, with researched versions for AY2024/25, AY2025/26 and AY2026/27. Later years work using the latest researched structure, visibly labelled **Unverified cohort / planning baseline**. This supports planning ahead; it does not claim NUS has published unchanged future requirements. Some older/current programme details are also explicitly marked as baselines where only a current structure was available.
 
-The BAIS preset is **not an official or complete degree audit**. It retains the example planner's rules; alternative industry-experience routes, exemptions, preclusions and detailed double counting need manual verification. Choosing a preset does not insert any modules into your plan.
+| Faculty / school | Built-in curriculum coverage |
+| --- | --- |
+| Arts and Social Sciences (CHS) | BA/BSocSci major choices, including separate CNM, PPE and Geospatial Intelligence allocations. |
+| Science (CHS) | BSc majors; separate Data Science and Economics, Environmental Studies and professional Pharmacy frameworks. |
+| Computing | BComp programmes and Business Analytics; Computer Engineering uses the joint CDE framework. |
+| Design and Engineering | Engineering, Architecture, Industrial Design and Landscape Architecture; separate 2024 and 2025+ common-curriculum versions. |
+| Business | BBA primary-major choices; separate Accountancy and Real Estate allocations and cohort notes. |
+| Dentistry | Professional BDS planner; no assumed 160-unit target or standard GPA. |
+| Law | LLB minimum-credit framework; AY2024/25 CWNA and AY2025/26+ GPA handled separately. |
+| Medicine | Five-year MBBS planner; no assumed modular-credit total or standard GPA. |
+| Nursing | BSc, honours and post-registration Nursing Practice pathways with distinct totals. |
+| Music | BMus curriculum unit structure; music-major course/ensemble details require individual checking. |
+| SCALE | BIT, BTech Engineering and archived 2024 Computing routes, with programme-specific totals and advanced-placement notes. |
+
+There are 86 catalogue degree/major options across these 11 provider groups, including historical name variants and joint provision. Choices are filtered for each cohort; this is not 86 independent full course audits. New programmes such as AI/Robotics (2025) and Geospatial Intelligence (2026) are not offered to earlier matriculation years. Historical Chinese and Data Science programme names are retained for their older cohorts. Graduate-only units and NUS College are shown as nonselectable explanations; NUSC students choose their home degree and must account for their NUSC substitutions separately.
+
+**Coverage matters:** built-in presets track researched **faculty/common, major/programme and elective unit buckets**, not every compulsory module, level restriction, track or minor. A status of **Unit target met** is not a graduation certification. Double degrees, NUSC/UTCP/RVRC/SPS arrangements, transfers, exemptions, approved overlaps and special tracks need manual verification or a custom degree config. Presets do not insert modules or awarded exemption credits into your plan. Ordinary GE is not added again on top of CHS or healthcare common curricula.
+
+To use your own exact rules, choose **Custom degree JSON → Blank custom degree**, or use the custom-config file picker with [config/template.json](config/template.json). Import works offline and your custom config is saved in backups. **Export degree JSON** produces the resolved faculty/degree/cohort config, which you can extend with exact course requirements before re-importing.
+
+The former BAIS example is no longer offered in the new-plan selector. Its old rules remain hidden under `config/legacy/` solely to keep existing local plans and JSON backups loadable; existing users can switch to a researched faculty framework without losing their modules.
+
+Research and source details: [faculty/degree catalogue](docs/research/faculty-degree-catalogue.md), [common curricula](docs/research/common-curriculum.md), [professional programmes](docs/research/professional-degrees.md), [SCALE frameworks](docs/research/scale-frameworks.md). Every resolved preset also includes source links under Settings.
 
 You may leave the module fields empty. To enter modules during setup, use one line per module:
 
@@ -54,7 +74,7 @@ Enter only the values, without the `Completed:` / `Planned:` labels. For example
 DEMO1000, 4, Y1S1, B+, UE
 ```
 
-The `DEMO` codes in the examples and screenshot are fictional. Replace them with your own codes. Semester IDs are `Y1S1`, `Y1S2`, `Y1ST` (summer), continuing through `Y4ST`. Category IDs come from the chosen degree config; `UE` is always available. Completed grades can be letter grades, `S`, `U`, `CS`, or `CU`.
+The `DEMO` codes in the examples and screenshot are fictional. Replace them with your own codes. Semester IDs are `Y1S1`, `Y1S2`, `Y1ST` (summer), continuing through your programme horizon (for example `Y5ST` for MBBS). Category IDs come from the chosen degree config; `UE` is always available. Completed grades can be letter grades, `S`, `U`, `CS`, or `CU`.
 
 ## Entering and changing modules
 
@@ -67,7 +87,7 @@ For a completed module, choose its actual grade and tick **Final result (complet
 - S/U, CS/CU and exchange modules do not contribute to GPA.
 - Requirements count final passed results as completed; F, U and CU earn no completed units. Planned progress assumes non-final modules pass.
 - Units planned includes all entries in the planner; it is a workload total, not a certification of graduation credit.
-- Check S/U eligibility and entitlement for your cohort; preset defaults are examples. Update the total and carry cap in Settings.
+- Check S/U eligibility and personal entitlement, especially with APC/prior-study adjustments. The ordinary early-study window is Year 1 for 2024 entrants and Years 1–2 for 2025 onward; later use is capped by the configured allowance. D or above converts to S, F to U. Law/Dentistry/Medicine and SCALE do not receive an assumed ordinary 32-unit entitlement. Update your actual allowance in Settings.
 
 Mark exchange modules in their editor, select credit-only grading, and enter the host course mapping. In **Exchange & Internships**, tick exchange semesters to exclude them from the NUS timetable. No semester is excluded by default. Add and edit internships in that tab.
 
@@ -91,12 +111,12 @@ The example contains every state field, and every module field, including fields
 | --- | --- |
 | `v` | Plan schema version: `1`. |
 | `setupComplete` | `true` for a ready-to-use imported plan; `false` to show setup. |
-| `matricYear` | Whole calendar year, 2000–2100; used to derive semester academic years. |
-| `degree` | Built-in preset ID (`bais-ay2526`, `template`) or the ID of `customDegree`. |
+| `matricYear` | Whole calendar year, 2000–2100; built-in faculty frameworks start at 2024. Determines both the curriculum version and semester academic years. Older years need custom or saved legacy rules. |
+| `degree` | Catalogue programme ID (e.g. `cde-mechanical-engineering`, `soc-cs`), `template`, or the ID of `customDegree`. Faculty and curriculum version are derived from this ID and `matricYear`. Legacy IDs remain loadable. |
 | `customDegree` | `null` for a built-in preset, or a complete degree config object. Its `id` must equal `degree`. |
 | `currentSem` | Current semester ID, for example `Y2S1`. |
 | `gradesOut` | Whether final-grade controls are enabled in GPA Dashboard. |
-| `suTotal`, `suCarryCap` | Your total S/U allowance and maximum carried beyond Year 1, in units. |
+| `suTotal`, `suCarryCap` | Your total S/U allowance and maximum after the early-study window, in units. |
 | `targetGpa`, `remainingGradedUnits` | Inputs for the target calculator, not graduation requirements. |
 | `exchangeSems` | Array of semester IDs to exclude from NUS timetable building; default `[]`. |
 | `internships` | Array of `{sem,name,code,period,credit,notes}` objects; text fields describe your placement and credit approval. Default `[]`. |
@@ -109,7 +129,7 @@ A module has:
 | --- | --- |
 | `id` | Unique letters/numbers/hyphens/underscores identifier; use a new value for every module. |
 | `code`, `title` | Uppercase module code and readable title. Codes must be unique. |
-| `units` | Positive number, at least 0.5. |
+| `units` | Zero or positive number. Zero-unit compulsory milestones do not affect GPA or unit totals. |
 | `sem`, `cat` | Semester ID and one category ID from your degree config. |
 | `grading` | `G` for letter grading, `CSU` for CS/CU, `EXCH` for exchange credit. |
 | `suable`, `su` | Whether S/U is eligible and whether exercised. Both are booleans. `su` requires eligible `G` grading. |
@@ -125,14 +145,16 @@ A module has:
 
 ## Writing a degree config
 
-Copy [config/template.json](config/template.json), rename its ID and name, then edit it. Standard JSON cannot contain comments, so the template has a `_comments` object documenting each field. The app ignores that documentation object. See [config/bais-ay2526.json](config/bais-ay2526.json) for populated examples.
+Copy [config/template.json](config/template.json), rename its ID and name, then edit it. Standard JSON cannot contain comments, so the template has a `_comments` object documenting each field. The app ignores that documentation object. Use **Export degree JSON** after choosing a faculty and degree for a populated, importable starting point. [config/faculties/](config/faculties/) stores the shared framework versions; [config/catalogue.json](config/catalogue.json) maps programmes to them.
 
 | Field | Explanation |
 | --- | --- |
 | `schemaVersion` | Must be `1`. |
 | `id` | Unique degree/cohort ID using letters, numbers, hyphens or underscores. Prefer lowercase. |
 | `name` | Display name, including degree and admission cohort. |
-| `totalUnits` | Positive total graduation requirement. |
+| `totalUnits` | Positive minimum graduation target, or `null` for professional programmes without a modular-credit total. |
+| `durationYears` | Planning horizon, 1–8. Existing later-semester entries are preserved when changing to a shorter programme. |
+| `gradingSystem` | `nus-gpa`, `professional`, or `law-legacy`. Nonstandard systems disable the ordinary GPA dashboard. |
 | `categories` | Object mapping category IDs to labels. Include `UE`. Each module is assigned one category. |
 | `requirements` | Array of rule objects; see below. An empty list means no tracked requirements. |
 | `specialisations` | Object mapping IDs to `{name,codes,minCount,minNus}`. Counts matching modules with `spec: true`; `minNus` excludes exchange. Multiple specialisations can be represented. |
@@ -147,7 +169,7 @@ Each requirement has `id`, `name`, `group`, `units`, `categories` and `codes`. W
 
 Optional `constraints` is a list of subset checks. Each check can have `categories`, `minLevel`, `minCount`, `maxCount` and `minNus`. For example, `{"minLevel":4,"minCount":3}` requires three Level-4000-or-higher modules among those matching the requirement. Level is inferred from the first digit in a module code. All constraints must pass before the row reports Complete/Planned.
 
-Optional `overflowFrom` lists earlier requirement IDs whose units above their targets count here. A referenced rule must not itself receive overflow. Avoid overlapping source rules. The BAIS example uses excess ID/CD and programme-elective units toward UE. Constraint failures still need manual checking even if units overflow.
+Optional `overflowFrom` lists earlier requirement IDs whose units above their targets count here. A referenced rule must not itself receive overflow. Avoid overlapping source rules. Legacy/custom rules may use overflow; the faculty frameworks do not automatically allocate excess units across buckets. Constraint failures still need manual checking even if units overflow.
 
 A prerequisite record is `{t,u,s,pre,warn?}`:
 
@@ -159,7 +181,9 @@ A prerequisite record is `{t,u,s,pre,warn?}`:
 
 The checker considers earlier planned courses as assumed passes, ignores final F/U/CU results, and requires a prerequisite to be in an earlier semester. It does not verify enrolment rights, preclusions, minimum GPA, A-Level qualifications, concurrent prerequisites, or official exchange mapping approval.
 
-To make a preset available offline in the built-in selector, maintain its entry in the clearly marked `CONFIG.presets` block near the top of the script in `index.html`, and keep the corresponding JSON file identical. Simply editing a JSON file on disk does not change embedded presets; import that file in Settings to use it immediately.
+For maintainers: `config/catalogue.json` supplies faculty/degree choices and family mappings, and each `config/faculties/*.json` supplies dated versions plus their `verifiedCohorts`. `referenceYear` identifies the evidence baseline when it differs from the first supported intake. `fromYear` controls version selection; `verifiedCohorts` controls the published/baseline label. Add a new dated version when official cohort rules change, rather than silently editing earlier versions. Programme exceptions have separate families.
+
+After changing these sources, run `npm run sync-config` to update the clearly marked inline `CONFIG` block. This is a maintainer command, not a build step for users. The app does not fetch JSON from disk or the network at startup. Importing a resolved custom config remains the fastest way to use personal adjustments.
 
 ## Timetable and NUSMods
 
@@ -184,8 +208,8 @@ To move computers/browsers, export JSON, transfer the file privately, then impor
 To submit a new degree preset:
 
 1. Fork the repo, copy `config/template.json`, and name your preset by degree and cohort.
-2. Fill every applicable field, cite official faculty/cohort sources in `sources`, and describe unsupported rules in `notes`.
-3. Add the same object to `CONFIG.presets` in `index.html` for offline selection.
+2. Fill every applicable field, cite official faculty/cohort sources in `sources`, and describe unsupported rules in `notes`. Future or unverified cohorts must remain labelled as baselines.
+3. For shared faculty support, update `config/catalogue.json` and the dated version in `config/faculties/`, then run `npm run sync-config`. Keep degree/cohort exceptions separate and cite official sources. A standalone custom config can also be submitted with import instructions.
 4. Run `npm ci && npm test` (development only; Node 20.19+ or a current LTS). Test the preset manually in your browser using fictional data and check any borderline rules.
 5. Open a PR explaining the cohort, official sources, rule interpretation and checks performed. Include no personal plan, grades, API keys, or browser data. Conventional commit titles such as `feat: add degree cohort preset` are welcome.
 

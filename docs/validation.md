@@ -6,14 +6,14 @@ Checked on 7 December 2026.
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.
 
-24 DOM and calculation checks pass using jsdom:
+24 core DOM/calculation checks and 16 faculty/cohort checks pass using jsdom:
 
 - Empty first launch, unset degree and generic storage key.
 - Embedded presets match the JSON copies and pass config validation.
 - Setup rejects incomplete input and accepts completed/planned modules.
 - Module editor adds final results and rejects invalid edits without changing existing data.
 - Unit-weighted GPA, failed grades, S/U and credit-only exclusions.
-- BAIS requirements, including a core module not also counting as UE.
+- Computing faculty requirements, including a core module not also counting as UE.
 - Rendering of every offline tab.
 - JSON serialization and actual exported-blob → import-confirmation round trip.
 - Invalid/malformed backups preserve the active plan.
@@ -26,16 +26,31 @@ Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional d
 
 Network behavior tests use deterministic mock responses. A separate live request to the NUSMods 2026–2027 CS1010 endpoint returned HTTP 200. Mocked tests do not certify future offerings or API availability.
 
+## Faculty/cohort extension
+
+The faculty suite validates and renders **316 degree/cohort combinations** across2024,2025,2026 and a future baseline. It checks:
+
+- All11 undergraduate provider groups and source JSON/embedded-config consistency.
+- Faculty filtering, degree introductions/renames and baseline warnings.
+- CDE2024 common60 versus2025+ common40, CHS XDP exceptions, Business Accountancy/Real Estate, Pharmacy and joint CEG.
+- MBBS five-year horizon and professional/non-GPA treatment; Law2024 CWNA versus2025+GPA.
+- Distinct Nursing120/160/80 and SCALE120/160/161/162 targets.
+- Confirmation before degree/year changes, retaining module grades and handling incompatible categories.
+- Compatibility with old BAIS backups and imported custom configs.
+- Zero-unit milestones and the researched S/U conversion/window policies.
+
 ## Safari checks
 
 Manually checked in Safari through a local HTTP preview:
 
-- First-launch setup and entering planned modules.
-- Adding a module through the UI.
-- A B+ prediction produces GPA 4.00.
-- BAIS Requirements renders its groups and planned modules.
-- Importing `examples/my-plan.example.json` through the native file picker and confirmation produces current GPA **4.50** and predicted GPA **4.33**.
-- Captured `planner-demo.png` from that fictional example, with no personal grades or plan.
+- New setup: matriculation2024 → CDE → Mechanical Engineering. Degree menu excludes the2025 Robotics intake.
+- Entering two fictional completed modules and one planned module yields GPA4.50 and12 planned units.
+- Requirements loads the2024 CDE60 common /60 major /40UE framework.
+- Settings → matriculation2028 presents a confirmation with an explicit unverified2026 baseline notice.
+- After confirmation, all three modules/grades remain and the framework changes to40 common /80 major /40UE.
+- Updated `planner-demo.png` captures the2024 CDE requirements with fictional DEMO codes.
+
+Earlier Safari checks also exercised module addition, predicted grading and example-file import. See the first published commit for that snapshot; the current tests retain export/import coverage.
 
 ## Coverage limits
 
@@ -47,6 +62,6 @@ The automated suite observes runtime errors. Safari's developer console was not 
 
 The original source was read only; its SHA-256 was checked unchanged after the work. Source files and scratch extraction were kept outside this repository.
 
-Scanned publishable text for the original name outside LICENSE, exchange destination, personal storage key, personal notes/plan placeholders, and all 12 original module/actual-grade associations. None remained. Generic academic module codes, including internship prerequisite records, remain where they are part of the example degree configuration. Demo grades belong only to fictional DEMO codes.
+Scanned publishable text for the original name outside LICENSE, exchange destination, personal storage key, personal notes/plan placeholders, and all 12 original module/actual-grade associations. None remained. Generic academic module codes, including internship prerequisite records, remain where they are part of the saved legacy degree configuration. Demo grades belong only to fictional DEMO codes.
 
 The MIT copyright line is the requested author attribution. Git commit authorship uses GitHub's no-reply address.

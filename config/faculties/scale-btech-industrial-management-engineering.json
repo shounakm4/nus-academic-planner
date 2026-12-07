@@ -1,0 +1,77 @@
+{
+  "family": "scale-btech-industrial-management-engineering",
+  "versions": [
+    {
+      "fromYear": 2024,
+      "referenceYear": 2026,
+      "verifiedCohorts": [
+        2026
+      ],
+      "config": {
+        "schemaVersion": 1,
+        "id": "scale-btech-industrial-management-engineering-2024",
+        "name": "scale-btech-industrial-management-engineering faculty framework",
+        "totalUnits": 161,
+        "categories": {
+          "COMMON": "GE (net of prescribed overlap)",
+          "CORE": "Major / programme requirements",
+          "UE": "Unrestricted electives"
+        },
+        "requirements": [
+          {
+            "id": "common",
+            "name": "GE (net of prescribed overlap)",
+            "group": "Curriculum unit targets",
+            "units": 16,
+            "categories": [
+              "COMMON"
+            ],
+            "codes": []
+          },
+          {
+            "id": "major",
+            "name": "Major / programme requirements",
+            "group": "Curriculum unit targets",
+            "units": 113,
+            "categories": [
+              "CORE"
+            ],
+            "codes": []
+          },
+          {
+            "id": "ue",
+            "name": "Unrestricted electives",
+            "group": "Curriculum unit targets",
+            "units": 32,
+            "categories": [
+              "UE"
+            ],
+            "codes": []
+          }
+        ],
+        "specialisations": {},
+        "minors": {},
+        "prereq": {},
+        "sources": [
+          [
+            "SCALE programme structure",
+            "https://scale.nus.edu.sg/programmes/undergraduate-programmes/btech-engineering/btech-industrial-management-engineering"
+          ]
+        ],
+        "notes": [
+          "Programme and UE targets include normally awarded20+20 advanced-placement units. Net GE target16 avoids counting a prescribed major/GE overlap twice.",
+          "These buckets do not encode individual technical-elective restrictions or substitute for the personal schedule in SCALE Student Portal.",
+          "Current programme structure is a baseline for earlier and future cohorts; confirm the schedule applicable to your intake. Approved advanced-placement credits are included in the total but never prefilled.",
+          "Unit allocations are a curriculum framework, not a complete course-by-course graduation audit. Assign each course/approved credit once. Verify prerequisites, compulsory courses, level limits, GPA, residency and double counting with the official sources."
+        ],
+        "suDefaults": {
+          "total": 0,
+          "carryCap": 0
+        },
+        "durationYears": 6,
+        "gradingSystem": "nus-gpa",
+        "coverage": "faculty-framework"
+      }
+    }
+  ]
+}

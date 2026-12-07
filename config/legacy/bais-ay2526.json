@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "id": "bais-ay2526",
-  "name": "BComp Business AI Systems \u00b7 AY2025/26 (example)",
+  "name": "Saved BAIS AY2025/26 (legacy rules)",
   "totalUnits": 160,
   "categories": {
-    "GE-DL": "GE \u00b7 Digital Literacy",
-    "GE-CE": "GE \u00b7 Critique & Expression",
-    "GE-CC": "GE \u00b7 Cultures & Connections",
-    "GE-DA": "GE \u00b7 Data Literacy",
-    "GE-SS": "GE \u00b7 Singapore Studies",
-    "GE-CN": "GE \u00b7 Communities & Engagement",
+    "GE-DL": "GE · Digital Literacy",
+    "GE-CE": "GE · Critique & Expression",
+    "GE-CC": "GE · Cultures & Connections",
+    "GE-DA": "GE · Data Literacy",
+    "GE-SS": "GE · Singapore Studies",
+    "GE-CN": "GE · Communities & Engagement",
     "ETH": "Computing Ethics",
     "ID": "Interdisciplinary (ID)",
     "CD": "Cross-disciplinary (CD)",
@@ -21,7 +21,7 @@
   "requirements": [
     {
       "id": "GE-DL",
-      "name": "GE \u00b7 Digital Literacy",
+      "name": "GE · Digital Literacy",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -31,7 +31,7 @@
     },
     {
       "id": "GE-CE",
-      "name": "GE \u00b7 Critique & Expression",
+      "name": "GE · Critique & Expression",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -41,7 +41,7 @@
     },
     {
       "id": "GE-CC",
-      "name": "GE \u00b7 Cultures & Connections",
+      "name": "GE · Cultures & Connections",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -51,7 +51,7 @@
     },
     {
       "id": "GE-DA",
-      "name": "GE \u00b7 Data Literacy",
+      "name": "GE · Data Literacy",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -61,7 +61,7 @@
     },
     {
       "id": "GE-SS",
-      "name": "GE \u00b7 Singapore Studies",
+      "name": "GE · Singapore Studies",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -71,7 +71,7 @@
     },
     {
       "id": "GE-CN",
-      "name": "GE \u00b7 Communities & Engagement",
+      "name": "GE · Communities & Engagement",
       "group": "Common Curriculum (40)",
       "units": 4,
       "categories": [
@@ -358,7 +358,7 @@
     },
     "MOT": {
       "name": "Minor in Management of Technology",
-      "host": "CDE \u00b7 ISEM",
+      "host": "CDE · ISEM",
       "slots": [
         {
           "name": "Set 1 (a)",
@@ -877,6 +877,7 @@
     ]
   ],
   "notes": [
+    "Retained only for existing plans/backups. Select School of Computing and your degree to use the researched faculty framework.",
     "Transcribed from the supplied planner; not independently certified. Verify all rules for your cohort.",
     "Alternative IER routes, exemptions, preclusions and detailed double counting require manual verification."
   ],
