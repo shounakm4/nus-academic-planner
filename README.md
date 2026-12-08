@@ -16,7 +16,7 @@ Start with [the usage walkthrough](#using-the-planner-step-by-step). For double 
 | Planner | Add, edit, move and delete modules across programme-appropriate academic years, including summer terms; record notes and host course mappings. |
 | Requirements | Track compulsory course/choice groups, plan missing courses, inspect official sources and manual checks, and compare degree unit targets. |
 | Minors | Search the minor catalogue, show cards, compare slot and unit coverage, and review suggested courses before adding them. |
-| Exchange & Internships | Choose exchange semesters, record exchange mappings and manage internship entries. |
+| Exchange & Internships | View exchange semester cards with unit and host-course summaries; manage mappings and internship cards with work periods, credit and notes. |
 | Prereq Checker | Check dated prerequisite AND/OR trees and minimum grades offline; inspect published prerequisite/preclusion text and semester offerings. |
 | Timetable | Fetch NUSMods lessons and exams, choose classes, see clashes, and import/export NUSMods share links. Requires internet. |
 | Settings & Backup | Select a primary/second degree, second majors and minors; set a combined target, import custom rules, set matriculation year/current semester/S/U allowance, and import/export plan JSON. |
