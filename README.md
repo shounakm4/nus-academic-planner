@@ -74,7 +74,7 @@ AY2023/24 uses historical degree names and requirements, including the original 
 
 The catalogue has 142 selector entries across 11 undergraduate provider groups plus the explicit CHS bucket. This includes CHS aliases, music majors, historical names and joint provision; these are not 142 separate degrees. Choices are filtered by admission cohort. New programmes such as AI/Robotics (2025) and Geospatial Intelligence (2026) are unavailable to earlier cohorts. Historical Chinese and Data Science programme names remain loadable. Graduate-only units and NUS College appear as nonselectable explanations; NUSC students select their home degree and check substitutions separately.
 
-**Requirements now includes actual compulsory course lists and one-of choices**, researched from official NUS curricula. Select a course beside a missing requirement and click **Add to plan** to open its editable module form. Nothing is inserted automatically. A course choice is satisfied by the stated number of distinct eligible codes, with final passing grades needed for completed status. The course checklist is separate from category-based unit totals; an approved overlap does not create extra earned units.
+**Requirements now includes actual compulsory course lists and one-of choices**, researched from official NUS curricula. Select a course beside a missing requirement and click **Add to plan** to open its editable module form. You can also use **Load required modules** to review and add a batch. Nothing is saved without your confirmation. A course choice is satisfied by the stated number of distinct eligible codes, with final passing grades needed for completed status. The course checklist is separate from category-based unit totals; an approved overlap does not create extra earned units.
 
 **Coverage matters:** compulsory core is not a complete graduation audit. Open elective baskets, level minima, optional tracks, placements, exemptions, NUSC/UTCP/RVRC/SPS arrangements and double-counting approvals remain visible manual checks. Dentistry's public curriculum supplies compulsory subjects without a definitive module-code mapping, so those subjects appear as manual requirements. Historical AY2023/24–AY2025/26 SCALE engineering compulsory-code lists were not established from cohort-specific public evidence; current lists are labelled baselines. For AY2023/24, MBBS uses the historical phase/subject list; later phase-code cross-references are not treated as verified 2023 registrations. See the [course research and coverage notes](docs/research/course-data.md) for source-specific limitations. **Unit target met** and **course conditions matched** are planning results, not graduation or registration approval.
 
@@ -95,7 +95,44 @@ Before entering modules, select your **current academic year** and **current sem
 - Changing the current semester reorganises draft rows between completed and planned sections. Earlier rows then need final grades. Changing the degree keeps draft entries; review their categories against the new degree before creating your plan.
 - Click **Create my plan** to save. Draft entries are not saved until then. Existing plan JSON can instead be restored with **Import plan JSON** at the bottom.
 
-No comma-separated course text is needed in setup. To enter a large plan by file, use [the example JSON workflow](#bulk-entry-with-json) below. Semester IDs such as `Y1S1`, `Y1S2` and `Y1ST` are used inside JSON files; the setup UI displays semester labels.
+The structured semester cards remain available for manual entry. For many courses, use the batch tools below, or [the example JSON workflow](#bulk-entry-with-json). Semester IDs such as `Y1S1`, `Y1S2` and `Y1ST` are used inside JSON files; the setup UI displays semester labels.
+
+## Add many modules at once
+
+Both tools appear after the degree/current-semester selectors during setup, and under **Planner → Batch add modules** and **Settings & Backup → Batch add modules** afterwards. They append courses; existing course records are kept. JSON backup import is different: it replaces the whole plan.
+
+### Load required modules from your degree
+
+1. Choose your matriculation year, primary degree and any additional programmes, then your current semester. In Settings, save your combination before using the batch tools.
+2. Click **Load required modules**. Fixed compulsory courses are preselected. Select the appropriate alternatives in each “choose” group. Existing courses are marked and reused.
+3. Click **Review selected modules**. Assign a semester to each row, or tick a group of rows and use **Assign selected to semester → Apply semester**. Use Select none / individual checkboxes to work on a subset; use **Select all new** before adding the whole batch.
+4. Check title, NUS units and requirement category. Bundled metadata works offline; **Fill missing details · NUSMods** optionally fetches missing titles/units online with at most three simultaneous course lookups. Supplied spreadsheet values are kept.
+5. Leave current/future courses **Planned**. For completed history, choose **Completed** and enter an actual grade. Forecasts belong in **Predicted**, not Actual. Click **Add selected modules**. During setup, click **Create my plan** afterwards to save the draft.
+
+This loads coded requirements from the selected presets, including selected second programmes where coded lists exist. It does not generate a recommended semester schedule, invent elective courses/grades, or resolve approved exemptions and sharing. Unresolved alternatives and open baskets remain outstanding in Requirements. Check coverage notes and official sources; a partial/baseline preset is not a complete degree audit.
+
+### Paste a spreadsheet or import CSV / TSV
+
+1. Download [my-modules.example.csv](examples/my-modules.example.csv), or copy a table from Excel/Google Sheets. For an Excel `.xlsx` workbook, copy the cells or export **CSV UTF-8** first; direct workbook upload is not supported.
+2. Click **Paste spreadsheet / import CSV**. Paste the table, or choose a UTF-8 `.csv` / `.tsv` file, then click **Review rows**. Parsing happens locally in your browser. Maximum: 500 courses / 1 MB per batch.
+3. Edit the review table, assign missing semesters/categories/units, and check all selected rows. Existing codes are initially unticked. Duplicate selected codes, invalid results and missing fields block the entire addition; no partial batch is saved.
+4. Click **Add selected modules**. In setup this updates only the draft until **Create my plan**. After setup it saves the appended records immediately. Cancel leaves your plan unchanged.
+
+Headers are case-insensitive; spaces and punctuation are ignored. Columns can be reordered. Unknown columns produce a warning and are ignored.
+
+| Column | Meaning |
+| --- | --- |
+| `Code` | Required module code; `Module code` / `Course code` also work. |
+| `Semester` | `Y1S1`, `Y2S2`, `Y1ST`, etc. Alternatively use `Sem 1`, `Sem 2` or `Summer` with an `AY` column such as `2024/25`. Relative years are counted from matriculation. |
+| `Title`, `Units` | Module title and **NUS** units. Missing metadata can be filled from bundled data or optional NUSMods lookup. Review it before adding. An explicit zero is allowed. |
+| `Category` | Category ID or exact label from your chosen degree; select missing categories in the review table. |
+| `Status` | `Completed` or `Planned`. If omitted, a nonblank actual Grade means Completed; otherwise Planned. |
+| `Grade`, `Predicted grade` | Actual result versus forecast. Use `A`, `A-`, etc.; actual also accepts `S`, `U`, `CS`, `CU`. Final results cannot be in a future semester. Earlier setup semesters require completed results; pending past courses can be added after setup. |
+| `S/U`, `Exchange` | Optional yes/no or true/false. `S`/`U` actual results imply S/U. Exchange uses credit-only grading. |
+| `Host course`, `Host credits`, `Host credit system` | Optional exchange mapping, e.g. 7.5 ECTS. Enter the approved NUS units separately; no conversion rate is assumed. |
+| `Notes`, `Grading` | Optional notes; advanced grading mode `G`, `CSU` or `EXCH`. Normally inferred from result/exchange. |
+
+Without a header, columns must be **Code, Semester, Grade, Units, Category, Title**, in that order. CSV supports quoted commas, doubled quotes and multiline cells; pasted spreadsheet cells use tabs. A spreadsheet import adds module records only; it does not import degree rules, specialisation/minor allocations, year-long splits, timetable classes or internship settings. Use a full JSON backup to preserve those fields.
 
 ## Entering and changing modules
 

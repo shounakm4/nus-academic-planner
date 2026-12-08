@@ -1,0 +1,4 @@
+Code,Semester,Grade,Units,Category,Title,Status,Predicted grade,Exchange,Host course,Host credits,Host credit system,Notes
+DEMO1000,Y1S1,A-,4,UE,Demo completed course,Completed,,no,,,,Replace with your own course
+DEMO2000,Y2S1,,4,UE,Demo current course,Planned,B+,no,,,,Example only
+DEMO3000,Y2S2,,5,UE,Demo exchange mapping,Planned,,yes,Host university course,7.5,ECTS,Enter your approved NUS units manually

@@ -34,7 +34,7 @@ async function lookupModuleMeta(value,requestedYear){
   MODULE_META_PENDING.set(key,task);
   try{return await task;}finally{MODULE_META_PENDING.delete(key);}
 }
-function bindModuleAutofill({codeInput,titleInput,unitsInput,status,getYear,getLocal=()=>null,state={},existing=false,onUpdate=()=>{},onStatus=()=>{},isActive=()=>true}){
+function bindModuleAutofill({codeInput,titleInput,unitsInput,status,getYear,getLocal=()=>null,state={},existing=false,start=true,onUpdate=()=>{},onStatus=()=>{},isActive=()=>true}){
   state.titleManual ??= existing;state.unitsManual ??= existing;
   state.lastTitle ??= titleInput.value;state.lastUnits ??= unitsInput.value;state.initialUnits ??= unitsInput.value;
   let sequence=0,timer;
@@ -78,7 +78,7 @@ function bindModuleAutofill({codeInput,titleInput,unitsInput,status,getYear,getL
   codeInput.addEventListener('change',()=>{codeInput.value=moduleLookupCode(codeInput.value);lookup();});
   titleInput.addEventListener('input',()=>{state.titleManual=true;state.lastTitle=titleInput.value;onUpdate();});
   unitsInput.addEventListener('input',()=>{state.unitsManual=true;state.lastUnits=unitsInput.value;onUpdate();});
-  lookup();
+  if(start)lookup();
   return {lookup};
 }
 /* ===== END MODULE AUTOFILL ===== */
