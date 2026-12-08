@@ -2048,6 +2048,292 @@
     "programmeId": "cde-computer-engineering",
     "versions": [
       {
+        "fromYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "Standard CEG curriculum for cohorts 2021–2024, with continuing-cohort update",
+            "https://ceg.nus.edu.sg/curriculum/progreqay21/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "ma1511",
+            "name": "Engineering Calculus",
+            "codes": [
+              "MA1511"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1512",
+            "name": "Differential Equations for Engineering",
+            "codes": [
+              "MA1512"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ma1508e",
+            "name": "Linear Algebra for Engineering",
+            "codes": [
+              "MA1508E"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "eg2401a",
+            "name": "Engineering Professionalism",
+            "codes": [
+              "EG2401A"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2111a",
+            "name": "Engineering Principles and Practice II",
+            "codes": [
+              "CG2111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2023",
+            "name": "Signals and Systems",
+            "codes": [
+              "CG2023"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2027",
+            "name": "Transistor-level Digital Circuits",
+            "codes": [
+              "CG2027"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2028",
+            "name": "Computer Organization",
+            "codes": [
+              "CG2028"
+            ],
+            "units": 2,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg2271",
+            "name": "Real-time Operating Systems",
+            "codes": [
+              "CG2271"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1231",
+            "name": "Discrete Structures",
+            "codes": [
+              "CS1231"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2040c",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "CS2040C"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs2113",
+            "name": "Software Engineering and Object-Oriented Programming",
+            "codes": [
+              "CS2113"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee2026",
+            "name": "Digital Design",
+            "codes": [
+              "EE2026"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ee4204",
+            "name": "Computer Networks",
+            "codes": [
+              "EE4204"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cg1111a",
+            "name": "Engineering Principles and Practice I",
+            "codes": [
+              "CG1111A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "cs1010",
+            "name": "Programming Methodology",
+            "codes": [
+              "CS1010"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "es2631",
+            "name": "Critique and Communication of Thinking and Design",
+            "codes": [
+              "ES2631"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "gea1000",
+            "name": "Quantitative Reasoning with Data",
+            "codes": [
+              "GEA1000"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "Default data-literacy course; approved equivalents require checking."
+          },
+          {
+            "id": "dtk1234",
+            "name": "Design Thinking",
+            "codes": [
+              "DTK1234"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "eg1311-eg1311be",
+            "name": "Design and Make / EG1311BE",
+            "codes": [
+              "EG1311",
+              "EG1311BE"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ee2211-ee2213",
+            "name": "Introduction to Machine Learning / EE2213",
+            "codes": [
+              "EE2211",
+              "EE2213"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "pf1101-pf1101a",
+            "name": "Fundamentals of Project Management / Project Management and Finance",
+            "codes": [
+              "PF1101",
+              "PF1101A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cg4002-cg4001-cp4106-ee4002d-ee4002r-cde4301-cde4301a",
+            "name": "Computer Engineering Capstone Project / B. Eng. Dissertation / Computing Project / Design Capstone / Research Capstone / Innovation & Design Capstone / Ideas to Start-up",
+            "codes": [
+              "CG4002",
+              "CG4001",
+              "CP4106",
+              "EE4002D",
+              "EE4002R",
+              "CDE4301",
+              "CDE4301A"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "COMMON",
+            "notes": "Approved FYP/project route over two semesters; actual course credits and allocation must be confirmed."
+          },
+          {
+            "id": "cp3880-eg3611a",
+            "name": "Advanced Technology Attachment Programme / Industrial Attachment",
+            "codes": [
+              "CP3880",
+              "EG3611A"
+            ],
+            "units": 10,
+            "choose": 1,
+            "category": "CORE",
+            "notes": "CP3880 is 12 units; up to 10 fulfil the major internship. Approved equivalents and ESP substitutions require checking."
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Official standard CEG curriculum explicitly covers cohorts2021/22–2024/25. Only conditional pillars and technical courses remain manual."
+        ],
+        "coverage": "partial",
+        "includes": [],
+        "manual": [
+          {
+            "name": "Additional technical courses and pillar replacements",
+            "detail": "AY2023 direct intake needs 8 additional technical units; AY2023 poly intake needs4. Confirm the route and selection from CS2107, CG3207 and CG3201/CS3244 (CS3244 accepted from22Aug2026). Permitted common-pillar substitutions and actual internship credit need manual allocation; do not add every option.",
+            "source": "https://ceg.nus.edu.sg/curriculum/progreqay21/"
+          },
+          {
+            "name": "Remaining GE/common choices and eligibility",
+            "detail": "Select GESS (or approved CDE2501), GEC and GEN courses. Confirm the remaining Systems Thinking, Creating Narratives and Sustainable Futures pillars, internship eligibility, credit allocation, technical-course substitutions and elective balance with CEG.",
+            "source": "https://ceg.nus.edu.sg/curriculum/progreqay21/"
+          }
+        ],
+        "toYear": 2023
+      },
+      {
         "fromYear": 2024,
         "verifiedCohorts": [
           2024
@@ -6540,6 +6826,237 @@
     "programmeId": "cde-architecture",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "Architecture explicit2023 curriculum",
+            "https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/curriculum/"
+          ],
+          [
+            "Official2023 Architecture/iDP minor schedule (common and major columns)",
+            "https://cde.nus.edu.sg/edic/wp-content/uploads/sites/37/2024/07/Archi-with-iDP-minor-cohort-2023.pdf"
+          ]
+        ],
+        "required": [
+          {
+            "id": "gea1000",
+            "name": "Quantitative Reasoning with Data",
+            "codes": [
+              "GEA1000"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ar2524",
+            "name": "Spatial Computational Thinking",
+            "codes": [
+              "AR2524"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cde2000",
+            "name": "Creating Narratives",
+            "codes": [
+              "CDE2000"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "cde2212",
+            "name": "Artificial Intelligence for Design",
+            "codes": [
+              "CDE2212"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "dtk1234a",
+            "name": "Design Thinking",
+            "codes": [
+              "DTK1234A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "eg1311",
+            "name": "Design and Make",
+            "codes": [
+              "EG1311"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ie2141",
+            "name": "Systems Thinking and Dynamics",
+            "codes": [
+              "IE2141"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "pf1101",
+            "name": "Fundamentals of Project Management",
+            "codes": [
+              "PF1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ar3102",
+            "name": "Design6",
+            "codes": [
+              "AR3102"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ar1101",
+            "name": "Design1",
+            "codes": [
+              "AR1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar1102",
+            "name": "Design2",
+            "codes": [
+              "AR1102"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar2101",
+            "name": "Design3",
+            "codes": [
+              "AR2101"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar2102",
+            "name": "Design4",
+            "codes": [
+              "AR2102"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar3101",
+            "name": "Design5",
+            "codes": [
+              "AR3101"
+            ],
+            "units": 8,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar1329",
+            "name": "Climate, Ecology and Architecture",
+            "codes": [
+              "AR1329"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar2227",
+            "name": "History and Theory of ArchitectureI",
+            "codes": [
+              "AR2227"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar2228",
+            "name": "History and Theory of ArchitectureII",
+            "codes": [
+              "AR2228"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar2328",
+            "name": "Architectural Construction and Tectonics",
+            "codes": [
+              "AR2328"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar3223",
+            "name": "Introduction to Urbanism",
+            "codes": [
+              "AR3223"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "ar3722",
+            "name": "Sustainable Environmental Systems",
+            "codes": [
+              "AR3722"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Use the common and major columns only; the optional iDP minor is not automatically added. The current department page and cohort schedule allocate AR1329/Sustainable Futures differently; confirm the approved pillar mapping and any CDE2501 requirement."
+        ],
+        "manual": [
+          {
+            "name": "Architecture routes and common-pillar allocation",
+            "detail": "Select GE pillar courses and confirm Sustainable Futures/AR1329/CDE2501 allocation. Year4 design-focused specialisations, internships and graduate-study pathways are optional and must not all be made compulsory.",
+            "source": "https://cde.nus.edu.sg/arch/programmes/bachelor-of-arts-in-architecture/curriculum/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "verifiedCohorts": [
           2024
@@ -8876,6 +9393,30 @@
     "programmeId": "scale-btech-chemical-engineering",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "toYear": 2025,
         "verifiedCohorts": [],
@@ -9114,6 +9655,30 @@
   {
     "programmeId": "scale-btech-civil-engineering",
     "versions": [
+      {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
       {
         "fromYear": 2024,
         "toYear": 2025,
@@ -9374,6 +9939,30 @@
     "programmeId": "scale-btech-electronics-engineering",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "toYear": 2025,
         "verifiedCohorts": [],
@@ -9582,6 +10171,30 @@
   {
     "programmeId": "scale-btech-industrial-management-engineering",
     "versions": [
+      {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
       {
         "fromYear": 2024,
         "toYear": 2025,
@@ -9801,6 +10414,30 @@
   {
     "programmeId": "scale-btech-mechanical-engineering",
     "versions": [
+      {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
       {
         "fromYear": 2024,
         "toYear": 2025,
@@ -10031,6 +10668,30 @@
     "programmeId": "scale-btech-supply-chain-management",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [],
+        "sources": [
+          [
+            "AY2023/24 SCALE engineering programmes",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [],
+        "prerequisites": {},
+        "notes": [
+          "The historical Bulletin confirms this programme but links out to current programme pages; current compulsory courses are not certified as2023 rules."
+        ],
+        "manual": [
+          {
+            "name": "Cohort-specific compulsory courses and target",
+            "detail": "Record approved courses and target using Planner and Settings. Confirm historical codes, APCs and elective baskets with the SCALE Student Portal schedule. No later curriculum is copied into the2023 checklist.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "toYear": 2025,
         "verifiedCohorts": [],
@@ -10260,6 +10921,223 @@
     "programmeId": "scale-btech-business-analytics",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "AY2023/24 SCALE Computing essential courses",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "tic1001",
+            "name": "Introduction to Computing and Programming I",
+            "codes": [
+              "TIC1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1002",
+            "name": "Introduction to Computing and Programming II",
+            "codes": [
+              "TIC1002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1101",
+            "name": "Professional Ethical and Social Issues in Computing",
+            "codes": [
+              "TIC1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2001",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "TIC2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2003",
+            "name": "Software Development Project",
+            "codes": [
+              "TIC2003"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2601",
+            "name": "Database and Web Applications",
+            "codes": [
+              "TIC2601"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2901",
+            "name": "Communication for Computing Professionals",
+            "codes": [
+              "TIC2901"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3901",
+            "name": "Industrial Practice",
+            "codes": [
+              "TIC3901"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma1001",
+            "name": "Introductory Mathematics",
+            "codes": [
+              "TMA1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2101",
+            "name": "Calculus for Computing",
+            "codes": [
+              "TMA2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2103",
+            "name": "Probability and Statistics",
+            "codes": [
+              "TMA2103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba2103",
+            "name": "Data Visualisation",
+            "codes": [
+              "TBA2103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba2105",
+            "name": "Web Mining",
+            "codes": [
+              "TBA2105"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba2101",
+            "name": "Building an Analytics Organisation",
+            "codes": [
+              "TBA2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba2102",
+            "name": "Introduction to Business Analytics",
+            "codes": [
+              "TBA2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba2104",
+            "name": "Predictive Analytics",
+            "codes": [
+              "TBA2104"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba3102",
+            "name": "Text Analytics",
+            "codes": [
+              "TBA3102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tba3241",
+            "name": "Social Media Analytics",
+            "codes": [
+              "TBA3241"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic4902b",
+            "name": "Business Analytics Capstone Project",
+            "codes": [
+              "TIC4902B"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only essential codes are enumerated; approved electives, GE and APCs remain separate checks."
+        ],
+        "manual": [
+          {
+            "name": "Elective and GE choices",
+            "detail": "Business Analytics:20 elective units with at least3 level4000 courses. Confirm GE overlaps, portal schedule and APCs. The Bulletin contains inconsistent GE subtotals; do not count overlaps twice.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "verifiedCohorts": [
           2024
@@ -10480,6 +11358,243 @@
   {
     "programmeId": "scale-btech-cybersecurity",
     "versions": [
+      {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "AY2023/24 SCALE Computing essential courses",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "tic1001",
+            "name": "Introduction to Computing and Programming I",
+            "codes": [
+              "TIC1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1002",
+            "name": "Introduction to Computing and Programming II",
+            "codes": [
+              "TIC1002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1101",
+            "name": "Professional Ethical and Social Issues in Computing",
+            "codes": [
+              "TIC1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2001",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "TIC2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2003",
+            "name": "Software Development Project",
+            "codes": [
+              "TIC2003"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2601",
+            "name": "Database and Web Applications",
+            "codes": [
+              "TIC2601"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2901",
+            "name": "Communication for Computing Professionals",
+            "codes": [
+              "TIC2901"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3901",
+            "name": "Industrial Practice",
+            "codes": [
+              "TIC3901"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma1001",
+            "name": "Introductory Mathematics",
+            "codes": [
+              "TMA1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2101",
+            "name": "Calculus for Computing",
+            "codes": [
+              "TMA2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2103",
+            "name": "Probability and Statistics",
+            "codes": [
+              "TMA2103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2101",
+            "name": "Information Systems and Organisations",
+            "codes": [
+              "TIC2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3301",
+            "name": "Information Security Management",
+            "codes": [
+              "TIC3301"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3302",
+            "name": "Computer Systems Security",
+            "codes": [
+              "TIC3302"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic4902c",
+            "name": "Cybersecurity Computing Project",
+            "codes": [
+              "TIC4902C"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1201",
+            "name": "Discrete Structures",
+            "codes": [
+              "TIC1201"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2002",
+            "name": "Introduction to Software Engineering",
+            "codes": [
+              "TIC2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2301",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "TIC2301"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2401",
+            "name": "Introduction to Computer Systems",
+            "codes": [
+              "TIC2401"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2501",
+            "name": "Computer Networks and Applications",
+            "codes": [
+              "TIC2501"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2102",
+            "name": "Linear Algebra",
+            "codes": [
+              "TMA2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only essential codes are enumerated; approved electives, GE and APCs remain separate checks."
+        ],
+        "manual": [
+          {
+            "name": "Elective and GE choices",
+            "detail": "Cybersecurity/Software Engineering:12 elective units. Confirm GE overlaps, portal schedule and APCs. The Bulletin contains inconsistent GE subtotals; do not count overlaps twice.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
       {
         "fromYear": 2024,
         "verifiedCohorts": [
@@ -10722,6 +11837,243 @@
     "programmeId": "scale-btech-software-engineering",
     "versions": [
       {
+        "fromYear": 2023,
+        "toYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "AY2023/24 SCALE Computing essential courses",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "tic1001",
+            "name": "Introduction to Computing and Programming I",
+            "codes": [
+              "TIC1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1002",
+            "name": "Introduction to Computing and Programming II",
+            "codes": [
+              "TIC1002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1101",
+            "name": "Professional Ethical and Social Issues in Computing",
+            "codes": [
+              "TIC1101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2001",
+            "name": "Data Structures and Algorithms",
+            "codes": [
+              "TIC2001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2003",
+            "name": "Software Development Project",
+            "codes": [
+              "TIC2003"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2601",
+            "name": "Database and Web Applications",
+            "codes": [
+              "TIC2601"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2901",
+            "name": "Communication for Computing Professionals",
+            "codes": [
+              "TIC2901"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3901",
+            "name": "Industrial Practice",
+            "codes": [
+              "TIC3901"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma1001",
+            "name": "Introductory Mathematics",
+            "codes": [
+              "TMA1001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2101",
+            "name": "Calculus for Computing",
+            "codes": [
+              "TMA2101"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2103",
+            "name": "Probability and Statistics",
+            "codes": [
+              "TMA2103"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2701",
+            "name": "Principles of Programming Languages",
+            "codes": [
+              "TIC2701"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3001",
+            "name": "Software Requirements Analysis and Design",
+            "codes": [
+              "TIC3001"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic3002",
+            "name": "User Interface Design and Implementation",
+            "codes": [
+              "TIC3002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic4902s",
+            "name": "Software Engineering Capstone Project",
+            "codes": [
+              "TIC4902S"
+            ],
+            "units": 12,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic1201",
+            "name": "Discrete Structures",
+            "codes": [
+              "TIC1201"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2002",
+            "name": "Introduction to Software Engineering",
+            "codes": [
+              "TIC2002"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2301",
+            "name": "Introduction to Information Security",
+            "codes": [
+              "TIC2301"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2401",
+            "name": "Introduction to Computer Systems",
+            "codes": [
+              "TIC2401"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tic2501",
+            "name": "Computer Networks and Applications",
+            "codes": [
+              "TIC2501"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          },
+          {
+            "id": "tma2102",
+            "name": "Linear Algebra",
+            "codes": [
+              "TMA2102"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "CORE"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only essential codes are enumerated; approved electives, GE and APCs remain separate checks."
+        ],
+        "manual": [
+          {
+            "name": "Elective and GE choices",
+            "detail": "Cybersecurity/Software Engineering:12 elective units. Confirm GE overlaps, portal schedule and APCs. The Bulletin contains inconsistent GE subtotals; do not count overlaps twice.",
+            "source": "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/school-of-continuing-lifelong-education/undergraduate-education/"
+          }
+        ],
+        "coverage": "partial"
+      },
+      {
         "fromYear": 2024,
         "verifiedCohorts": [
           2024
@@ -10962,6 +12314,79 @@
   {
     "programmeId": "cde-common",
     "versions": [
+      {
+        "fromYear": 2023,
+        "verifiedCohorts": [
+          2023
+        ],
+        "sources": [
+          [
+            "CDE cohort2023 structure",
+            "https://cde.nus.edu.sg/undergraduate/curriculum-structure/"
+          ],
+          [
+            "CEG cohort2021–2024 named pillars",
+            "https://ceg.nus.edu.sg/curriculum/progreqay21/"
+          ]
+        ],
+        "required": [
+          {
+            "id": "dtk1234",
+            "name": "Design Thinking",
+            "codes": [
+              "DTK1234"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "eg1311",
+            "name": "Design and Make",
+            "codes": [
+              "EG1311"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "ee2211",
+            "name": "Artificial Intelligence",
+            "codes": [
+              "EE2211",
+              "EE2213"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          },
+          {
+            "id": "pf1101",
+            "name": "Project Management",
+            "codes": [
+              "PF1101",
+              "PF1101A"
+            ],
+            "units": 4,
+            "choose": 1,
+            "category": "COMMON"
+          }
+        ],
+        "prerequisites": {},
+        "notes": [
+          "Only the four unambiguous shared named engineering pillars are listed here. Major-specific GE courses, projects and technical-course substitutions are listed separately or require checking."
+        ],
+        "coverage": "partial",
+        "manual": [
+          {
+            "name": "AY2023/24 technical-course amendment",
+            "detail": "From AY2025/26 normally two technical courses for four-year BEng routes or one for three-year routes. Confirm the permitted Systems Thinking, Creating Narratives and Sustainable Futures substitutions and any use of UE. Design degrees are exempt.",
+            "source": "https://cde.nus.edu.sg/undergraduate/curriculum-structure/"
+          }
+        ],
+        "toYear": 2023
+      },
       {
         "fromYear": 2024,
         "verifiedCohorts": [

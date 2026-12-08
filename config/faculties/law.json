@@ -2,6 +2,70 @@
   "family": "law",
   "versions": [
     {
+      "fromYear": 2023,
+      "referenceYear": 2023,
+      "verifiedCohorts": [
+        2023
+      ],
+      "config": {
+        "schemaVersion": 1,
+        "id": "law-2023",
+        "name": "law AY2023/24 faculty framework",
+        "totalUnits": 160,
+        "categories": {
+          "CORE": "Compulsory law courses",
+          "LAW-ELECTIVE": "Law electives",
+          "NONLAW": "Approved non-law electives",
+          "UE": "Other approved credits"
+        },
+        "requirements": [
+          {
+            "id": "total",
+            "name": "Minimum approved degree units (range160–164)",
+            "group": "Curriculum unit targets",
+            "units": 160,
+            "categories": [
+              "CORE",
+              "LAW-ELECTIVE",
+              "NONLAW",
+              "UE"
+            ],
+            "codes": []
+          }
+        ],
+        "specialisations": {},
+        "minors": {},
+        "prereq": {},
+        "sources": [
+          [
+            "AY2023/24 official NUS Bulletin",
+            "https://www.nus.edu.sg/nusbulletin/ay202324/programmes/faculty-of-law/undergraduate-education/"
+          ],
+          [
+            "Cohort AY2022/23 onward completion schedule",
+            "https://law1a.nus.edu.sg/student_matters/llb_prog/pdfs/LLB%20Programme%20Structure_AY2223%20onwards.pdf"
+          ],
+          [
+            "CWNA for AY2024/25 and earlier cohorts",
+            "https://law.nus.edu.sg/study/cwna-calculator/"
+          ]
+        ],
+        "notes": [
+          "AY2023/24 LLB uses law CWNA, not the ordinary five-point NUS GPA; the standard GPA calculator is disabled.",
+          "The cohort schedule requires 160–164 units, one Civil Law elective, at most 40 non-law elective units and at most 60 level-1000 units. These constraints need manual review.",
+          "LC2017 is normally 4 units for the 2023 entrant taking Year 3 in AY2025/26; students who read it from AY2026/27 must use 6 units. Check the actual course year before planning the elective balance.",
+          "The AY2023/24 Bulletin says internships are encouraged but are not compulsory. Later-cohort mandatory internship and ethics-refresher milestones are not imposed."
+        ],
+        "suDefaults": {
+          "total": 0,
+          "carryCap": 0
+        },
+        "durationYears": 4,
+        "gradingSystem": "law-legacy",
+        "coverage": "faculty-framework"
+      }
+    },
+    {
       "fromYear": 2024,
       "referenceYear": 2024,
       "verifiedCohorts": [

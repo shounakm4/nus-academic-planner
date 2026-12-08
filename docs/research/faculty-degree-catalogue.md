@@ -41,3 +41,7 @@ The [NUS Bulletin programme directory](https://www.nus.edu.sg/nusbulletin/ay2026
 ## Boundaries and remaining checks
 
 This research establishes programme identity/grouping and the stated cohort changes, not complete major, minor, specialisation or prerequisite audits. Most detailed degree rules are maintained by departments. Bulletin archive pages occasionally contain current names or stale copy; favour explicit cohort requirements over assuming every archived label is historically exact. Future cohorts after the latest published AY2026/27 must be labelled unverified latest-known baselines and should retain their requested year; do not silently imply their rules have been verified.
+
+## AY2023/24 extension
+
+Added 8 December2026. The original research above describes the2024+ catalogue. Historical2023 versions, names and availability are now separately sourced in [AY2023/24 integration](ay2023-integration.md); the original2024+ runtime versions remain unchanged.

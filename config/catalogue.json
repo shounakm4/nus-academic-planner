@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchedOn": "2026-12-07",
-  "supportedFrom": 2024,
+  "supportedFrom": 2023,
   "latestResearchedCohort": 2026,
   "faculties": [
     {
@@ -13,7 +13,7 @@
           "id": "chs-fass-anthropology",
           "name": "BSocSci (Honours) — Anthropology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-anthropology"
@@ -22,7 +22,7 @@
           "id": "chs-fass-communications-new-media",
           "name": "BSocSci (Honours) — Communications and New Media",
           "family": "cnm",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-communications-new-media"
@@ -31,7 +31,7 @@
           "id": "chs-fass-economics",
           "name": "BSocSci (Honours) — Economics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-economics"
@@ -40,7 +40,7 @@
           "id": "chs-fass-english-language-linguistics",
           "name": "BA (Honours) — English Language and Linguistics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-english-language-linguistics"
@@ -49,7 +49,7 @@
           "id": "chs-fass-english-literature",
           "name": "BA (Honours) — English Literature",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-english-literature"
@@ -58,7 +58,7 @@
           "id": "chs-fass-geography",
           "name": "BSocSci (Honours) — Geography",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-geography"
@@ -67,7 +67,7 @@
           "id": "chs-fass-global-studies",
           "name": "BA (Honours) — Global Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-global-studies"
@@ -76,7 +76,7 @@
           "id": "chs-fass-history",
           "name": "BA (Honours) — History",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-history"
@@ -85,7 +85,7 @@
           "id": "chs-fass-japanese-studies",
           "name": "BA (Honours) — Japanese Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-japanese-studies"
@@ -94,7 +94,7 @@
           "id": "chs-fass-malay-studies",
           "name": "BA (Honours) — Malay Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-malay-studies"
@@ -103,7 +103,7 @@
           "id": "chs-fass-philosophy",
           "name": "BA (Honours) — Philosophy",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-philosophy"
@@ -112,7 +112,7 @@
           "id": "chs-fass-political-science",
           "name": "BSocSci (Honours) — Political Science",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-political-science"
@@ -121,7 +121,7 @@
           "id": "chs-fass-psychology",
           "name": "BSocSci (Honours) — Psychology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-psychology"
@@ -130,16 +130,92 @@
           "id": "chs-fass-social-work",
           "name": "BSocSci (Honours) — Social Work",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
-          "courseProgrammeId": "fass-social-work"
+          "courseProgrammeId": "fass-social-work",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 40,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            },
+            {
+              "fromYear": 2024,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 52,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 48,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "chs-fass-sociology",
           "name": "BSocSci (Honours) — Sociology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-sociology"
@@ -148,7 +224,7 @@
           "id": "chs-fass-south-asian-studies",
           "name": "BA (Honours) — South Asian Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-south-asian-studies"
@@ -157,7 +233,7 @@
           "id": "chs-fass-southeast-asian-studies",
           "name": "BA (Honours) — Southeast Asian Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-southeast-asian-studies"
@@ -166,7 +242,7 @@
           "id": "chs-fass-theatre-performance-studies",
           "name": "BA (Honours) — Theatre and Performance Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
           "courseProgrammeId": "fass-theatre-performance-studies"
@@ -175,7 +251,7 @@
           "id": "chs-fass-chinese-language",
           "name": "BA (Honours) — Chinese Language",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
           "endYear": 2025,
@@ -185,7 +261,7 @@
           "id": "chs-fass-chinese-studies",
           "name": "BA (Honours) — Chinese Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
           "endYear": 2025,
@@ -213,7 +289,7 @@
           "id": "chs-fass-ppe",
           "name": "BA (Honours) — Philosophy, Politics and Economics",
           "family": "ppe",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/ppe/",
           "notes": [
@@ -237,7 +313,7 @@
           "id": "chs-fos-chemistry",
           "name": "BSc (Honours) — Chemistry",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-chemistry"
@@ -246,7 +322,7 @@
           "id": "chs-fos-food-science-technology",
           "name": "BSc (Honours) — Food Science and Technology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-food-science-technology"
@@ -255,7 +331,7 @@
           "id": "chs-fos-life-sciences",
           "name": "BSc (Honours) — Life Sciences",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-life-sciences"
@@ -264,7 +340,7 @@
           "id": "chs-fos-mathematics",
           "name": "BSc (Honours) — Mathematics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-mathematics"
@@ -273,7 +349,7 @@
           "id": "chs-fos-pharmaceutical-science",
           "name": "BSc (Honours) — Pharmaceutical Science",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-pharmaceutical-science"
@@ -282,7 +358,7 @@
           "id": "chs-fos-physics",
           "name": "BSc (Honours) — Physics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-physics"
@@ -291,7 +367,7 @@
           "id": "chs-fos-quantitative-finance",
           "name": "BSc (Honours) — Quantitative Finance",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-quantitative-finance"
@@ -300,7 +376,7 @@
           "id": "chs-fos-statistics",
           "name": "BSc (Honours) — Statistics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "courseProgrammeId": "fos-statistics"
@@ -309,7 +385,7 @@
           "id": "chs-fos-dsa",
           "name": "BSc (Honours) — Data Science and Analytics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/common-curriculum/social-sciences/",
           "endYear": 2025,
@@ -328,7 +404,7 @@
           "id": "chs-fos-dse",
           "name": "BSc (Honours) — Data Science and Economics",
           "family": "dse",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/dse/",
           "notes": [
@@ -340,7 +416,7 @@
           "id": "chs-fos-bes",
           "name": "Bachelor of Environmental Studies (Honours)",
           "family": "bes",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/bes/",
           "notes": [
@@ -359,7 +435,7 @@
           "id": "fass-anthropology",
           "name": "BSocSci (Honours) — Anthropology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -367,7 +443,7 @@
           "id": "fass-communications-new-media",
           "name": "BSocSci (Honours) — Communications and New Media",
           "family": "cnm",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -375,7 +451,7 @@
           "id": "fass-economics",
           "name": "BSocSci (Honours) — Economics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -383,7 +459,7 @@
           "id": "fass-english-language-linguistics",
           "name": "BA (Honours) — English Language and Linguistics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -391,7 +467,7 @@
           "id": "fass-english-literature",
           "name": "BA (Honours) — English Literature",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -399,7 +475,7 @@
           "id": "fass-geography",
           "name": "BSocSci (Honours) — Geography",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -407,7 +483,7 @@
           "id": "fass-global-studies",
           "name": "BA (Honours) — Global Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -415,7 +491,7 @@
           "id": "fass-history",
           "name": "BA (Honours) — History",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -423,7 +499,7 @@
           "id": "fass-japanese-studies",
           "name": "BA (Honours) — Japanese Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -431,7 +507,7 @@
           "id": "fass-malay-studies",
           "name": "BA (Honours) — Malay Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -439,7 +515,7 @@
           "id": "fass-philosophy",
           "name": "BA (Honours) — Philosophy",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -447,7 +523,7 @@
           "id": "fass-political-science",
           "name": "BSocSci (Honours) — Political Science",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -455,7 +531,7 @@
           "id": "fass-psychology",
           "name": "BSocSci (Honours) — Psychology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -463,15 +539,91 @@
           "id": "fass-social-work",
           "name": "BSocSci (Honours) — Social Work",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 40,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            },
+            {
+              "fromYear": 2024,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 52,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 48,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "fass-sociology",
           "name": "BSocSci (Honours) — Sociology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -479,7 +631,7 @@
           "id": "fass-south-asian-studies",
           "name": "BA (Honours) — South Asian Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -487,7 +639,7 @@
           "id": "fass-southeast-asian-studies",
           "name": "BA (Honours) — Southeast Asian Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -495,7 +647,7 @@
           "id": "fass-theatre-performance-studies",
           "name": "BA (Honours) — Theatre and Performance Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-arts-and-social-sciences/undergraduate-education/"
         },
@@ -503,7 +655,7 @@
           "id": "fass-chinese-language",
           "name": "BA (Honours) — Chinese Language",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
           "endYear": 2025
@@ -512,7 +664,7 @@
           "id": "fass-chinese-studies",
           "name": "BA (Honours) — Chinese Studies",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://news.nus.edu.sg/nus-revamps-chinese-studies/",
           "endYear": 2025
@@ -537,7 +689,7 @@
           "id": "fass-ppe",
           "name": "BA (Honours) — Philosophy, Politics and Economics",
           "family": "ppe",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/ppe/",
           "notes": [
@@ -566,7 +718,7 @@
           "id": "fos-chemistry",
           "name": "BSc (Honours) — Chemistry",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -574,7 +726,7 @@
           "id": "fos-food-science-technology",
           "name": "BSc (Honours) — Food Science and Technology",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -582,7 +734,7 @@
           "id": "fos-life-sciences",
           "name": "BSc (Honours) — Life Sciences",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -590,7 +742,7 @@
           "id": "fos-mathematics",
           "name": "BSc (Honours) — Mathematics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -598,7 +750,7 @@
           "id": "fos-pharmaceutical-science",
           "name": "BSc (Honours) — Pharmaceutical Science",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -606,7 +758,7 @@
           "id": "fos-physics",
           "name": "BSc (Honours) — Physics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -614,7 +766,7 @@
           "id": "fos-quantitative-finance",
           "name": "BSc (Honours) — Quantitative Finance",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -622,7 +774,7 @@
           "id": "fos-statistics",
           "name": "BSc (Honours) — Statistics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/"
         },
@@ -630,7 +782,7 @@
           "id": "fos-dsa",
           "name": "BSc (Honours) — Data Science and Analytics",
           "family": "chs",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/common-curriculum/social-sciences/",
           "endYear": 2025
@@ -647,7 +799,7 @@
           "id": "fos-dse",
           "name": "BSc (Honours) — Data Science and Economics",
           "family": "dse",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/dse/",
           "notes": [
@@ -658,7 +810,7 @@
           "id": "fos-bes",
           "name": "Bachelor of Environmental Studies (Honours)",
           "family": "bes",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://chs.nus.edu.sg/programmes/bes/",
           "notes": [
@@ -669,7 +821,7 @@
           "id": "fos-pharmacy",
           "name": "Bachelor of Pharmacy / Bachelor of Pharmacy (Honours)",
           "family": "pharmacy",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-science/undergraduate-education/",
           "notes": [
@@ -687,7 +839,7 @@
           "id": "soc-cs",
           "name": "Bachelor of Computing — Computer Science",
           "family": "soc",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-computing/undergraduate-education/"
         },
@@ -695,15 +847,263 @@
           "id": "soc-infosec",
           "name": "Bachelor of Computing — Information Security",
           "family": "soc",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-computing/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-computing/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "GE-DL",
+                    "name": "GE · Digital Literacy",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-DL"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CE",
+                    "name": "GE · Critique & Expression",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CC",
+                    "name": "GE · Cultures & Connections",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CC"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-DA",
+                    "name": "GE · Data Literacy",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-DA"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-SS",
+                    "name": "GE · Singapore Studies",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-SS"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CN",
+                    "name": "GE · Communities & Engagement",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CN"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ethics",
+                    "name": "Computing Ethics",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "ETH"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "idcd",
+                    "name": "Interdisciplinary & Cross-disciplinary",
+                    "group": "Curriculum unit targets",
+                    "units": 12,
+                    "categories": [
+                      "ID",
+                      "CD"
+                    ],
+                    "codes": [],
+                    "constraints": [
+                      {
+                        "categories": [
+                          "ID"
+                        ],
+                        "minCount": 2
+                      },
+                      {
+                        "categories": [
+                          "CD"
+                        ],
+                        "maxCount": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 84,
+                    "categories": [
+                      "CORE",
+                      "PE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 36,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            },
+            {
+              "fromYear": 2024,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "GE-DL",
+                    "name": "GE · Digital Literacy",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-DL"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CE",
+                    "name": "GE · Critique & Expression",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CC",
+                    "name": "GE · Cultures & Connections",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CC"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-DA",
+                    "name": "GE · Data Literacy",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-DA"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-SS",
+                    "name": "GE · Singapore Studies",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-SS"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "GE-CN",
+                    "name": "GE · Communities & Engagement",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "GE-CN"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ethics",
+                    "name": "Computing Ethics",
+                    "group": "Curriculum unit targets",
+                    "units": 4,
+                    "categories": [
+                      "ETH"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "idcd",
+                    "name": "Interdisciplinary & Cross-disciplinary",
+                    "group": "Curriculum unit targets",
+                    "units": 12,
+                    "categories": [
+                      "ID",
+                      "CD"
+                    ],
+                    "codes": [],
+                    "constraints": [
+                      {
+                        "categories": [
+                          "ID"
+                        ],
+                        "minCount": 2
+                      },
+                      {
+                        "categories": [
+                          "CD"
+                        ],
+                        "maxCount": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 80,
+                    "categories": [
+                      "CORE",
+                      "PE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 40,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "soc-bza",
           "name": "Bachelor of Science — Business Analytics",
           "family": "soc",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-computing/undergraduate-education/"
         },
@@ -711,7 +1111,7 @@
           "id": "soc-is",
           "name": "Bachelor of Computing — Information Systems",
           "family": "soc",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202425/programmes/school-of-computing/undergraduate-education/",
           "endYear": 2024,
@@ -771,7 +1171,7 @@
           "id": "cde-biomedical-engineering",
           "name": "Bachelor of Engineering — Biomedical Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -779,7 +1179,7 @@
           "id": "cde-chemical-engineering",
           "name": "Bachelor of Engineering — Chemical Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -787,7 +1187,7 @@
           "id": "cde-civil-engineering",
           "name": "Bachelor of Engineering — Civil Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -795,7 +1195,7 @@
           "id": "cde-computer-engineering",
           "name": "Bachelor of Engineering — Computer Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -803,7 +1203,7 @@
           "id": "cde-electrical-engineering",
           "name": "Bachelor of Engineering — Electrical Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -811,7 +1211,7 @@
           "id": "cde-engineering-science",
           "name": "Bachelor of Engineering — Engineering Science",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -819,23 +1219,109 @@
           "id": "cde-environmental-sustainability-engineering",
           "name": "Bachelor of Engineering — Environmental and Sustainability Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "name": "Bachelor of Engineering — Environmental Engineering"
+            },
+            {
+              "fromYear": 2024,
+              "name": "Bachelor of Engineering — Environmental and Sustainability Engineering"
+            }
+          ]
         },
         {
           "id": "cde-industrial-systems-engineering",
           "name": "Bachelor of Engineering — Industrial and Systems Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 56,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 44,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            },
+            {
+              "fromYear": 2024,
+              "overrides": {
+                "requirements": [
+                  {
+                    "id": "common",
+                    "name": "Faculty / common curriculum",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "COMMON"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "major",
+                    "name": "Major / programme requirements",
+                    "group": "Curriculum unit targets",
+                    "units": 60,
+                    "categories": [
+                      "CORE"
+                    ],
+                    "codes": []
+                  },
+                  {
+                    "id": "ue",
+                    "name": "Unrestricted electives",
+                    "group": "Curriculum unit targets",
+                    "units": 40,
+                    "categories": [
+                      "UE"
+                    ],
+                    "codes": []
+                  }
+                ]
+              }
+            }
+          ]
         },
         {
           "id": "cde-infrastructure-project-management",
           "name": "Bachelor of Engineering — Infrastructure and Project Management",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -843,7 +1329,7 @@
           "id": "cde-materials-science-engineering",
           "name": "Bachelor of Engineering — Materials Science and Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -851,7 +1337,7 @@
           "id": "cde-mechanical-engineering",
           "name": "Bachelor of Engineering — Mechanical Engineering",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -867,7 +1353,7 @@
           "id": "cde-architecture",
           "name": "Bachelor of Arts — Architecture",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -875,7 +1361,7 @@
           "id": "cde-industrial-design",
           "name": "Bachelor of Arts — Industrial Design",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         },
@@ -883,7 +1369,7 @@
           "id": "cde-landscape-architecture",
           "name": "Bachelor of Landscape Architecture",
           "family": "cde",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/college-of-design-and-engineering/undergraduate-education/"
         }
@@ -898,17 +1384,37 @@
           "id": "biz-bba",
           "name": "Bachelor of Business Administration (Honours) — primary major undecided",
           "family": "business",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "name": "Bachelor of Business Administration (Honours) — original AY2023/24 curriculum"
+            },
+            {
+              "fromYear": 2024,
+              "name": "Bachelor of Business Administration (Honours) — primary major undecided"
+            }
+          ]
         },
         {
           "id": "biz-accountancy",
           "name": "Bachelor of Business Administration (Honours) — Accountancy",
           "family": "business-accountancy",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "name": "Bachelor of Business Administration (Accountancy) (Honours) — original AY2023/24 curriculum"
+            },
+            {
+              "fromYear": 2024,
+              "name": "Bachelor of Business Administration (Honours) — Accountancy"
+            }
+          ]
         },
         {
           "id": "biz-applied-business-analytics",
@@ -970,9 +1476,19 @@
           "id": "biz-real-estate",
           "name": "Bachelor of Business Administration (Honours) — Real Estate",
           "family": "business-real-estate",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
-          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/"
+          "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-business/undergraduate-education/",
+          "versions": [
+            {
+              "fromYear": 2023,
+              "name": "Bachelor of Science (Real Estate) (Honours) — original AY2023/24 curriculum"
+            },
+            {
+              "fromYear": 2024,
+              "name": "Bachelor of Business Administration (Honours) — Real Estate"
+            }
+          ]
         }
       ]
     },
@@ -985,7 +1501,7 @@
           "id": "dentistry-bds",
           "name": "Bachelor of Dental Surgery",
           "family": "dentistry",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-dentistry/undergraduate-education/",
           "notes": [
@@ -1003,7 +1519,7 @@
           "id": "law-llb",
           "name": "Bachelor of Laws (Honours)",
           "family": "law",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/faculty-of-law/undergraduate-education/",
           "notes": [
@@ -1021,7 +1537,7 @@
           "id": "medicine-mbbs",
           "name": "Bachelor of Medicine and Bachelor of Surgery",
           "family": "medicine",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 5,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/",
           "notes": [
@@ -1039,7 +1555,7 @@
           "id": "nursing-bsc",
           "name": "Bachelor of Science (Nursing)",
           "family": "nursing",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 3,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/",
           "notes": [
@@ -1050,7 +1566,7 @@
           "id": "nursing-bsc-hons",
           "name": "Bachelor of Science (Nursing) (Honours)",
           "family": "nursing-hons",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/"
         },
@@ -1058,7 +1574,7 @@
           "id": "nursing-practice",
           "name": "Bachelor of Science (Nursing Practice), part-time",
           "family": "nursing-practice",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 3,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-loo-lin-school-of-medicine-including-nursing/undergraduate-education/",
           "notes": [
@@ -1076,7 +1592,7 @@
           "id": "music-bmus",
           "name": "Bachelor of Music (Honours)",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1087,7 +1603,7 @@
           "id": "music-violin",
           "name": "BMus (Honours) — Violin Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1099,7 +1615,7 @@
           "id": "music-viola",
           "name": "BMus (Honours) — Viola Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1111,7 +1627,7 @@
           "id": "music-cello",
           "name": "BMus (Honours) — Cello Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1123,7 +1639,7 @@
           "id": "music-double-bass",
           "name": "BMus (Honours) — Double Bass Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1135,7 +1651,7 @@
           "id": "music-flute",
           "name": "BMus (Honours) — Flute Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1147,7 +1663,7 @@
           "id": "music-oboe",
           "name": "BMus (Honours) — Oboe Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1159,7 +1675,7 @@
           "id": "music-clarinet",
           "name": "BMus (Honours) — Clarinet Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1171,7 +1687,7 @@
           "id": "music-bassoon",
           "name": "BMus (Honours) — Bassoon Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1183,7 +1699,7 @@
           "id": "music-french-horn",
           "name": "BMus (Honours) — French Horn Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1195,7 +1711,7 @@
           "id": "music-trumpet",
           "name": "BMus (Honours) — Trumpet Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1207,7 +1723,7 @@
           "id": "music-trombone",
           "name": "BMus (Honours) — Trombone Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1219,7 +1735,7 @@
           "id": "music-tuba",
           "name": "BMus (Honours) — Tuba Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1231,7 +1747,7 @@
           "id": "music-percussion",
           "name": "BMus (Honours) — Percussion Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1243,7 +1759,7 @@
           "id": "music-harp",
           "name": "BMus (Honours) — Harp Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1255,7 +1771,7 @@
           "id": "music-piano",
           "name": "BMus (Honours) — Piano Performance",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1266,7 +1782,7 @@
           "id": "music-voice",
           "name": "BMus (Honours) — Voice",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1277,7 +1793,7 @@
           "id": "music-composition",
           "name": "BMus (Honours) — Composition",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1288,7 +1804,7 @@
           "id": "music-audio",
           "name": "BMus (Honours) — Audio Arts and Sciences",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1299,7 +1815,7 @@
           "id": "music-society",
           "name": "BMus (Honours) — Music and Society",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1310,7 +1826,7 @@
           "id": "music-production",
           "name": "BMus (Honours) — Music, Collaboration and Production",
           "family": "music",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/yong-siew-toh-conservatory-of-music/undergraduate-education/",
           "notes": [
@@ -1339,7 +1855,7 @@
           "id": "scale-btech-chemical-engineering",
           "name": "Bachelor of Technology — Chemical Engineering",
           "family": "scale-btech-chemical-engineering",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1350,7 +1866,7 @@
           "id": "scale-btech-civil-engineering",
           "name": "Bachelor of Technology — Civil Engineering",
           "family": "scale-btech-civil-engineering",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1361,7 +1877,7 @@
           "id": "scale-btech-electronics-engineering",
           "name": "Bachelor of Technology — Electronics Engineering",
           "family": "scale-btech-electronics-engineering",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1372,7 +1888,7 @@
           "id": "scale-btech-industrial-management-engineering",
           "name": "Bachelor of Technology — Industrial and Management Engineering",
           "family": "scale-btech-industrial-management-engineering",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1383,7 +1899,7 @@
           "id": "scale-btech-mechanical-engineering",
           "name": "Bachelor of Technology — Mechanical Engineering",
           "family": "scale-btech-mechanical-engineering",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1394,7 +1910,7 @@
           "id": "scale-btech-supply-chain-management",
           "name": "Bachelor of Technology — Supply Chain Management",
           "family": "scale-btech-supply-chain-management",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "notes": [
@@ -1405,7 +1921,7 @@
           "id": "scale-btech-business-analytics",
           "name": "Bachelor of Technology — Business Analytics (legacy Computing route)",
           "family": "scale-computing-legacy",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202425/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "endYear": 2024,
@@ -1417,7 +1933,7 @@
           "id": "scale-btech-cybersecurity",
           "name": "Bachelor of Technology — Cybersecurity (legacy Computing route)",
           "family": "scale-computing-legacy",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202425/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "endYear": 2024,
@@ -1429,7 +1945,7 @@
           "id": "scale-btech-software-engineering",
           "name": "Bachelor of Technology — Software Engineering (legacy Computing route)",
           "family": "scale-computing-legacy",
-          "startYear": 2024,
+          "startYear": 2023,
           "years": 4,
           "source": "https://www.nus.edu.sg/nusbulletin/ay202425/programmes/school-of-continuing-lifelong-education/undergraduate-education/",
           "endYear": 2024,
