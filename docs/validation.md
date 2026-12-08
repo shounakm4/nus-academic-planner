@@ -18,6 +18,12 @@ The full public suite was rerun, along with personal preservation and semester/S
 
 Safari's direct-file check used fictional modules and a separate test storage key. A final U result remained selected as U in the correction dialog and remained U after an unchanged Save. No personal browser plan was edited by that check. The final-semester treatment follows the Registrar's IP/completion guidance linked from the README; no claim is made that these tests cover every faculty-specific exception.
 
+## S/U un-finalise follow-up (8 December 2026)
+
+`tests/su-flow.cjs` exercises the complete flow for both S and U in public and personal builds: un-finalise, preserve the visible actual result, reject unticking S/U-only data with byte-identical saved storage, explicitly choose B/F and remove S/U, re-finalise and recalculate GPA/credit, export/import the resulting JSON, and reload through the normal loader. It separately tests explicitly clearing an actual result before unticking, later grade predictions, blocked blank finalisation, retaining/re-finalising S/U, invalid grade candidates and preservation of unrelated/unknown fields. Predictions do not offer S/U grades. These checks use isolated fictional plans, not live personal browser storage.
+
+The actual-result selector now displays retained S/U grades, and every dashboard grade mutation validates a cloned candidate before replacing the plan or saving. A failed attempt restores the checkbox and shows instructions; no original grade is inferred. Existing plan data is not migrated or rewritten by opening the updated HTML. Safari also exercised the fictional S flow end to end: un-finalise, see S retained, reject unsafe unticking, explicitly select B, untick S/U, finalise and observe GPA 3.50. That browser check used a separate demo storage key and left existing tabs unchanged.
+
 ## Automated checks
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.

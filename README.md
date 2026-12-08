@@ -111,6 +111,8 @@ For a year-long course, `split` allocates workload across semesters, while its g
 
 To correct an S/U-only final result, click its locked grade. The correction form preserves S or U exactly when saved unchanged. To remove S/U, explicitly select the actual letter grade; the planner cannot infer it from S/U. Invalid corrections show an error and leave both the plan and saved copy unchanged.
 
+If you **Un-finalise (back to predicted)** an S/U-only result, its actual-grade control continues to show **S** or **U**. The dashboard blocks unticking S/U while that is the only actual result and leaves your data unchanged. To remove it, turn on **Grades are out**, explicitly select the actual letter grade, then untick **S/U** and finalise when ready. Alternatively, explicitly clear the actual grade before unticking S/U to return the course to predictions; it cannot be finalised until an actual result is entered again. You can also keep S/U checked and re-finalise the existing S/U result. S/U options appear only in the actual-result control, never in predicted grades. All dashboard grade changes are validated before saving.
+
 - Current GPA uses final letter grades, weighted by units. F contributes zero grade points.
 - Predicted GPA includes eligible final results plus entered predictions for courses whose result semester has been reached. Future predictions remain drafts until that semester; empty predictions do not contribute.
 - S/U, CS/CU and exchange modules do not contribute to GPA.

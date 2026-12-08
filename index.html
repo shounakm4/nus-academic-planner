@@ -117262,8 +117262,16 @@ function render() {
 }
 
 /* ---------- GPA dashboard ---------- */
-function gradeSelect(val, attrs, withBlank = true) {
-  return `<select ${attrs}>${withBlank ? `<option value="">—</option>` : ""}${LETTERS.map(l => `<option ${l === val ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+function gradeSelect(val, attrs, withBlank = true, extraGrades = []) {
+  return `<select ${attrs}>${withBlank ? `<option value="">—</option>` : ""}${[...LETTERS,...extraGrades].map(l => `<option ${l === val ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+}
+// validate a copy before any dashboard grade change reaches memory or storage
+function commitGpaModuleChange(id,changes) {
+  const candidate=clone(ST),module=candidate.mods.find(m=>m.id===id);
+  if(!module)return false;
+  Object.assign(module,changes);
+  try{validateState(candidate);}catch(error){modal('Please check this result',`<p>${esc(error.message)}</p>`,[{t:'OK'}]);return false;}
+  ST=candidate;save();render();return true;
 }
 function renderGPA(v) {
   if (!hasStandardGPA()) { v.innerHTML='<h2>GPA dashboard</h2><div class="card"><h3>Programme-specific grading</h3><p>This degree/cohort does not use the standard NUS GPA rules configured here. Use Planner to record modules or zero-unit milestones, and verify professional assessment results with your school.</p><button id="professional-add" class="btn">+ Add module / milestone</button></div>';$('#professional-add').onclick=()=>editModule(null,ST.currentSem);return; }
@@ -117300,7 +117308,7 @@ function renderGPA(v) {
       return `<tr><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td>
         <td>${g ? gradeSelect(m.pred, `data-pred="${m.id}"`) : `<span class="muted small">${m.grading === "CSU" ? "CS/CU" : "credit only"}</span>`}</td>
         <td>${g && m.suable ? `<label class="chk"><input type="checkbox" data-su="${m.id}" ${m.su ? "checked" : ""}> S/U</label>${whatIf(m)}` : g ? `<span class="muted small" title="Has prerequisites / not S/U-able">not S/U-able</span>` : ""}</td>
-        <td>${continuing ? `<span class="small muted">Result due ${esc(semLabel(resultSemester(m)))}</span>` : g ? gradeSelect(m.grade, `data-act="${m.id}" ${ST.gradesOut ? "" : "disabled"}`) : (ST.gradesOut ? `<select data-act="${m.id}"><option value="">—</option><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>` : `<select disabled><option>—</option></select>`)}</td>
+        <td>${continuing ? `<span class="small muted">Result due ${esc(semLabel(resultSemester(m)))}</span>` : g ? gradeSelect(m.grade, `data-act="${m.id}" ${ST.gradesOut ? "" : "disabled"}`, true, m.su ? ["S","U"] : []) : (ST.gradesOut ? `<select data-act="${m.id}"><option value="">—</option><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>` : `<select disabled><option>—</option></select>`)}</td>
         <td>${ST.gradesOut && !continuing ? `<button class="btn sm" data-fin="${m.id}" ${m.grade ? "" : "disabled"}>Finalise</button>` : ""} <button class="icon" data-del="${m.id}" title="Remove">✕</button></td></tr>`;
     }).join("")}
     </tbody></table>
@@ -117317,17 +117325,21 @@ function renderGPA(v) {
 
   $("#gout").onchange = e => { ST.gradesOut = e.target.checked; save(); render(); };
   $("#addcur").onclick = () => editModule(null, cs);
-  v.querySelectorAll("[data-pred]").forEach(el => el.onchange = () => { byId(el.dataset.pred).pred = el.value; save(); render(); });
+  v.querySelectorAll("[data-pred]").forEach(el => el.onchange = () => { if(!commitGpaModuleChange(el.dataset.pred,{pred:el.value}))el.value=byId(el.dataset.pred).pred; });
   v.querySelectorAll("[data-su]").forEach(el => el.onchange = () => {
     const m = byId(el.dataset.su);
+    if(!el.checked && ['S','U'].includes(m.grade)){
+      el.checked=m.su;
+      modal('Choose an actual grade first',`<p>This course only has an <b>${esc(m.grade)}</b> result; its original letter grade is unknown. Keep S/U enabled, or turn on <b>Grades are out</b> and explicitly choose the actual letter grade (or clear the actual grade) before unticking S/U. Your result and saved plan are unchanged.</p>`,[{t:'OK'}]);return;
+    }
     const candidate=clone(ST);candidate.mods.find(x=>x.id===m.id).su=el.checked;
     if (el.checked && suUsage(candidate).overdrawn) { modal("Not enough S/U units", `<p>This selection exceeds your S/U allowance. Expiring units cannot cover courses completed after Year ${suUsage(ST).windowYears}. Review the allowance breakdown and any other predicted selections.</p>`, [{ t: "OK" }]); el.checked = false; return; }
-    m.su = el.checked; save(); render();
+    if(!commitGpaModuleChange(m.id,{su:el.checked}))el.checked=m.su;
   });
-  v.querySelectorAll("[data-act]").forEach(el => el.onchange = () => { byId(el.dataset.act).grade = el.value; save(); render(); });
+  v.querySelectorAll("[data-act]").forEach(el => el.onchange = () => { if(!commitGpaModuleChange(el.dataset.act,{grade:el.value}))el.value=byId(el.dataset.act).grade; });
   v.querySelectorAll("[data-fin]").forEach(el => el.onclick = () => {
     const m = byId(el.dataset.fin);
-    modal("Finalise " + m.code + "?", `<p>Lock in <b>${esc(m.grade)}</b>${m.su ? " (S/U → " + suResult(m.grade) + ")" : ""} as your final grade? It will then count in your Current GPA.</p>`, [{ t: "Cancel" }, { t: "Finalise", cls: "primary", fn: () => { m.final = true; save(); render(); } }]);
+    modal("Finalise " + m.code + "?", `<p>Lock in <b>${esc(m.grade)}</b>${m.su ? " (S/U → " + suResult(m.grade) + ")" : ""} as your final grade? ${m.grading === "G" && !m.su ? "It will enter your Current GPA as a final result." : "It remains excluded from GPA; completed credit requires a passing result."}</p>`, [{ t: "Cancel" }, { t: "Finalise", cls: "primary", fn: () => commitGpaModuleChange(m.id,{final:true}) }]);
   });
   v.querySelectorAll("[data-del]").forEach(el => el.onclick = () => delModule(el.dataset.del));
   v.querySelectorAll("[data-edit]").forEach(el => el.onclick = () => editFinal(el.dataset.edit));
