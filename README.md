@@ -2,7 +2,7 @@
 
 A free, unofficial academic planner that runs in your browser. Choose your matriculation year, faculty and degree, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
 
-Start with [the usage walkthrough](#using-the-planner-step-by-step). For double degrees, second majors, minors or individual curriculum changes, see [unique degree combinations](#unique-degree-combinations-and-individual-requirements).
+Start with [the usage walkthrough](#using-the-planner-step-by-step). For host credits, NUS units and transfer results, see [exchange mapping and credit conversion](#exchange-mapping-and-credit-conversion). For double degrees, second majors, minors or individual curriculum changes, see [unique degree combinations](#unique-degree-combinations-and-individual-requirements).
 
 ![Planner with fictional demo data](docs/planner-demo.png)
 
@@ -16,7 +16,7 @@ Start with [the usage walkthrough](#using-the-planner-step-by-step). For double 
 | Planner | Add, edit, move and delete modules across programme-appropriate academic years, including summer terms; record notes and host course mappings. |
 | Requirements | Track compulsory course/choice groups, plan missing courses, inspect official sources and manual checks, and compare degree unit targets. |
 | Minors | Search the minor catalogue, show cards, compare slot and unit coverage, and review suggested courses before adding them. |
-| Exchange & Internships | View exchange semester cards with unit and host-course summaries; manage mappings and internship cards with work periods, credit and notes. |
+| Exchange & Internships | Record host credits and manually approved NUS unit equivalents; view separate semester totals, mapping guidance and internship cards with work periods, credit and notes. |
 | Prereq Checker | Check dated prerequisite AND/OR trees and minimum grades offline; inspect published prerequisite/preclusion text and semester offerings. |
 | Timetable | Fetch NUSMods lessons and exams, choose classes, see clashes, and import/export NUSMods share links. Requires internet. |
 | Settings & Backup | Select a primary/second degree, second majors and minors; set a combined target, import custom rules, set matriculation year/current semester/S/U allowance, and import/export plan JSON. |
@@ -40,11 +40,11 @@ Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets
 1. **Open the app.** Use the [hosted planner](https://shounakm4.github.io/nus-academic-planner/), or download the ZIP, extract it and double-click `index.html` as described above. Use the same browser and location each time to return to the same saved plan.
 2. **Choose your curriculum.** On the setup screen, choose your matriculation academic year from the dropdown (starting at AY2023/24). AY2023/24 has built-in cohort presets. Read each preset’s coverage notes. Choose your faculty and degree/major. CHS students can use the combined **College of Humanities and Sciences (CHS)** bucket. Read the cohort notice; an unverified baseline needs checking against your own requirements. Use **Degree combination** on the setup screen to add a second degree, second majors and minors. You can adjust their rules later through forms.
 3. **Choose your current academic year and semester**, then enter courses in the semester cards. Earlier semesters have **Add completed module** with separate code, units, category and final-grade fields. This semester onward has **Add planned module**, without final grades. Titles are optional. Required fields have a red asterisk. Empty semesters are allowed; add courses later if preferred.
-4. **Enter future modules and create the plan.** A fictional planned entry is `DEMO2000, 4, Y2S1, UE`: code, units, semester, category. There is no grade field in this box. You can also leave it empty. Click **Create my plan**, then set your **Current semester** and actual S/U allowance in **Settings & Backup**.
+4. **Enter future modules and create the plan.** Click **Add planned module** in a semester card and fill the separate code, units and category fields; for example, `DEMO2000`, `4` and `UE` in Year 2 Semester 1. You can leave whole semester cards empty. Click **Create my plan**, then set your **Current semester** and actual S/U allowance in **Settings & Backup**.
 5. **Build your semester plan.** Open **Requirements**, read the compulsory choices and manual checks, then select an option and click **Add to plan**. In the module editor, check the semester, units and category before saving. Use **Planner → + add** for electives or other modules. Click an existing module to edit or move it. The app does not add your entire curriculum automatically.
 6. **Record results and review GPA.** For a completed module, open its editor, enter its actual grade and tick **Final result (completed)**. Use predicted grades for future modules. Only mark S/U when you have exercised it and are eligible. The GPA tab explains which results contribute; professional programmes can use a different grading system.
 7. **Review feasibility and requirements.** Run **Prereq Checker** for the semester when you intend to take a course. Resolve missing prerequisites and read any manual/unknown conditions and source links. In **Requirements**, review both course checklists and unit targets. A planned course is an assumed future pass; a green status does not establish official approval.
-8. **Add exchange and timetable details if needed.** Select exchange semesters in **Exchange & Internships** and record host mappings in module editors. Use **Timetable** with internet access to choose classes; it does not register you for courses in EduRec.
+8. **Add exchange and timetable details if needed.** Follow [exchange mapping and credit conversion](#exchange-mapping-and-credit-conversion): select exchange semesters, record host courses and enter NUS unit equivalents separately from host credits. Use **Timetable** with internet access to choose classes; it does not register you for courses in EduRec.
 9. **Save a portable backup.** Open **Settings & Backup → Export JSON** after setup and after substantial edits. To restore or move your plan, use **Import JSON**, inspect the replacement summary and confirm. Importing a plan replaces the active plan; it does not merge two plans. Browser saving is automatic when available, but it is not a cloud backup.
 
 For bulk entry outside the app, follow [the example-plan JSON instructions](#bulk-entry-with-json). For additional programmes and individual adjustments, follow the guide to [unique combinations](#unique-degree-combinations-and-individual-requirements).
@@ -116,11 +116,46 @@ The next semester becomes current, its planned courses appear for predictions, a
 - Final S/U results consume the allowance (both S and U); unfinalised S/U selections are shown separately as predictions that reserve units. Early selections use expiring units first; later selections use the flexible pool. Closing a semester recalculates the balance against the new current semester. Historical records are retained even if they exceed the configured budget; a warning asks you to review them.
 - Check S/U eligibility and personal entitlement, especially with APC/prior-study adjustments. Update **Total S/U units** and **Max after early-study window** in Settings: for example, 20 total / 12 carry-forward means 8 expiring + 12 flexible, while 12 / 12 means entirely flexible. Custom degree rules can specify `suDefaults.windowYears`. D or above converts to S, F to U. Law/Dentistry/Medicine and SCALE do not receive an assumed ordinary 32-unit entitlement.
 
-Mark exchange modules in their editor, select credit-only grading, and enter the host course mapping. Set **NUS units credited** to the transferred NUS amount approved by your faculty. You may also enter **Host credits** and **Host credit system** (for example, 7.5 and ECTS). These are separate values: four courses recorded as 7.5 ECTS and 5 NUS units each show **30 ECTS / 20 NUS units**. The app does not assume a 1:1 conversion or calculate one from your partner university. Planner totals and requirement unit progress use the NUS amount; host credits are descriptive and do not affect GPA or S/U. Exchange cards show host totals separately for each credit system. Changing a module code does not overwrite manually entered units.
-
-Record transferred NUS units once. If several host courses jointly map to one NUS course, use one combined mapping entry and list those host courses together. If one host course satisfies several requirements, retain one credit entry and explain the approved allocation in its notes; duplicating it would double-count units. Complex faculty allocations still need manual verification. Existing plans retain their saved unit values until you edit them. In **Exchange & Internships**, tick exchange semesters to exclude them from the NUS timetable. No semester is excluded by default. Add and edit internships in that tab.
+For exchange courses, follow [exchange mapping and credit conversion](#exchange-mapping-and-credit-conversion) below. Add internship details in **Exchange & Internships**; an internship note does not award units. Add its credit-bearing module in Planner if applicable.
 
 Changing degree in Settings retains your modules and grades. You see a confirmation before the change; categories absent from the new preset move to UE, and unavailable minor tags are removed. Review all category assignments and specialisation flags afterward. Reset returns to an empty plan and unset degree.
+
+## Exchange mapping and credit conversion
+
+Host credits and NUS units can differ. The planner lets you enter both manually; it has no partner-university conversion database and never assumes a 1:1 conversion. Use the NUS credit amount approved by your faculty. A saved mapping is a planning record, not approval from NUS.
+
+### Add or update a mapping
+
+1. Open **Exchange & Internships** and expand **Choose exchange semesters**. Tick the semester(s) you will spend abroad. This excludes them from the NUS Timetable; it does not move, remove or convert existing modules.
+2. Click **+ Add exchange module**, or **+ Add mapping to this semester** on a semester card. For an existing entry, click **Edit mapping**. Check the **Semester** in the editor, particularly if you have multiple exchange semesters.
+3. Enter the **Code** of the NUS module being mapped, its title and **Counts towards** category. Enter the partner's course code/title in **Host course**. Keep **Taken on exchange** checked; this sets **Exchange (credit only)** grading.
+4. Enter **NUS units credited**: the NUS credit amount for this mapping, which can differ from the usual units suggested for that module code. Manually entered units are retained when the editor looks up a code.
+5. Optionally enter **Host credits** and **Host credit system** together, such as `7.5` and `ECTS`. Decimal amounts are supported. Leave both blank if you only know the NUS amount. These fields describe the host workload; they do not calculate or change the NUS amount.
+6. Read the manual conversion preview, record any approval/allocation details in **Notes**, then click **Add** or **Save**. Repeat for your other mappings. Export a JSON backup after making changes.
+
+For example, if your approved mapping is:
+
+| Field | Entry per course | Four such courses |
+| --- | --- | --- |
+| Host credits | 7.5 | 30 |
+| Host credit system | ECTS | ECTS |
+| NUS units credited | 5 | 20 |
+
+The exchange card then shows **30 ECTS** as host workload and **20 NUS units** as the transferred/planned amount. This is an illustration of a manually entered conversion, not a universal ECTS rule. Different host credit systems are totalled separately.
+
+### What the figures affect
+
+- **Planner, workload and requirement unit progress** use **NUS units credited** (`units` in JSON), not host credits. Requirement constraints and approved allocations still apply.
+- An unfinalised exchange entry counts as **planned**. Once its transfer/result is confirmed, record the applicable credit-only result and tick **Final result (completed)**, or finalise it through GPA Dashboard. In this app, final `CS` earns completed units; `CU` does not. Do not mark a planned mapping completed just because you entered it.
+- Exchange (`EXCH`) entries do not contribute to NUS GPA or consume S/U units. They remain in the academic semester sequence and are reviewed when closing that semester.
+- Selecting an exchange semester only affects timetable availability. Saved class choices are retained. During exchange, Timetable selects the next eligible regular NUS semester when one exists.
+- Existing plans keep their saved values. Adding host credits does **not** retroactively turn a saved 4-unit mapping into 5 units: edit **NUS units credited** explicitly. JSON export/import retains host credits, their system, NUS units and mapping notes.
+
+### Combined mappings and avoiding duplicate credit
+
+Record transferred NUS units **once**. For several host courses jointly mapped to one NUS course, use one combined mapping entry, list the host courses together and enter their combined host credits and approved NUS units. For one host course satisfying several requirements, keep one credit entry and document its approved allocations in Notes; duplicate entries would double-count units. The app does not automatically solve many-to-many allocations or verify approvals, residency limits, subject levels or every curriculum substitution. Check those with your faculty and review any requirement checklist that needs manual adjustment.
+
+The website includes the same instructions under **Exchange & Internships → How exchange mapping and credit conversion work**. They are embedded in `index.html` and remain available offline.
 
 ## Unique degree combinations and individual requirements
 
@@ -199,7 +234,7 @@ The example contains every state field, and every module field, including fields
 | --- | --- |
 | `v` | Plan schema version: `1`. |
 | `setupComplete` | `true` for a ready-to-use imported plan; `false` to show setup. |
-| `matricYear` | Whole calendar year, 2000–2100; built-in faculty frameworks start at 2024. Determines both the curriculum version and semester academic years. Older years need custom or saved legacy rules. |
+| `matricYear` | Whole calendar year, 2000–2100; built-in faculty frameworks start at 2023. Determines both the curriculum version and semester academic years. Older years need custom or saved legacy rules. |
 | `degree` | Catalogue programme ID (e.g. `cde-mechanical-engineering`, `soc-cs`), `template`, or the ID of `customDegree`. Faculty and curriculum version are derived from this ID and `matricYear`. Legacy IDs remain loadable. |
 | `combination` | Optional object described below. Older backups without it remain importable. Stores additional programmes, targets, assignments and personal rule adjustments. |
 | `customDegree` | `null` for a built-in preset, or a complete degree config object. Its `id` must equal `degree`. |
@@ -230,7 +265,7 @@ A module has:
 | --- | --- |
 | `id` | Unique letters/numbers/hyphens/underscores identifier; use a new value for every module. |
 | `code`, `title` | Uppercase module code and readable title. Codes must be unique. |
-| `units` | Zero or positive number. Zero-unit compulsory milestones do not affect GPA or unit totals. |
+| `units` | Zero or positive NUS unit amount, including decimal values. For exchange this is the manually entered NUS credit equivalent, not host credits. Zero-unit milestones do not affect GPA or unit totals. |
 | `sem`, `cat` | Semester ID and one category ID from your degree config. |
 | `grading` | `G` for letter grading, `CSU` for CS/CU, `EXCH` for exchange credit. |
 | `suable`, `su` | Whether S/U is eligible and whether exercised. Both are booleans. `su` requires eligible `G` grading. |
@@ -241,7 +276,7 @@ A module has:
 | `exch`, `hostCourse` | Exchange boolean and host course mapping text. `exch` requires `EXCH` grading. |
 | `hostCredits`, `hostCreditSystem` | Optional pair: a nonnegative numeric host credit amount (decimals allowed) and its nonempty system label, e.g. `7.5` and `"ECTS"`. `units` remains the NUS credit amount. Omit both for older plans. |
 | `note` | Your optional note. |
-| `split` | Usually `null`; for a module spanning semesters use e.g. `{"Y1S1":2,"Y1S2":2}`. Values must sum to `units` and include `sem`. The grade belongs to `sem`; split only changes planner workload. |
+| `split` | Usually `null`; for a module spanning semesters use e.g. `{"Y1S1":2,"Y1S2":2}`. Values must sum to `units` and include `sem`. The result is due in the last recorded semester; earlier semesters carry the unfinished course forward. Splits allocate planner workload. |
 
 `tt` uses `{ "Y2S1": { "mods": { "CS1010": { "cls": { "Lecture": "01" }, "color": "#3b82f6", "hidden": false } } } }`. Lesson types map to class-number strings. Choices are backed up; live lesson data is fetched separately and may change. Leave this empty and use the UI unless you know the NUSMods lesson types and class numbers.
 
@@ -266,7 +301,7 @@ Copy [config/template.json](config/template.json), rename its ID and name, then 
 | `prereq` | Map of module codes to prerequisite records, described below. |
 | `sources` | Array of `[label, httpsURL]` pairs pointing to official sources for your cohort. |
 | `notes` | Array of degree-level guidance strings displayed in Requirements. |
-| `suDefaults` | `{total,carryCap}` used at setup. Confirm the values for the cohort. Switching degree later preserves your current S/U settings. |
+| `suDefaults` | `{total,carryCap,windowYears?}` used at setup. `total` includes the flexible pool; `carryCap` is its maximum. Optional `windowYears` overrides the cohort-based early window (one year before AY2025/26, two years from then). Confirm personal entitlement; switching degree retains current allowance settings. |
 | `_comments` | Optional documentation object. Does not affect calculations. |
 
 Each requirement has `id`, `name`, `group`, `units`, `categories` and `codes`. With `codes` present, a module must match a listed code and, if categories are supplied, a listed category. With no codes, it matches the categories. Both lists empty matches nothing. Use distinct rules/category assignments to avoid accidental double counting. The engine does not solve competing allocations between overlapping rules.

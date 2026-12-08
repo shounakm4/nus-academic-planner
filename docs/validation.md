@@ -1,6 +1,14 @@
 # Validation
 
-Checked on 7 December 2026.
+Initial publication checked on 7 December 2026; documentation and regression coverage updated on 8 December 2026.
+
+## Recent updates (8 December 2026)
+
+The current test command includes the setup, AY2023/24, planning-view, experience-card, semester-rollover, S/U allowance and exchange-credit suites in addition to the original core/catalogue checks. The full suite passed after the manual exchange-credit feature was added. For the subsequent documentation-only guide update, the existing experience-view and exchange-credit suites were rerun; no additional calculation behavior changed.
+
+Exchange-credit checks cover separate decimal host credits and NUS units, four 7.5 ECTS / 5 NUS-unit mappings totalling 30 ECTS / 20 NUS units, planner semester totals, credit-only GPA/S/U exclusions, immutable rendering/cancellation, preservation of manual unit values during catalogue lookup, older entries, input errors, mixed credit systems and actual exported-blob/import-confirmation round trips. The same exchange checks pass against the separately maintained personal build; no personal data is included in this repository.
+
+Safari has since been used to open a local HTML directly via `file://` and inspect the expiring/flexible S/U cards and separate host/NUS credit fields. The latest expandable exchange guide was checked through DOM rendering; it was not independently rechecked in Safari. These checks do not certify storage persistence across every browser or a complete real-browser import/export flow.
 
 ## Automated checks
 
@@ -81,7 +89,7 @@ Earlier Safari checks also exercised module addition, predicted grading and exam
 
 ## Coverage limits
 
-Headless Chrome could not launch within the execution sandbox; escalation was unavailable. The user requested Safari for browser checks. The supported browser interface also disallowed `file://` navigation, so manual Safari checks used a local preview server. The app itself requires no server: static inspection confirms inline CSS/scripts/presets, no external dependencies and networking confined to Timetable; a direct-file DOM boot is covered above. Actual Safari `file://` storage persistence and full Chrome/Firefox browser flows were not exercised here. No claim of a completed headless-browser run is made.
+At initial publication, headless Chrome could not launch within the execution sandbox and manual Safari checks used a local preview server. Later checks opened the HTML directly in Safari via `file://`, as described above. The app requires no server: CSS, scripts and presets are inline, with networking confined to Timetable unless an external source/help link is clicked. Actual Safari storage persistence across restarts and full Chrome/Firefox browser flows remain unverified. No claim of a completed headless-browser run is made.
 
 The automated suite observes runtime errors. Safari's developer console was not independently audited.
 
