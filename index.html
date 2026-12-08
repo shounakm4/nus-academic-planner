@@ -117007,6 +117007,7 @@ function validateConfig(c) {
   if(c.manualChecks!==undefined){list(c.manualChecks,'manualChecks');c.manualChecks.forEach(m=>{textValue(m.name,'Manual check name');textValue(m.detail,'Manual check detail');if(m.source)safeSource(m.source);});}
   stringList(c.notes,'Degree notes');list(c.sources,'sources');c.sources.forEach(s=>{fail(Array.isArray(s)&&s.length===2,'Source must be [label, URL].');textValue(s[0],'Source label');fail(typeof s[1]==='string' && /^https:\/\//.test(s[1]),'Sources must use https URLs.');});
   fail(record(c.suDefaults),'suDefaults must be an object.');num(c.suDefaults.total,'S/U total');num(c.suDefaults.carryCap,'S/U carry cap');
+  if(c.suDefaults.windowYears!==undefined){num(c.suDefaults.windowYears,'S/U windowYears',1,8);fail(Number.isInteger(c.suDefaults.windowYears),'S/U windowYears must be a whole number from 1 to 8.');}
   return clone(c);
 }
 function validateState(s) {
@@ -117042,7 +117043,7 @@ function validateState(s) {
   return clone(s);
 }
 function matches(m,r) { return r.codes.length ? r.codes.includes(m.code) && (!r.categories.length || r.categories.includes(m.cat)) : r.categories.includes(m.cat); }
-function constraintsOK(ms,r) { return (r.constraints || []).every(q=>{const a=ms.filter(m=>(!q.categories || q.categories.includes(m.cat))&&(!q.minLevel || level(m.code)>=q.minLevel));return a.length>=(q.minCount||0) && (q.maxCount===undefined || a.length<=q.maxCount) && a.filter(m=>!m.exch).length>=(q.minNus||0);}); }
+function constraintsOK(ms,r) { return (r.constraints || []).every(q=>{const a=ms.filter(m=>(!q.categories || q.categories.includes(m.cat))&&(!q.minLevel || level(m.code)>=q.minLevel));return a.length>=(q.minCount||0) && (q.maxCount===undefined || a.length<=q.maxCount) && a.filter(m=>!isExchangeModule(m)).length>=(q.minNus||0);}); }
 function requirements(st) {
   const rules=DEGREE?.requirements || [], result=[];
   for(const r of rules){
@@ -117056,7 +117057,7 @@ function requirements(st) {
   }
   for(const [id,r] of Object.entries(DEGREE?.specialisations || {})){
     const ms=st.mods.filter(m=>m.spec&&r.codes.includes(m.code)&&!(m.final&&['F','U','CU'].includes(m.grade)));
-    const ok=a=>a.length>=r.minCount&&a.filter(m=>!m.exch).length>=r.minNus;
+    const ok=a=>a.length>=r.minCount&&a.filter(m=>!isExchangeModule(m)).length>=r.minNus;
     const done=ms.filter(m=>taken(st,m));result.push({g:'Optional specialisation',n:r.name,need:r.minCount,tk:done.length,pl:ms.length,eta:null,count:true,st:{s:ok(done)?'done':ok(ms)?'track':'gap',t:ok(done)?'Complete':ok(ms)?'Planned':'Incomplete'},d:`${ms.map(m=>m.code).join(', ')} · requires ${r.minNus} NUS modules`});
   }
   return result;
@@ -117070,14 +117071,20 @@ function minorProgress(st) {
 }
 /* ---- helpers ---- */
 const level = code => { const m = (code || "").match(/[A-Z]+(\d)/i); return m ? +m[1] : 0; };
-const taken = (st, m) => m.final && !["F", "U", "CU"].includes(m.grade);
-const hasCode = (st, code, beforeIdx) => st.mods.some(m => m.code === code && !(m.final && ["F", "U", "CU"].includes(m.grade)) && (beforeIdx === undefined || semIdx(m.sem) < beforeIdx));
+const taken = (st, m) => m.final && semIdx(resultSemester(m)) <= semIdx(st.currentSem) && !["F", "U", "CU"].includes(m.grade);
+const hasCode = (st, code, beforeIdx) => st.mods.some(m => m.code === code && !(m.final && ["F", "U", "CU"].includes(m.grade)) && (beforeIdx === undefined || semIdx(resultSemester(m)) < beforeIdx));
 
 function semUnits(st, semId) {
   return st.mods.reduce((a, m) => a + (m.split ? (m.split[semId] || 0) : (m.sem === semId ? m.units : 0)), 0);
 }
 const totalUnits = (st, filter) => st.mods.filter(filter || (() => true)).reduce((a, m) => a + m.units, 0);
-function takenUnits(st) { return totalUnits(st, m => taken(st, m)); }
+// workload through the current semester, including unfinished and failed attempts
+function takenUnits(st) {
+  const ci=semIdx(st.currentSem);
+  return st.mods.reduce((n,m)=>n+(m.split?Object.entries(m.split).filter(([sem])=>semIdx(sem)<=ci).reduce((sum,[,units])=>sum+units,0):(semIdx(m.sem)<=ci?m.units:0)),0);
+}
+function completedUnits(st) { return totalUnits(st,m=>taken(st,m)); }
+function isExchangeModule(m) { return m.exch || m.grading==='EXCH'; }
 
 /* ---- prerequisite check ---- */
 function checkPrereq(st, code, semId) {
@@ -117110,7 +117117,7 @@ function evaluatePrereqTree(tree,st,before) {
   if(typeof tree==='string') {
     const [code,grade]=tree.split(':');
     if(!/^[A-Z]{2,5}\d{4}[A-Z]{0,3}$/.test(code))return {ok:null,missing:[tree]};
-    const modules=st.mods.filter(m=>m.code===code&&semIdx(m.sem)<before&&!(m.final&&['F','U','CU'].includes(m.grade)));
+    const modules=st.mods.filter(m=>m.code===code&&semIdx(resultSemester(m))<before&&!(m.final&&['F','U','CU'].includes(m.grade)));
     const passed=modules.some(m=>!grade || (m.final&&GP[m.grade]!==undefined&&GP[m.grade]>=GP[grade]));
     if(passed)return {ok:true,missing:[]};
     if(modules.some(m=>!m.final || (grade&&GP[m.grade]===undefined)))return {ok:null,missing:[tree+' (grade/pass unconfirmed)']};
@@ -117147,6 +117154,7 @@ function gpaCalc(st, mode) {
   let pts = 0, u = 0;
   for (const m of st.mods) {
     if (m.grading !== "G") continue;
+    if (semIdx(resultSemester(m))>semIdx(st.currentSem)) continue;
     if (m.final) {
       if (m.su || GP[m.grade] === undefined) continue;
       pts += GP[m.grade] * m.units; u += m.units;
@@ -117159,7 +117167,7 @@ function gpaCalc(st, mode) {
 }
 function semGpa(st, semId, mode) {
   let pts = 0, u = 0;
-  for (const m of st.mods.filter(x => x.sem === semId && x.grading === "G")) {
+  for (const m of st.mods.filter(x => resultSemester(x) === semId && semIdx(semId)<=semIdx(st.currentSem) && x.grading === "G")) {
     const g = m.final ? m.grade : (mode === "predicted" ? m.pred : "");
     if (m.su || GP[g] === undefined) continue;
     pts += GP[g] * m.units; u += m.units;
@@ -117178,7 +117186,7 @@ function suUsage(st) {
   for(const m of st.mods){
     if(m.grading!=='G' || !(m.su || (m.final && ['S','U'].includes(m.grade))))continue;
     const units=Number(m.units),isEarly=year(resultSemester(m))<=windowYears;
-    if(m.final){if(isEarly)early+=units;else late+=units;}
+    if(m.final && semIdx(resultSemester(m))<=semIdx(st.currentSem)){if(isEarly)early+=units;else late+=units;}
     else {if(isEarly)plannedEarly+=units;else plannedLate+=units;}
   }
   // spend expiring units first; the flexible pool is shared across every year
@@ -117262,7 +117270,7 @@ function renderGPA(v) {
   const cur = gpaCalc(ST, "current"), pre = gpaCalc(ST, "predicted");
   const su = suUsage(ST);
   const cs = ST.currentSem;
-  const curMods = ST.mods.filter(m => m.sem === cs || (m.split && m.split[cs] && !m.final));
+  const curMods = ST.mods.filter(m => activeInSemester(m,cs) && (!m.final || semIdx(resultSemester(m))>=semIdx(cs)));
   const delta = cur.gpa != null && pre.gpa != null ? pre.gpa - cur.gpa : null;
   // S/U what-if for each suable current module
   const whatIf = m => {
@@ -117288,7 +117296,7 @@ function renderGPA(v) {
     <table class="tbl"><thead><tr><th>Module</th><th>Units</th><th>Type</th><th>Predicted</th><th>S/U</th><th>Actual grade</th><th></th></tr></thead><tbody>
     ${curMods.map(m => {
       const g = m.grading === "G", continuing = semIdx(resultSemester(m)) > semIdx(cs);
-      if (m.final) return `<tr class="final"><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td><td class="muted">${esc(m.pred || "—")}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td><button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.su ? suResult(m.grade) + " (" + m.grade + ")" : m.grade)}</button></td><td></td></tr>`;
+      if (m.final && !continuing) return `<tr class="final"><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td><td class="muted">${esc(m.pred || "—")}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td><button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.su ? suResult(m.grade) + " (" + m.grade + ")" : m.grade)}</button></td><td></td></tr>`;
       return `<tr><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td>
         <td>${g ? gradeSelect(m.pred, `data-pred="${m.id}"`) : `<span class="muted small">${m.grading === "CSU" ? "CS/CU" : "credit only"}</span>`}</td>
         <td>${g && m.suable ? `<label class="chk"><input type="checkbox" data-su="${m.id}" ${m.su ? "checked" : ""}> S/U</label>${whatIf(m)}` : g ? `<span class="muted small" title="Has prerequisites / not S/U-able">not S/U-able</span>` : ""}</td>
@@ -117329,17 +117337,18 @@ function renderGPA(v) {
 function badgeG(m) { return m.grading === "G" ? `<span class="b g">Graded</span>` : m.grading === "CSU" ? `<span class="b c">CS/CU</span>` : `<span class="b x">Exchange</span>`; }
 
 function editFinal(id) {
-  const m = byId(id);
-  modal("This grade is final", `<p><b>${esc(m.code)}</b> already has a final grade of <b>${esc(m.grade)}</b>${m.su ? " (S/U exercised)" : ""}. Only change it to correct a mistake.</p>
-    <div class="form"><label>Grade ${m.grading === "G" ? gradeSelect(m.grade, 'id="fg"', false) : `<select id="fg"><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>`}</label>
-    ${m.grading === "G" && m.suable ? `<label class="chk"><input type="checkbox" id="fsu" ${m.su ? "checked" : ""}> S/U exercised</label>` : ""}
-    <label class="chk"><input type="checkbox" id="unfin"> Un-finalise (back to predicted)</label></div>`,
-    [{ t: "Cancel" }, { t: "Save change", cls: "danger", fn: () => {
-      const g = $("#fg").value; if (m.su && !["CS", "CU"].includes(g)) {} m.grade = g;
-      const f = $("#fsu"); if (f) m.su = f.checked;
-      if ($("#unfin").checked) m.final = false;
-      save(); render();
-    } }]);
+  const m=byId(id),options=m.grading==='G'?[...LETTERS,...(m.suable?['S','U']:[])]:['CS','CU'];
+  modal('This grade is final',`<p><b>${esc(m.code)}</b> has final grade <b>${esc(m.grade)}</b>${m.su?' (S/U exercised)':''}. Only change it to correct a mistake.</p>
+    <div class="form"><label>Grade<select id="fg"><option value="">Choose grade…</option>${options.map(g=>`<option value="${g}" ${g===m.grade?'selected':''}>${g}</option>`).join('')}</select></label>
+    ${m.grading==='G' && m.suable?`<label class="chk"><input type="checkbox" id="fsu" ${m.su?'checked':''}> S/U exercised</label>`:''}
+    <p class="small muted">An S/U-only result does not reveal its original letter grade. To remove S/U, explicitly choose the actual letter grade.</p>
+    <label class="chk"><input type="checkbox" id="unfin"> Un-finalise (back to predicted)</label><p id="fg-error" class="bad" role="alert"></p></div>`,
+    [{t:'Cancel'},{t:'Save change',cls:'danger',fn:()=>{
+      const candidate=clone(ST),module=candidate.mods.find(x=>x.id===id);
+      module.grade=$('#fg').value;module.su=$('#fsu')?.checked || false;module.final=!$('#unfin').checked;
+      try{validateState(candidate);}catch(error){$('#fg-error').textContent=error.message;return false;}
+      ST=candidate;save();render();
+    }}]);
 }
 /* ===== SEMESTER LIFECYCLE ===== */
 // a year-long course only needs its final result in its last recorded semester
@@ -117383,10 +117392,10 @@ function pastSems() {
   let pts = 0, u = 0;
   for (const s of SEMS) {
     if (semIdx(s.id) >= ci) break;
-    const ms = ST.mods.filter(m => m.sem === s.id);
+    const ms = ST.mods.filter(m => resultSemester(m) === s.id);
     if (!ms.length) continue;
     for (const m of ms) if (m.grading === "G" && m.final && !m.su && GP[m.grade] !== undefined) { pts += GP[m.grade] * m.units; u += m.units; }
-    out.push(`<details open><summary><b>${s.label}</b> <span class="muted">${s.ay}</span><span class="right">Sem GPA <b>${fmt(semGpa(ST, s.id, "current"))}</b> · Cumulative <b>${fmt(u ? pts / u : null)}</b> · ${semUnits(ST, s.id)} units</span></summary>
+    out.push(`<details open><summary><b>${s.label}</b> <span class="muted">${s.ay}</span><span class="right">Sem GPA <b>${fmt(semGpa(ST, s.id, "current"))}</b> · Cumulative <b>${fmt(u ? pts / u : null)}</b> · ${semUnits(ST, s.id)} workload units</span></summary>
       <table class="tbl compact"><tbody>${ms.map(m => `<tr><td><b>${esc(m.code)}</b> <span class="muted">${esc(m.title)}</span></td><td>${m.units}u</td><td>${badgeG(m)}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td>${m.final ? `<button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.grade)}</button>` : `<span class="muted">pending</span>`}</td></tr>`).join("")}</tbody></table></details>`);
   }
   return out.join("") || `<p class="muted">No past semesters yet.</p>`;
@@ -117396,7 +117405,7 @@ function trendChart() {
   const pts = []; let p = 0, u = 0;
   for (const s of SEMS) {
     const si = semIdx(s.id); if (si > ci) break;
-    const ms = ST.mods.filter(m => m.sem === s.id && m.grading === "G");
+    const ms = ST.mods.filter(m => resultSemester(m) === s.id && m.grading === "G");
     if (!ms.length) continue;
     for (const m of ms) {
       const g = m.final ? m.grade : (si === ci ? m.pred : "");
@@ -117440,12 +117449,12 @@ function editModule(id, semDefault) {
     ${additionalParts().length?`<fieldset><legend>Also count towards additional programmes</legend><p class="small">Select approved allocations. Compulsory codes also match automatically. Sharing does not duplicate overall units or GPA.</p>${additionalParts().map(p=>`<label class="chk"><input type="checkbox" data-module-programme="${esc(p.key)}" ${(getCombination().assignments[p.key] || []).includes(d.id)?'checked':''}>${esc(p.kind)}: ${esc(p.name)}</label>`).join('')}</fieldset>`:''}
     <label class="chk"><input type="checkbox" id="f-pre" ${d.grading === "G" && !d.suable ? "checked" : ""}> Has prerequisites / not S/U-able</label>
     <label class="chk"><input type="checkbox" id="f-spec" ${d.spec ? "checked" : ""}> Counts for selected preset specialisation</label>
-    <label class="chk"><input type="checkbox" id="f-exch" ${d.exch ? "checked" : ""}> Taken on exchange</label>
-    <fieldset id="f-exchange-credits" ${d.exch?'':'hidden'}><legend>Exchange credit transfer</legend><label>Host course <input id="f-utr" value="${esc(d.hostCourse)}"></label><div class="two"><label>Host credits (optional)<input id="f-host-credits" type="number" min="0" step="any" value="${esc(d.hostCredits ?? '')}" placeholder="e.g. 7.5"></label><label>Host credit system<input id="f-host-system" value="${esc(d.hostCreditSystem || '')}" placeholder="e.g. ECTS"></label></div><p class="small muted">Enter the NUS units credited above using your faculty-approved conversion. Host credits are recorded separately; no automatic 1:1 conversion is assumed. Enter transferred NUS units only once, even if one host course maps to several requirements.</p><p id="f-credit-preview" class="small"></p></fieldset>
+    <label class="chk"><input type="checkbox" id="f-exch" ${isExchangeModule(d) ? "checked" : ""}> Taken on exchange</label>
+    <fieldset id="f-exchange-credits" ${isExchangeModule(d)?'':'hidden'}><legend>Exchange credit transfer</legend><label>Host course <input id="f-utr" value="${esc(d.hostCourse)}"></label><div class="two"><label>Host credits (optional)<input id="f-host-credits" type="number" min="0" step="any" value="${esc(d.hostCredits ?? '')}" placeholder="e.g. 7.5"></label><label>Host credit system<input id="f-host-system" value="${esc(d.hostCreditSystem || '')}" placeholder="e.g. ECTS"></label></div><p class="small muted">Enter the NUS units credited above using your faculty-approved conversion. Host credits are recorded separately; no automatic 1:1 conversion is assumed. Enter transferred NUS units only once, even if one host course maps to several requirements.</p><p id="f-credit-preview" class="small"></p></fieldset>
     <div class="two"><label>Actual grade<select id="f-grade"><option value="">—</option>${[...LETTERS,"S","U","CS","CU"].map(g=>`<option ${d.grade===g?"selected":""}>${g}</option>`).join("")}</select></label><label class="chk"><input id="f-final" type="checkbox" ${d.final?"checked":""}> Final result (completed)</label></div><label class="chk"><input id="f-su" type="checkbox" ${d.su?"checked":""}> S/U exercised</label><label>Notes <input id="f-note" value="${esc(d.note)}"></label>
     <div id="f-check" class="small"></div></div>`,
     [...(m ? [{ t: "Delete", cls: "danger left", fn: () => { delModule(m.id); return false; } }] : []), { t: "Cancel" }, { t: m ? "Save" : "Add", cls: "primary", fn: () => {
-      const code = $("#f-code").value.trim().toUpperCase(); if (!/^[A-Z][A-Z0-9-]{1,23}$/.test(code) || !Number.isFinite(+$("#f-units").value) || +$("#f-units").value < 0) { $("#f-check").textContent = "Enter a valid module code and zero or positive units."; return false; }
+      const code = $("#f-code").value.trim().toUpperCase(); if (!/^[A-Z][A-Z0-9-]{1,23}$/.test(code) || !$("#f-units").value.trim() || !Number.isFinite(+$("#f-units").value) || +$("#f-units").value < 0) { $("#f-check").textContent = "Enter a valid module code and zero or positive units."; return false; }
       if (ST.mods.some(x => x.id !== id && x.code === code)) { $("#f-check").textContent = "This module is already in your plan. Edit it in Planner."; return false; }
       const o = m ? clone(m) : M({});
       Object.assign(o, { code, title: $("#f-title").value.trim() || (PREREQ[code] || {}).t || code, units: +$("#f-units").value || 0, sem: $("#f-sem").value, cat: $("#f-cat").value, grading: $("#f-grading").value, suable: !$("#f-pre").checked, spec: $("#f-spec").checked, minor: $("#f-minor").value, exch: $("#f-exch").checked, hostCourse: $("#f-utr").value.trim(), note: $("#f-note").value.trim() });
@@ -117462,7 +117471,10 @@ function editModule(id, semDefault) {
     } }]);
   let catTouched = false, unitsTouched = !!m; const code0 = (m && m.code) || "";
   const creditPreview=()=>{const value=$('#f-host-credits').value.trim(),system=$('#f-host-system').value.trim();$('#f-credit-preview').textContent=value!=='' && system?`${value} ${system} → ${$('#f-units').value} NUS units (manual entry)`:'NUS totals use the NUS units credited field, not host credits.';};
-  $('#f-exch').onchange=()=>{$('#f-exchange-credits').hidden=!$('#f-exch').checked;if($('#f-exch').checked)$('#f-grading').value='EXCH';creditPreview();};
+  let nonExchangeGrading=d.grading==='EXCH'?'G':d.grading;
+  const syncExchange=()=>{$('#f-exchange-credits').hidden=!$('#f-exch').checked;creditPreview();};
+  $('#f-exch').onchange=()=>{if($('#f-exch').checked){if($('#f-grading').value!=='EXCH')nonExchangeGrading=$('#f-grading').value;$('#f-grading').value='EXCH';}else if($('#f-grading').value==='EXCH')$('#f-grading').value=nonExchangeGrading;syncExchange();};
+  $('#f-grading').onchange=()=>{$('#f-exch').checked=$('#f-grading').value==='EXCH';if(!$('#f-exch').checked)nonExchangeGrading=$('#f-grading').value;syncExchange();};
   $('#f-units').oninput=()=>{unitsTouched=true;creditPreview();};
   $('#f-host-credits').oninput=creditPreview;$('#f-host-system').oninput=creditPreview;creditPreview();
   $("#f-cat").onchange = () => { catTouched = true; chk(); };
@@ -117495,7 +117507,7 @@ function renderPlan(v) {
     const intern = ST.internships.find(i => i.sem === s.id);
     return `<div class="sem ${past ? "past" : ""} ${cur ? "cur" : ""} ${ST.exchangeSems.includes(s.id) ? "ex" : ""}"><div class="sh"><b>${s.label}</b><span>${su}u</span></div><div class="muted small">${s.ay}${cur ? " · now" : ""}</div>
       ${intern ? `<div class="intern">💼 ${esc(intern.name)}</div>` : ""}
-      ${ms.map(m => { const r = !taken(ST, m) && !m.exch && m.sem === s.id ? checkPrereq(ST, m.code, m.sem) : null; const half = m.sem !== s.id;
+      ${ms.map(m => { const r = !taken(ST, m) && !isExchangeModule(m) && m.sem === s.id ? checkPrereq(ST, m.code, m.sem) : null; const half = m.sem !== s.id;
         return `<div class="chip c-${m.cat.split("-")[0]} ${r && r.ok === false ? "err" : ""}" data-m="${m.id}" title="${esc((r && r.issues.join("; ")) || m.note)}"><div class="row between"><b>${esc(m.code)}</b><span>${half ? m.split[s.id] : m.split ? m.split[s.id] : m.units}u</span></div><div class="ct">${esc(m.exch && m.hostCourse ? m.hostCourse : m.title)}</div><div class="tags">${CATS[m.cat] ? `<i>${esc(m.cat)}</i>` : ""}${m.spec ? "<i class=t-d>specialisation</i>" : ""}${m.minor ? `<i class=t-m>${m.minor}</i>` : ""}${m.exch ? "<i class=t-x>EX</i>" : ""}${m.final ? `<i class=t-g>${esc(m.grade)}</i>` : ""}${half ? "<i>year-long</i>" : ""}${r && r.ok === false ? "<i class=t-e>prereq</i>" : ""}</div></div>`; }).join("")}
       <button class="add" data-add="${s.id}">+ add</button></div>`; }).join("")}</div></div>`).join("")}</div>
   <div class="legend small"><i class="c-CORE">Core</i><i class="c-PE">Prog. elective</i><i class="c-UE">UE / minor</i><i class="c-GE">GE pillar</i><i class="c-ID">ID</i><i class="c-CD">CD</i><i class="c-IER">IER</i><i class="c-ETH">Ethics</i></div>`;
@@ -117508,7 +117520,7 @@ function renderPlan(v) {
 /* ===== PLANNING VIEWS ===== */
 // keep unit totals separate from overlapping programme checklists
 function graduationProgress(st=ST) {
-  const target=planTargetUnits(st),completed=takenUnits(st);
+  const target=planTargetUnits(st),completed=completedUnits(st);
   const covered=Math.max(completed,st.mods.filter(m=>!(m.final&&['F','U','CU'].includes(m.grade))).reduce((n,m)=>n+m.units,0));
   return {target,completed,covered,planned:Math.max(0,covered-completed),remaining:target===null||target===undefined?null:Math.max(0,target-covered)};
 }
@@ -117521,7 +117533,7 @@ function renderReq(v) {
   const rows=requirements(ST),groups=[...new Set(rows.map(r=>r.g))],summary=graduationProgress(),courses=compulsoryProgress(ST);
   const personal=typeof isPersonalPlan==='function'&&isPersonalPlan();
   const perCourseRows=courses.length&&courses.every(r=>r.codes.length===1&&rows.some(row=>row.n===r.codes[0]||row.n.startsWith(r.codes[0]+' ')));
-  v.innerHTML=`<h2>Graduation requirements</h2><p class="muted small">${esc(DEGREE?.name || 'Choose a degree in Settings')}${additionalParts().length?' · primary degree requirements below':''}</p><div class="card overall-progress" data-overall-progress><div class="row between wrap gap"><b>Overall unit coverage</b><span>${summary.completed} ${personal?'taken (including current semester)':'completed'} · ${summary.planned} future units planned · ${summary.remaining===null?'overall target not set':summary.remaining+' unplanned'}</span></div>${progressBar(summary.completed,summary.covered,summary.target,true)}<p class="small muted">${summary.covered} / ${summary.target ?? 'unknown'} units covered by your plan. ${personal?'Your original personal progress calculations are retained.':'Completed credit needs a final passing result; planned credit assumes a pass.'} Shared courses count once overall.</p></div>`;
+  v.innerHTML=`<h2>Graduation requirements</h2><p class="muted small">${esc(DEGREE?.name || 'Choose a degree in Settings')}${additionalParts().length?' · primary degree requirements below':''}</p><div class="card overall-progress" data-overall-progress><div class="row between wrap gap"><b>Overall unit coverage</b><span>${summary.completed} completed · ${summary.planned} future units planned · ${summary.remaining===null?'overall target not set':summary.remaining+' unplanned'}</span></div>${progressBar(summary.completed,summary.covered,summary.target,true)}<p class="small muted">${summary.covered} / ${summary.target ?? 'unknown'} units covered by your plan. Completed credit needs a final passing result; planned credit assumes a pass. The header’s Units taken is workload through the current semester, including unfinished/failed attempts. Shared courses count once overall.</p></div>`;
   if(!perCourseRows && courses.length)v.insertAdjacentHTML('beforeend',`<div class="card"><h3>Required modules</h3><p class="small muted">${DEGREE.courseCohortVerified?'Cohort course list researched.':'Dated or partial course list: check the conditions below.'} Alternative groups need the stated number of distinct courses.</p><table class="tbl req"><thead><tr><th>Module / choice</th><th>Status</th><th>Your plan / expected</th><th>Plan missing course</th></tr></thead><tbody>${courses.map((r,i)=>{
     const ms=ST.mods.filter(m=>r.codes.includes(m.code)),status=r.status==='Missing'?'Not planned / check':r.status;
     return `<tr><td><b>${esc(r.codes.join(' / '))}</b>${r.name===r.codes.join(' / ')?'':`<div class="small muted">${esc(r.name)}</div>`}<div class="small">Choose ${r.choose || 1}${r.units===null?'':` · ${r.units} units`}</div>${r.notes||r.source?`<details class="small"><summary>Conditions / source</summary>${esc(r.notes || '')}${r.source?` <a href="${esc(r.source)}" target="_blank" rel="noopener">Official curriculum</a>`:''}</details>`:''}</td><td><span class="st ${r.status==='Completed'?'done':r.status==='Planned'?'track':'gap'}">${status}</span></td><td class="small">${ms.map(m=>esc(m.code)+' · '+esc(semLabel(m.sem))+(m.final?' · '+esc(m.grade):'')).join('<br>') || '—'}</td><td><select aria-label="Course choice" data-choice="${i}">${r.codes.map(code=>`<option>${esc(code)}</option>`).join('')}</select><button class="btn sm" data-required="${i}">Add to plan</button></td></tr>`;
@@ -117594,7 +117606,7 @@ function reviewMinorSuggestions(key) {
     const code=choices[0] || slot.options.find(c=>!used.has(c)) || '';if(code)used.add(code);
     return {slot,code,options:[...new Set([code,...slot.options])].filter(Boolean),units:courseInfo(code)?.u ?? PREREQ[code]?.u ?? slot.units,sem:suggestionSemester(code,hint,slot.suggExch),exchange:!!slot.suggExch};
   });
-  const placeholders=ST.mods.filter(m=>m.exch&&/^(MINOR-EX|EXCHANGE|EX-)/.test(m.code));
+  const placeholders=ST.mods.filter(m=>isExchangeModule(m)&&/^(MINOR-EX|EXCHANGE|EX-)/.test(m.code));
   modal('Suggested courses · '+spec.name,`<div class="form"><p>Review each course, unit value and semester. Only the listed courses will be added; existing modules and grades stay intact. Suggestions can leave open baskets unresolved.</p>${rows.length?`<table class="tbl compact"><thead><tr><th>Course / slot</th><th>Units</th><th>Semester</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><label>${esc(r.slot.name)}<select data-pick-code="${i}">${r.options.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>${r.exchange?`<label class="chk"><input type="checkbox" data-pick-exchange="${i}" checked>Exchange mapping</label><label>Use existing placeholder<select data-pick-reuse="${i}"><option value="">Add new course</option>${placeholders.map((m,j)=>`<option value="${esc(m.id)}" ${j===0?'selected':''}>${esc(m.code)} → selected mapping</option>`).join('')}</select></label>`:''}</td><td><input aria-label="Suggested units" data-pick-units="${i}" type="number" min="0" value="${r.units}" style="width:65px"></td><td><select aria-label="Suggested semester" data-pick-sem="${i}">${SEMS.map(s=>`<option value="${s.id}" ${s.id===r.sem?'selected':''}>${esc(s.label)}</option>`).join('')}</select><div class="small muted" data-pick-warning="${i}"></div></td></tr>`).join('')}</tbody></table>`:'<p>The displayed coded slots are already covered, or no course list is bundled. Add approved electives below if needed.</p>'}<label>Other approved courses (optional; CODE, units, semester — one per line)<textarea id="minor-extra-courses" rows="3" placeholder="DEMO3000, 4, Y3S1"></textarea></label><p class="small muted">Reusing an exchange placeholder replaces its code/title with the selected mapping while keeping its other information. An exchange mapping still needs faculty approval.</p><p id="minor-suggestion-error" class="bad" role="alert"></p></div>`,[{t:'Cancel'},{t:'Add to plan',cls:'primary',fn:()=>{try{
     const next=clone(ST),created=[],assigned=spec.slots.filter(s=>s.module).map(s=>s.module.id),picked=new Set(),reused=new Set();
     rows.forEach((r,i)=>fail($(`[data-pick-units="${i}"]`).value.trim()!=='','Enter units for every suggested course.'));
@@ -117638,13 +117650,13 @@ function exchangeMappingGuide() {
   </details>`;
 }
 function renderExch(v) {
-  const modules=ST.mods.filter(m=>m.exch),semesters=[...new Set([...ST.exchangeSems,...modules.map(m=>m.sem)])].sort((a,b)=>semIdx(a)-semIdx(b));
+  const modules=ST.mods.filter(isExchangeModule),semesters=[...new Set([...ST.exchangeSems,...modules.map(m=>m.sem)])].sort((a,b)=>semIdx(a)-semIdx(b));
   const mapped=modules.filter(m=>(m.hostCourse || '').trim()).length;
   v.innerHTML=`<h2>Exchange & internships</h2><p class="muted">Plan time away, review course mappings and keep your internship details together.</p><div class="experience-summary"><div><span>Exchange semesters</span><b>${ST.exchangeSems.length}</b></div><div><span>NUS exchange units planned</span><b>${modules.reduce((n,m)=>n+m.units,0)}</b></div><div><span>Host courses recorded</span><b>${mapped}<small> / ${modules.length}</small></b></div><div><span>Internship entries</span><b>${ST.internships.length}</b></div></div><section class="experience-section"><div class="row between wrap gap"><div><h3>Exchange plan</h3><p class="small muted">Course mappings and semester plans. Enter host credits and NUS units separately using your faculty-approved conversion; for example, 7.5 ECTS → 5 NUS units.</p></div><button id="addex" class="btn primary">+ Add exchange module</button></div>${exchangeMappingGuide()}<details class="card experience-settings" ${!semesters.length?'open':''}><summary>Choose exchange semesters <span class="muted small">· ${ST.exchangeSems.length} selected</span></summary><p class="small muted">Selected semesters are excluded from the NUS timetable. This setting does not move or remove modules.</p><div class="exchange-semesters">${SEMS.filter(s=>s.type!==3).map(s=>`<label class="exchange-choice"><input type="checkbox" data-ex="${s.id}" ${ST.exchangeSems.includes(s.id)?'checked':''}><span>${esc(s.label)}</span></label>`).join('')}</div></details><div class="experience-grid">${semesters.map(sem=>{
     const ms=modules.filter(m=>m.sem===sem),units=ms.reduce((n,m)=>n+m.units,0),missing=ms.filter(m=>!(m.hostCourse || '').trim()).length;
     return `<article class="card experience-card exchange-card"><div class="experience-card-head"><div><span class="experience-eyebrow">Exchange semester</span><h3>${esc(semLabel(sem))}</h3></div><span class="b x">${units} NUS units</span></div><div class="experience-card-meta">${hostCreditTotals(ms)?`<span>Host total: ${esc(hostCreditTotals(ms))}</span>`:''}<span>${ms.length} module${ms.length===1?'':'s'}</span><span>${missing?missing+' host course'+(missing===1?'':'s')+' to record':ms.length?'Host courses recorded':'No mappings yet'}</span></div>${!ST.exchangeSems.includes(sem)?'<p class="small bad">This semester is not selected as exchange above. Its NUS timetable is still enabled.</p>':''}<div class="exchange-mappings">${ms.map(m=>`<div class="exchange-mapping"><div class="row between gap"><b>${esc(m.code)}</b><button class="btn sm" data-ex-edit="${esc(m.id)}" aria-label="Edit ${esc(m.code)} mapping">Edit mapping</button></div><div class="small muted">${esc(m.title)} · ${m.units} NUS units</div><div class="host-mapping"><span>Host course</span><p>${esc(m.hostCourse || 'Not recorded yet')}</p>${m.hostCredits!==undefined && m.hostCredits!==null && m.hostCreditSystem?`<p class="small">${m.hostCredits} ${esc(m.hostCreditSystem)} → ${m.units} NUS units <span class="muted">· manually entered</span></p>`:'<p class="small muted">Host credits not recorded. NUS units use your saved module value.</p>'}</div>${m.note?`<p class="experience-note small">${esc(m.note)}</p>`:''}</div>`).join('') || '<div class="experience-empty"><b>Start your mapping plan</b><p>Add a NUS module and record the host course you intend to map.</p></div>'}</div><button class="btn sm" data-ex-add-sem="${esc(sem)}">+ Add mapping to this semester</button></article>`;
   }).join('') || '<div class="card experience-empty"><b>Where will you study next?</b><p>Choose an exchange semester above, then add the courses you plan to map.</p></div>'}</div><p class="small muted">Exchange courses use credit transfer rather than a NUS letter grade. A recorded host course does not mean the mapping has been approved.</p></section><section class="experience-section"><div class="row between wrap gap"><div><h3>Internships</h3><p class="small muted">Track opportunities, work periods and credit arrangements.</p></div><button class="btn primary" id="add-int">+ Add internship</button></div><div class="experience-grid">${ST.internships.map((i,n)=>`<article class="card experience-card internship-card"><div class="experience-card-head"><div><span class="experience-eyebrow">Internship</span><h3>${esc(i.name)}</h3></div><span class="b g">${esc(i.code || 'Experience')}</span></div><dl class="experience-facts"><div><dt>Semester</dt><dd>${esc(semLabel(i.sem))}</dd></div><div><dt>Work period</dt><dd>${esc(i.period || 'Not recorded')}</dd></div><div><dt>Credit arrangement</dt><dd>${esc(i.credit || 'Not recorded')}</dd></div></dl>${i.notes?`<div class="internship-notes"><span class="experience-eyebrow">Notes</span><p class="experience-note">${esc(i.notes)}</p></div>`:'<p class="small muted">Add notes on applications, requirements or next steps.</p>'}<div class="experience-actions"><button class="btn sm" data-int-edit="${n}">Edit details</button><button class="btn sm danger" data-int-del="${n}">Remove</button></div></article>`).join('') || '<div class="card experience-empty"><b>Make room for experience</b><p>Add an internship to keep its work period, course code, credit and notes in one place.</p></div>'}</div><p class="small muted">Internship entries are notes for planning. Add the associated credit-bearing module in Planner to count its units.</p></section>`;
-  v.querySelectorAll('[data-ex]').forEach(el=>el.onchange=()=>{ST.exchangeSems=el.checked?[...new Set([...ST.exchangeSems,el.dataset.ex])]:ST.exchangeSems.filter(x=>x!==el.dataset.ex);save();render();v.querySelector('.experience-settings').open=true;});
+  v.querySelectorAll('[data-ex]').forEach(el=>el.onchange=()=>{ST.exchangeSems=el.checked?[...new Set([...ST.exchangeSems,el.dataset.ex])]:ST.exchangeSems.filter(x=>x!==el.dataset.ex);save();render();v.querySelector('.exchange-semesters').closest('details').open=true;});
   const add=sem=>{editModule(null,sem);$('#f-exch').checked=true;$('#f-grading').value='EXCH';$('#f-exch').onchange();};
   $('#addex').onclick=()=>add(ST.exchangeSems[0]||ST.currentSem);
   v.querySelectorAll('[data-ex-add-sem]').forEach(el=>el.onclick=()=>add(el.dataset.exAddSem));
@@ -117665,7 +117677,7 @@ function editInternship(n) {
 
 /* ---------- Prereq checker ---------- */
 function renderPre(v) {
-  const upcoming = ST.mods.filter(m => !taken(ST, m) && !m.exch);
+  const upcoming = ST.mods.filter(m => !taken(ST, m) && !isExchangeModule(m));
   const future = SEMS.filter(s => semIdx(s.id) >= semIdx(ST.currentSem) && s.type !== 3 && !ST.exchangeSems.includes(s.id));
   v.innerHTML = `<h2>Prerequisite & feasibility checker</h2>
   <div class="card"><h3>Check any module</h3><div class="form inline"><label>Code <input id="pc" placeholder="e.g. IS4262"></label><label>Planned semester <select id="ps">${SEMS.map(s => `<option value="${s.id}" ${s.id === ST.currentSem ? "selected" : ""}>${s.label}</option>`).join("")}</select></label><button class="btn primary" id="pgo">Check</button></div><div id="pres" class="mt"></div>
@@ -117804,7 +117816,7 @@ function renderTT(v) {
     if (!dl || !l.length || dl.dataset.k === ay + sem) return;
     dl.dataset.k = ay + sem; dl.innerHTML = l.filter(x => !x.semesters || x.semesters.includes(sem)).map(x => `<option value="${esc(x.moduleCode)}">${esc(x.title)}</option>`).join("");
   };
-  $("#tt-plan").onclick = () => { const s = ttState(TT_SEM), codes = ST.mods.filter(m => m.sem === TT_SEM && !m.exch && !s.mods[m.code]).map(m => m.code); if (!codes.length) return ttMsg("There are no NUS planner courses for this semester that aren't already on the timetable."); ttAdd(codes); };
+  $("#tt-plan").onclick = () => { const s = ttState(TT_SEM), codes = ST.mods.filter(m => activeInSemester(m,TT_SEM) && !isExchangeModule(m) && !s.mods[m.code]).map(m => m.code); if (!codes.length) return ttMsg("There are no NUS planner courses for this semester that aren't already on the timetable."); ttAdd(codes); };
   $("#tt-share").onclick = () => {
     if (!Object.keys(ttState(TT_SEM).mods).length) return ttMsg("Add some courses first.", true);
     const url = ttShareURL();

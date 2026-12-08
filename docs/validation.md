@@ -10,6 +10,14 @@ Exchange-credit checks cover separate decimal host credits and NUS units, four 7
 
 Safari has since been used to open a local HTML directly via `file://` and inspect the expiring/flexible S/U cards and separate host/NUS credit fields. The latest expandable exchange guide was checked through DOM rendering; it was not independently rechecked in Safari. These checks do not certify storage persistence across every browser or a complete real-browser import/export flow.
 
+## Final-audit fixes (8 December 2026)
+
+The six findings from the final edge-case audit are addressed in both builds. `tests/edge-cases.cjs` adds targeted checks for unchanged S/U-only corrections, explicit letter-grade selection before removing S/U, validation without state/storage mutation, unfinalising, the personal workload definition of Units taken, separate earned-credit coverage, completion-semester GPA/history/trends, year-long prerequisites and S/U timing, exchange-control synchronisation, immutable legacy EXCH imports, blank versus explicit zero units, valid/invalid custom S/U windows and legacy JSON round trips. The personal run additionally checks Excel's corrected GPA and result-semester attribution.
+
+The full public suite was rerun, along with personal preservation and semester/S/U/exchange/edge-case suites. Existing assertions were updated where the requested Units taken definition or completion-semester timing changed the expected result. The original personal module records, grades, notes, embedded reference and unknown data fields remain protected.
+
+Safari's direct-file check used fictional modules and a separate test storage key. A final U result remained selected as U in the correction dialog and remained U after an unchanged Save. No personal browser plan was edited by that check. The final-semester treatment follows the Registrar's IP/completion guidance linked from the README; no claim is made that these tests cover every faculty-specific exception.
+
 ## Automated checks
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.

@@ -10,7 +10,7 @@ function suUsage(st) {
   for(const m of st.mods){
     if(m.grading!=='G' || !(m.su || (m.final && ['S','U'].includes(m.grade))))continue;
     const units=Number(m.units),isEarly=year(resultSemester(m))<=windowYears;
-    if(m.final){if(isEarly)early+=units;else late+=units;}
+    if(m.final && semIdx(resultSemester(m))<=semIdx(st.currentSem)){if(isEarly)early+=units;else late+=units;}
     else {if(isEarly)plannedEarly+=units;else plannedLate+=units;}
   }
   // spend expiring units first; the flexible pool is shared across every year
