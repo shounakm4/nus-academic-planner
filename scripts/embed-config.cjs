@@ -17,7 +17,7 @@ updated=updated.slice(0,uiStart)+fs.readFileSync(path.join(root,'src/combination
 const viewStart=updated.indexOf('/* ===== PLANNING VIEWS ===== */'),viewEnd=updated.indexOf('/* ===== END PLANNING VIEWS ===== */');
 if(viewStart<0 || viewEnd<viewStart)throw Error('Missing planning-view markers');
 updated=updated.slice(0,viewStart)+fs.readFileSync(path.join(root,'src/planning-views.js'),'utf8').trimEnd()+updated.slice(viewEnd+'/* ===== END PLANNING VIEWS ===== */'.length);
-for(const [label,source] of [['EXPERIENCE VIEWS','src/experience-views.js'],['EXPERIENCE STYLES','src/experience-views.css']]){
+for(const [label,source] of [['EXPERIENCE VIEWS','src/experience-views.js'],['EXPERIENCE STYLES','src/experience-views.css'],['SHARED CARD STYLES','src/cards.css']]){
  const startMarker='/* ===== '+label+' ===== */',endMarker='/* ===== END '+label+' ===== */',a=updated.indexOf(startMarker),b=updated.indexOf(endMarker);
  if(a<0||b<a)throw Error('Missing '+label+' markers');
  const content=fs.readFileSync(path.join(root,source),'utf8').trimEnd();
