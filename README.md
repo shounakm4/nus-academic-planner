@@ -38,8 +38,8 @@ Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets
 ## Using the planner step by step
 
 1. **Open the app.** Use the [hosted planner](https://shounakm4.github.io/nus-academic-planner/), or download the ZIP, extract it and double-click `index.html` as described above. Use the same browser and location each time to return to the same saved plan.
-2. **Choose your curriculum.** On the setup screen, enter your admission year: for AY2024/25, enter `2024`. Choose your faculty and degree/major. CHS students can use the combined **College of Humanities and Sciences (CHS)** bucket. Read the cohort notice; an unverified baseline needs checking against your own requirements. Use **Degree combination** on the setup screen to add a second degree, second majors and minors. You can adjust their rules later through forms.
-3. **Enter completed modules.** You can paste them into the setup box, one per line, or leave it empty and add them later. A fictional completed entry is `DEMO1000, 4, Y1S1, B+, UE`: code, units, semester, actual grade, category. Replace these values with your own; category IDs must exist in the chosen preset. A passed S/U result uses `S`, and a credit-only pass uses `CS`.
+2. **Choose your curriculum.** On the setup screen, choose your matriculation academic year from the dropdown (starting at AY2023/24). AY2023/24 needs custom degree rules; bundled faculty presets start at AY2024/25. Choose your faculty and degree/major. CHS students can use the combined **College of Humanities and Sciences (CHS)** bucket. Read the cohort notice; an unverified baseline needs checking against your own requirements. Use **Degree combination** on the setup screen to add a second degree, second majors and minors. You can adjust their rules later through forms.
+3. **Choose your current academic year and semester**, then enter courses in the semester cards. Earlier semesters have **Add completed module** with separate code, units, category and final-grade fields. This semester onward has **Add planned module**, without final grades. Titles are optional. Required fields have a red asterisk. Empty semesters are allowed; add courses later if preferred.
 4. **Enter future modules and create the plan.** A fictional planned entry is `DEMO2000, 4, Y2S1, UE`: code, units, semester, category. There is no grade field in this box. You can also leave it empty. Click **Create my plan**, then set your **Current semester** and actual S/U allowance in **Settings & Backup**.
 5. **Build your semester plan.** Open **Requirements**, read the compulsory choices and manual checks, then select an option and click **Add to plan**. In the module editor, check the semester, units and category before saving. Use **Planner → + add** for electives or other modules. Click an existing module to edit or move it. The app does not add your entire curriculum automatically.
 6. **Record results and review GPA.** For a completed module, open its editor, enter its actual grade and tick **Final result (completed)**. Use predicted grades for future modules. Only mark S/U when you have exercised it and are eligible. The GPA tab explains which results contribute; professional programmes can use a different grading system.
@@ -51,7 +51,7 @@ For bulk entry outside the app, follow [the example-plan JSON instructions](#bul
 
 ## First-time setup
 
-Enter your **matriculation year**, choose a **faculty / school**, then choose a **degree / major**. The degree selector is filtered by faculty and admission year. The planner loads that faculty's curriculum version, with programme exceptions where required.
+Select your **matriculation academic year** (AY2023/24 onward), choose a **faculty / school**, then choose a **degree / major**. AY2023/24 currently requires a custom degree or the blank custom template; a later cohort is never silently used instead. The degree selector is filtered by faculty and admission year. The planner loads that faculty's curriculum version, with programme exceptions where required.
 
 The catalogue covers admission cohorts **AY2024/25 onward**, with researched versions for AY2024/25, AY2025/26 and AY2026/27. Later years work using the latest researched structure, visibly labelled **Unverified cohort / planning baseline**. This supports planning ahead; it does not claim NUS has published unchanged future requirements. Some older/current programme details are also explicitly marked as baselines where only a current structure was available.
 
@@ -84,20 +84,16 @@ Course-level evidence: [CHS](docs/research/chs-compulsory-modules.md), [Computin
 
 Framework research and source details: [faculty/degree catalogue](docs/research/faculty-degree-catalogue.md), [common curricula](docs/research/common-curriculum.md), [professional programmes](docs/research/professional-degrees.md), [SCALE frameworks](docs/research/scale-frameworks.md). Every resolved preset also includes source links under Settings.
 
-You may leave the module fields empty. To enter modules during setup, use one line per module:
+Before entering modules, select your **current academic year** and **current semester**. Academic years are labelled relative to your matriculation year, for example Year 2 of a 2024 entrant is AY2025/26. The selected semester is saved as the dashboard's current semester.
 
-```text
-Completed: CODE, units, semester, grade, category
-Planned:   CODE, units, semester, category
-```
+- **Completed modules and grades:** expand an earlier semester card and click **Add completed module**. Enter the code, units, requirement category and final grade separately. Use `S` / `U` for an S/U result or `CS` / `CU` for credit-only courses. The title is optional.
+- **Current and future modules:** expand the appropriate semester card, starting with the current one, and click **Add planned module**. Enter code, units and category. Final grades are left blank; enter predictions or actual results later in GPA Dashboard.
+- A red **asterisk (*)** identifies required fields. The module sections are optional, but every row you add must be filled in or removed. Duplicate codes and invalid entries are rejected before anything is saved.
+- Known course codes can fill in a title, units and a suggested category when a rule exists. Review these details; an unknown code can still be entered manually. Categories come from the selected degree.
+- Changing the current semester reorganises draft rows between completed and planned sections. Earlier rows then need final grades. Changing the degree keeps draft entries; review their categories against the new degree before creating your plan.
+- Click **Create my plan** to save. Draft entries are not saved until then. Existing plan JSON can instead be restored with **Import plan JSON** at the bottom.
 
-Enter only the values, without the `Completed:` / `Planned:` labels. For example:
-
-```text
-DEMO1000, 4, Y1S1, B+, UE
-```
-
-The `DEMO` codes in the examples and screenshot are fictional. Replace them with your own codes. Semester IDs are `Y1S1`, `Y1S2`, `Y1ST` (summer), continuing through your programme horizon (for example `Y5ST` for MBBS). Category IDs come from the chosen degree config; `UE` is always available. Completed grades can be letter grades, `S`, `U`, `CS`, or `CU`.
+No comma-separated course text is needed in setup. To enter a large plan by file, use [the example JSON workflow](#bulk-entry-with-json) below. Semester IDs such as `Y1S1`, `Y1S2` and `Y1ST` are used inside JSON files; the setup UI displays semester labels.
 
 ## Entering and changing modules
 
