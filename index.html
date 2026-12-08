@@ -117162,16 +117162,41 @@ function semGpa(st, semId, mode) {
   }
   return u ? pts / u : null;
 }
+/* ===== S/U ALLOWANCE ===== */
 function suUsage(st) {
-  const windowYears=DEGREE?.suDefaults?.windowYears || (st.matricYear>=2025?2:1);
-  const boundary=semIdx('Y'+(windowYears+1)+'S1');
-  const early=st.mods.filter(m=>m.su&&semIdx(m.sem)<boundary).reduce((n,m)=>n+m.units,0);
-  const late=st.mods.filter(m=>m.su&&semIdx(m.sem)>=boundary).reduce((n,m)=>n+m.units,0);
-  const inWindow=semIdx(st.currentSem)<boundary;
-  const avail=inWindow?st.suTotal:Math.min(st.suCarryCap,Math.max(0,st.suTotal-early));
-  const post=inWindow?early+late:late;
-  return {y1:early,early,late,post,avail,left:avail-post,windowYears};
+  const degree=st.customDegree || resolveDegree(st.degree,st.matricYear);
+  const windowYears=degree?.suDefaults?.windowYears || (st.matricYear>=2025?2:1);
+  // use the result year, including special terms and year-long courses
+  const year=sem=>Number(/^Y(\d+)/.exec(sem)?.[1] || 1);
+  const inWindow=year(st.currentSem)<=windowYears;
+  const total=st.suTotal,carry=Math.min(total,st.suCarryCap),expiring=total-carry;
+  let early=0,late=0,plannedEarly=0,plannedLate=0;
+  for(const m of st.mods){
+    if(m.grading!=='G' || !(m.su || (m.final && ['S','U'].includes(m.grade))))continue;
+    const units=Number(m.units),isEarly=year(resultSemester(m))<=windowYears;
+    if(m.final){if(isEarly)early+=units;else late+=units;}
+    else {if(isEarly)plannedEarly+=units;else plannedLate+=units;}
+  }
+  // spend expiring units first; the flexible pool is shared across every year
+  const pools=(e,l)=>({expiring:inWindow?Math.max(0,expiring-e):0,flexible:carry-Math.max(0,e-expiring)-l});
+  const actual=pools(early,late),projected=pools(early+plannedEarly,late+plannedLate);
+  const left=projected.expiring+projected.flexible,available=actual.expiring+actual.flexible;
+  const overdrawn=projected.flexible<0 || (!inWindow && early+plannedEarly>total);
+  return {y1:early,early,late,post:inWindow?early+late:late,avail:inWindow?total:Math.min(carry,Math.max(0,total-early)),
+    left,available,windowYears,inWindow,expiringCap:expiring,carryCap:carry,
+    expiringLeft:actual.expiring,flexibleLeft:actual.flexible,projectedExpiring:projected.expiring,
+    projectedFlexible:projected.flexible,planned:plannedEarly+plannedLate,used:early+late,overdrawn};
 }
+function suBudgetHTML(st) {
+  const s=suUsage(st),after=s.windowYears+1,warning=s.overdrawn?'<p class="bad" role="alert">S/U selections exceed your configured allowance. Review the modules and your entitlement in Settings.</p>':'';
+  return `<div data-su-budget><h3>S/U allowance</h3><div class="grid2">
+    <div class="card"><div class="lbl">${s.inWindow?'Expiring allowance left':'Expired early-study allowance'}</div><div class="num">${s.expiringLeft} <span class="small">units</span></div><p class="small muted">${s.expiringCap} units available only for courses completed by the end of Year ${s.windowYears}.${s.inWindow?' Use these first.':' Unused units have expired.'}</p></div>
+    <div class="card"><div class="lbl">Flexible allowance left</div><div class="num">${s.flexibleLeft} <span class="small">units</span></div><p class="small muted">Up to ${s.carryCap} units across all years. Usable now; only the unused balance carries into Year ${after} onward.</p></div>
+    </div><p class="small"><b>${s.available} units available now</b> · ${s.used} units exercised (${s.early} in Years 1–${s.windowYears}, ${s.late} later).</p>
+    <p class="small muted">${s.planned?`${s.planned} units selected for unfinalised modules. After those selections: ${s.projectedExpiring} expiring + ${s.projectedFlexible} flexible units remain. These selections are predictions, not exercised S/U.`:'No unfinalised S/U selections.'} The flexible allowance is not an additional allocation at Year ${after}.</p>${warning}
+    <p class="small muted">Check APC and prior-study adjustments in Settings. <a href="https://www.nus.edu.sg/registrar/academic-information-policies/undergraduate-students/continuation-and-graduation-requirements" target="_blank" rel="noopener">Official NUS S/U policy</a>.</p></div>`;
+}
+/* ===== END S/U ALLOWANCE ===== */
 const KEY = "nus-acad-planner-v1";
 let ST, memStore = null;
 const $ = s => document.querySelector(s);
@@ -117267,8 +117292,8 @@ function renderGPA(v) {
         <td>${ST.gradesOut && !continuing ? `<button class="btn sm" data-fin="${m.id}" ${m.grade ? "" : "disabled"}>Finalise</button>` : ""} <button class="icon" data-del="${m.id}" title="Remove">✕</button></td></tr>`;
     }).join("")}
     </tbody></table>
+    <div class="mt">${suBudgetHTML(ST)}</div>
     <div class="row between mt">
-      <div class="small">S/U budget: <b class="${su.left < 0 ? "bad" : ""}">${su.left}</b> of ${su.avail} units available <span class="muted">(${su.early} used in first ${su.windowYears} year(s), ${su.late} later)</span></div>
       ${ST.gradesOut && allFinal ? `<button class="btn primary" id="closesem">${nextPlanSemester()?`Close ${semLabel(cs)} → move to ${esc(nextPlanSemester().label)}`:"Review end of plan"}</button>` : ""}
     </div>
   </div>
@@ -117283,7 +117308,8 @@ function renderGPA(v) {
   v.querySelectorAll("[data-pred]").forEach(el => el.onchange = () => { byId(el.dataset.pred).pred = el.value; save(); render(); });
   v.querySelectorAll("[data-su]").forEach(el => el.onchange = () => {
     const m = byId(el.dataset.su);
-    if (el.checked && suUsage(ST).left < m.units) { modal("Not enough S/U units", `<p>You have ${suUsage(ST).left} S/U units left, and ${esc(m.code)} is ${m.units} units.</p>`, [{ t: "OK" }]); el.checked = false; return; }
+    const candidate=clone(ST);candidate.mods.find(x=>x.id===m.id).su=el.checked;
+    if (el.checked && suUsage(candidate).overdrawn) { modal("Not enough S/U units", `<p>This selection exceeds your S/U allowance. Expiring units cannot cover courses completed after Year ${suUsage(ST).windowYears}. Review the allowance breakdown and any other predicted selections.</p>`, [{ t: "OK" }]); el.checked = false; return; }
     m.su = el.checked; save(); render();
   });
   v.querySelectorAll("[data-act]").forEach(el => el.onchange = () => { byId(el.dataset.act).grade = el.value; save(); render(); });
@@ -117900,7 +117926,7 @@ function switchDegree(c,id,year=ST.matricYear) {
   modal('Use this degree?',`<p>Switch to ${esc(degree.name)}? Existing modules and grades are retained. Review categories, minor tags and specialisation flags against the new rules. Your S/U allowance is retained; check it for the new programme.</p>${presetNotice(degree,year)}${removedCombination.length?`<p>These additional selections are incompatible with the new primary degree/cohort and will be removed: ${esc(removedCombination.join(', '))}. Your modules and grades are retained.</p>`:''}${changed.length?`<p>These modules will move to UE because their category is absent: ${esc(changed.join(', '))}.</p>`:''}`, [{t:'Cancel',fn:()=>render()},{t:'Use degree',cls:'primary',fn:()=>{ST=validateState(candidate);save();render();}}]);
 }
 function renderSettings(v) {
-  v.innerHTML=`<h2>Settings & backup</h2><div class="grid2"><div class="card form"><h3>Degree & semesters</h3>${degreeChooser("s")}<label>Import custom degree JSON<input type="file" id="s-config" accept=".json,application/json"></label><label>Matriculation year<select id="s-year" required>${matricYearOptions(ST.matricYear)}</select></label><label>Current semester<select id="s-cur">${SEMS.map(s=>`<option value="${s.id}" ${s.id===ST.currentSem?'selected':''}>${s.label} · ${s.ay}</option>`).join('')}</select></label><div class="two"><label>Total S/U units<input id="s-tot" type="number" min="0" value="${ST.suTotal}"></label><label>Max after early-study window<input id="s-cap" type="number" min="0" value="${ST.suCarryCap}"></label></div><p class="small muted">Check your personal S/U entitlement and APC adjustments. The early-study window is one year for 2023–2024 entrants and two years for 2025 onward. Exchange semesters are set in Exchange & Internships and excluded from Timetable.</p><div id="settings-error" role="alert" class="bad"></div></div><div class="card"><h3>Your data</h3><p>Data lives only in this browser's localStorage. Export regularly. Clearing browser data or moving this file may make saved data unavailable. Private browsing and browser settings may prevent persistence.</p><div class="row gap wrap"><button class="btn primary" id="b-bk">Export JSON</button><label class="btn">Import JSON<input id="b-rs" type="file" accept=".json,application/json" hidden></label><button id="b-config" class="btn">Export degree JSON</button><button class="btn danger" id="b-reset">Reset to empty plan</button></div><p class="muted small">Import validates the whole file before replacing anything. Backups include custom degree rules and timetable selections. Never commit your personal my-plan.json.</p></div></div><div class="card" id="s-sources"><h3>Requirement sources</h3><ul>${(DEGREE?.sources||[]).map(([a,b])=>`<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul><p class="small muted">Unofficial; not affiliated with NUS. Presets and prerequisites may be outdated. Verify requirements against official NUS / faculty pages and EduRec.</p></div>`;
+  v.innerHTML=`<h2>Settings & backup</h2><div class="grid2"><div class="card form"><h3>Degree & semesters</h3>${degreeChooser("s")}<label>Import custom degree JSON<input type="file" id="s-config" accept=".json,application/json"></label><label>Matriculation year<select id="s-year" required>${matricYearOptions(ST.matricYear)}</select></label><label>Current semester<select id="s-cur">${SEMS.map(s=>`<option value="${s.id}" ${s.id===ST.currentSem?'selected':''}>${s.label} · ${s.ay}</option>`).join('')}</select></label><div class="two"><label>Total S/U units<input id="s-tot" type="number" min="0" value="${ST.suTotal}"></label><label>Max after early-study window<input id="s-cap" type="number" min="0" value="${ST.suCarryCap}"></label></div><p class="small muted">Check your personal S/U entitlement and APC adjustments. Total units include the flexible allowance: normally 32 total = 20 expiring + 12 flexible, not 32 + 12. The flexible units can be used in any year. The early-study window is one year for 2023–2024 entrants and two years for 2025 onward. Exchange semesters are set in Exchange & Internships and excluded from Timetable.</p><div id="settings-error" role="alert" class="bad"></div></div><div class="card"><h3>Your data</h3><p>Data lives only in this browser's localStorage. Export regularly. Clearing browser data or moving this file may make saved data unavailable. Private browsing and browser settings may prevent persistence.</p><div class="row gap wrap"><button class="btn primary" id="b-bk">Export JSON</button><label class="btn">Import JSON<input id="b-rs" type="file" accept=".json,application/json" hidden></label><button id="b-config" class="btn">Export degree JSON</button><button class="btn danger" id="b-reset">Reset to empty plan</button></div><p class="muted small">Import validates the whole file before replacing anything. Backups include custom degree rules and timetable selections. Never commit your personal my-plan.json.</p></div></div><div class="card" id="s-sources"><h3>Requirement sources</h3><ul>${(DEGREE?.sources||[]).map(([a,b])=>`<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul><p class="small muted">Unofficial; not affiliated with NUS. Presets and prerequisites may be outdated. Verify requirements against official NUS / faculty pages and EduRec.</p></div>`;
   $('#s-sources').insertAdjacentHTML('beforebegin',combinationEditorHTML('s'));
   bindCombinationEditor('s',()=>ST,getCombination());
   bindDegreeChooser('s',()=>ST.customDegree,(id,year)=>switchDegree(id==='custom'?ST.customDegree:null,id,year));
