@@ -117243,7 +117243,7 @@ function renderGPA(v) {
     const d = alt - base;
     return `<span class="whatif ${Math.abs(d) < 0.005 ? "muted" : d > 0 ? "up" : "down"}" title="Predicted GPA if you ${orig ? "don't S/U" : "S/U"} this">${orig ? "if graded" : "if S/U"}: ${fmt(alt)} (${d >= 0 ? "+" : ""}${d.toFixed(2)})</span>`;
   };
-  const allFinal = curMods.filter(m => m.sem === cs).every(m => m.final || m.grading !== "G");
+  const allFinal = pendingSemesterResults().length === 0;
   v.innerHTML = `
   <div class="grid2">
     <div class="card big"><div class="lbl">Current GPA <span class="muted">· final grades only</span></div><div class="num">${fmt(cur.gpa)}</div><div class="muted">${cur.units} graded units counted</div></div>
@@ -117258,18 +117258,18 @@ function renderGPA(v) {
     <p class="muted small">Enter a <b>predicted</b> grade for each module. Final grades unlock only after you switch on “Grades are out”. S/U only shows for S/U-able modules.</p>
     <table class="tbl"><thead><tr><th>Module</th><th>Units</th><th>Type</th><th>Predicted</th><th>S/U</th><th>Actual grade</th><th></th></tr></thead><tbody>
     ${curMods.map(m => {
-      const g = m.grading === "G";
+      const g = m.grading === "G", continuing = semIdx(resultSemester(m)) > semIdx(cs);
       if (m.final) return `<tr class="final"><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td><td class="muted">${esc(m.pred || "—")}</td><td>${m.su ? '<span class="pill">S/U</span>' : ""}</td><td><button class="gradebtn" data-edit="${m.id}">🔒 ${esc(m.su ? suResult(m.grade) + " (" + m.grade + ")" : m.grade)}</button></td><td></td></tr>`;
       return `<tr><td><b>${esc(m.code)}</b><div class="muted small">${esc(m.title)}</div></td><td>${m.units}</td><td>${badgeG(m)}</td>
         <td>${g ? gradeSelect(m.pred, `data-pred="${m.id}"`) : `<span class="muted small">${m.grading === "CSU" ? "CS/CU" : "credit only"}</span>`}</td>
         <td>${g && m.suable ? `<label class="chk"><input type="checkbox" data-su="${m.id}" ${m.su ? "checked" : ""}> S/U</label>${whatIf(m)}` : g ? `<span class="muted small" title="Has prerequisites / not S/U-able">not S/U-able</span>` : ""}</td>
-        <td>${g ? gradeSelect(m.grade, `data-act="${m.id}" ${ST.gradesOut ? "" : "disabled"}`) : (ST.gradesOut ? `<select data-act="${m.id}"><option value="">—</option><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>` : `<select disabled><option>—</option></select>`)}</td>
-        <td>${ST.gradesOut ? `<button class="btn sm" data-fin="${m.id}" ${m.grade ? "" : "disabled"}>Finalise</button>` : ""} <button class="icon" data-del="${m.id}" title="Remove">✕</button></td></tr>`;
+        <td>${continuing ? `<span class="small muted">Result due ${esc(semLabel(resultSemester(m)))}</span>` : g ? gradeSelect(m.grade, `data-act="${m.id}" ${ST.gradesOut ? "" : "disabled"}`) : (ST.gradesOut ? `<select data-act="${m.id}"><option value="">—</option><option ${m.grade === "CS" ? "selected" : ""}>CS</option><option ${m.grade === "CU" ? "selected" : ""}>CU</option></select>` : `<select disabled><option>—</option></select>`)}</td>
+        <td>${ST.gradesOut && !continuing ? `<button class="btn sm" data-fin="${m.id}" ${m.grade ? "" : "disabled"}>Finalise</button>` : ""} <button class="icon" data-del="${m.id}" title="Remove">✕</button></td></tr>`;
     }).join("")}
     </tbody></table>
     <div class="row between mt">
       <div class="small">S/U budget: <b class="${su.left < 0 ? "bad" : ""}">${su.left}</b> of ${su.avail} units available <span class="muted">(${su.early} used in first ${su.windowYears} year(s), ${su.late} later)</span></div>
-      ${ST.gradesOut && allFinal ? `<button class="btn primary" id="closesem">Close ${semLabel(cs)} → move to next semester</button>` : ""}
+      ${ST.gradesOut && allFinal ? `<button class="btn primary" id="closesem">${nextPlanSemester()?`Close ${semLabel(cs)} → move to ${esc(nextPlanSemester().label)}`:"Review end of plan"}</button>` : ""}
     </div>
   </div>
   <div class="grid2">
@@ -117311,13 +117311,42 @@ function editFinal(id) {
       save(); render();
     } }]);
 }
-function closeSem() {
-  const i = semIdx(ST.currentSem);
-  let next = SEMS[i + 1];
-  while (next && next.type === 3 && !ST.mods.some(m => m.sem === next.id)) next = SEMS[semIdx(next.id) + 1];
-  if (!next) return;
-  modal("Move to " + next.label + "?", `<p>${semLabel(ST.currentSem)} is fully finalised. ${next.label} becomes the current semester, and its planned modules appear for predictions.</p>`, [{ t: "Cancel" }, { t: "Move on", cls: "primary", fn: () => { ST.currentSem = next.id; ST.gradesOut = false; save(); render(); } }]);
+/* ===== SEMESTER LIFECYCLE ===== */
+// a year-long course only needs its final result in its last recorded semester
+function activeInSemester(module,sem) { return module.sem===sem || Object.hasOwn(module.split || {},sem); }
+function resultSemester(module) {
+  return [module.sem,...Object.keys(module.split || {})].filter(s=>semIdx(s)>=0).sort((a,b)=>semIdx(b)-semIdx(a))[0] || module.sem;
 }
+function pendingSemesterResults(st=ST) {
+  return st.mods.filter(m=>activeInSemester(m,st.currentSem)&&semIdx(resultSemester(m))<=semIdx(st.currentSem)&&!m.final);
+}
+function nextPlanSemester(st=ST) {
+  let i=semIdx(st.currentSem)+1;
+  while(SEMS[i]?.type===3&&!st.mods.some(m=>activeInSemester(m,SEMS[i].id)))i++;
+  return SEMS[i] || null;
+}
+function preferredTimetableSemester(st=ST) {
+  const available=ttSems();
+  return (available.find(s=>s.id===st.currentSem)||available.find(s=>semIdx(s.id)>semIdx(st.currentSem))||available[available.length-1])?.id || null;
+}
+function alignSemesterViews() {
+  // invalidate old asynchronous timetable draws while retaining every saved class choice
+  TT_SEQ++;TT_SEM=preferredTimetableSemester();TT_PICK=null;TTC.ay={};
+}
+function closeSem() {
+  const pending=pendingSemesterResults();
+  if(pending.length)return modal('Results still pending',`<p>Finalise the result for ${pending.map(m=>esc(m.code)).join(', ')} before closing ${esc(semLabel(ST.currentSem))}. Credit-only and exchange courses need a final CS/CU result too.</p>`,[{t:'OK'}]);
+  if(!ST.gradesOut)return modal('Review results first','<p>Switch on “Grades are out” and review your final results before closing this semester.</p>',[{t:'OK'}]);
+  const next=nextPlanSemester(),from=ST.currentSem;
+  if(!next)return modal('End of your configured plan','<p>This is the last semester in your configured study horizon. Your results remain saved; there is no later semester to move to.</p>',[{t:'OK'}]);
+  const continuing=ST.mods.filter(m=>activeInSemester(m,from)&&!m.final&&semIdx(resultSemester(m))>semIdx(from));
+  modal('Move to '+next.label+'?',`<p>${ST.mods.some(m=>activeInSemester(m,from))?'All results due this semester are finalised.':'No modules are recorded for this semester.'} ${esc(next.label)} becomes current, its planned modules appear for predictions, and “Grades are out” switches off. Existing modules, grades and timetable choices are retained.</p>${continuing.length?`<p>Continuing courses remain unfinished until their last semester: ${continuing.map(m=>esc(m.code)).join(', ')}.</p>`:''}`,[{t:'Cancel'},{t:'Move on',cls:'primary',fn:()=>{
+    if(ST.currentSem!==from||pendingSemesterResults().length){errorMessage(new Error('The plan changed. Review the current semester before closing it.'));return false;}
+    const candidate=clone(ST);candidate.currentSem=next.id;candidate.gradesOut=false;ST=validateState(candidate);alignSemesterViews();save();render();
+  }}]);
+}
+/* ===== END SEMESTER LIFECYCLE ===== */
+
 function pastSems() {
   const ci = semIdx(ST.currentSem);
   const out = [];
@@ -117579,9 +117608,9 @@ function editInternship(n) {
 /* ---------- Prereq checker ---------- */
 function renderPre(v) {
   const upcoming = ST.mods.filter(m => !taken(ST, m) && !m.exch);
-  const future = SEMS.filter(s => semIdx(s.id) > semIdx(ST.currentSem) && s.type !== 3 && !ST.exchangeSems.includes(s.id));
+  const future = SEMS.filter(s => semIdx(s.id) >= semIdx(ST.currentSem) && s.type !== 3 && !ST.exchangeSems.includes(s.id));
   v.innerHTML = `<h2>Prerequisite & feasibility checker</h2>
-  <div class="card"><h3>Check any module</h3><div class="form inline"><label>Code <input id="pc" placeholder="e.g. IS4262"></label><label>Planned semester <select id="ps">${SEMS.map(s => `<option value="${s.id}" ${s.id === "Y4S2" ? "selected" : ""}>${s.label}</option>`).join("")}</select></label><button class="btn primary" id="pgo">Check</button></div><div id="pres" class="mt"></div>
+  <div class="card"><h3>Check any module</h3><div class="form inline"><label>Code <input id="pc" placeholder="e.g. IS4262"></label><label>Planned semester <select id="ps">${SEMS.map(s => `<option value="${s.id}" ${s.id === ST.currentSem ? "selected" : ""}>${s.label}</option>`).join("")}</select></label><button class="btn primary" id="pgo">Check</button></div><div id="pres" class="mt"></div>
   <p class="muted small">It checks against everything in your plan before that semester (so a Y2S2 course counts as done for a Y3S2 course), and dated course metadata bundled offline. Course data uses the academic year of the planned semester, independently of your admission cohort. Future years use the latest available snapshot and require confirmation. Planned passes and grade thresholds can remain unconfirmed; preclusions and non-course criteria need manual checking. NUS CourseReg directs students to NUSMods for these course rules.</p></div>
   <div class="card"><h3>Your upcoming NUS modules</h3><table class="tbl"><thead><tr><th>Module</th><th>Sem</th><th>Feasible?</th><th>Details</th></tr></thead><tbody>
   ${upcoming.map(m => { const r = checkPrereq(ST, m.code, m.sem); return `<tr><td><b>${esc(m.code)}</b> <span class="muted small">${esc(m.title)}</span></td><td>${semLabel(m.sem)}</td><td>${r.ok === null ? '<span class="st idle">unknown</span>' : r.ok ? '<span class="st done">Matched</span>' : '<span class="st gap">Not feasible</span>'}</td><td class="small">${esc([...r.issues, ...r.info].join(" · "))}</td></tr>`; }).join("")}
@@ -117698,7 +117727,7 @@ async function ttImport(url) {
 function renderTT(v) {
   const sems = ttSems();
   if (!sems.length) { v.innerHTML = "<h2>Timetable</h2><div class=card>All regular semesters are marked as exchange. Change exchange semesters in Settings to build a NUS timetable.</div>"; return; }
-  if (!TT_SEM || !sems.find(s => s.id === TT_SEM)) { const nx = sems.find(s => semIdx(s.id) > semIdx(ST.currentSem)); TT_SEM = (nx || sems[sems.length - 1]).id; }
+  if (!TT_SEM || !sems.find(s => s.id === TT_SEM)) { TT_SEM = preferredTimetableSemester(); }
   v.innerHTML = `<h2>Timetable</h2><p class="muted small" style="margin:0">Works like NUSMods. Add courses, then click any lesson to see its other class slots (dashed) and click one to switch. Uses live data from the NUSMods API.</p>
   <div class="card"><div class="tt-ctl">
     <label>Semester<select id="tt-sem">${sems.map(s => `<option value="${s.id}" ${s.id === TT_SEM ? "selected" : ""}>${s.label} · ${s.ay}</option>`).join("")}</select></label>
@@ -117877,7 +117906,7 @@ function renderSettings(v) {
   bindDegreeChooser('s',()=>ST.customDegree,(id,year)=>switchDegree(id==='custom'?ST.customDegree:null,id,year));
   $('#s-year').onchange=e=>{const year=+e.target.value;if(!Number.isInteger(year)||year<2000||year>2100){$('#settings-error').textContent='Enter a whole matriculation year from 2000 to 2100.';return;}switchDegree(ST.customDegree,ST.degree,year);};
   $('#s-config').onchange=e=>importDegree(e.target.files[0],c=>switchDegree(c,c.id));
-  for(const [id,key] of [['s-tot','suTotal'],['s-cap','suCarryCap'],['s-cur','currentSem']])$('#'+id).onchange=e=>{try{const candidate=clone(ST);candidate[key]=key==='currentSem'?e.target.value:+e.target.value;ST=validateState(candidate);TTC.ay={};save();render();}catch(x){$('#settings-error').textContent=x.message;}};
+  for(const [id,key] of [['s-tot','suTotal'],['s-cap','suCarryCap'],['s-cur','currentSem']])$('#'+id).onchange=e=>{try{const candidate=clone(ST);candidate[key]=key==='currentSem'?e.target.value:+e.target.value;ST=validateState(candidate);if(key==='currentSem')alignSemesterViews();else TTC.ay={};save();render();}catch(x){$('#settings-error').textContent=x.message;}};
   $('#b-bk').onclick=exportJSON;$('#b-rs').onchange=e=>importPlan(e.target.files[0]);
   $('#b-config').onclick=()=>download(new Blob([JSON.stringify(DEGREE,null,2)],{type:'application/json'}),'degree.json');
   $('#b-reset').onclick=()=>modal('Reset to empty plan?','<p>Export first to keep your plan. Reset removes modules, grades and degree selection from this browser.</p>',[{t:'Cancel'},{t:'Reset',cls:'danger',fn:()=>{ST=defaultState();save();render();}}]);

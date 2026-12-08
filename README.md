@@ -103,6 +103,10 @@ Use **Planner → + add** in the desired semester, or **GPA Dashboard → + Add 
 
 For a completed module, choose its actual grade and tick **Final result (completed)** in its editor. Tick **S/U exercised** only for eligible graded modules. Alternatively, in the GPA tab, turn on **Grades are out**, enter actual grades and finalise each result. Predicted grades remain separate from actual results. Change the current semester in Settings to show that semester on the dashboard.
 
+To finish a semester, turn on **Grades are out**, enter actual results, and **Finalise** each course whose result is due—including CS/CU and exchange courses. Then click **Close [semester] → move to [next semester]** and confirm **Move on**. The app waits for this confirmation; entering the last grade alone does not advance the semester.
+
+The next semester becomes current, its planned courses appear for predictions, and **Grades are out** switches off. Prior grades, module records and timetable choices stay intact. Planner, Requirements, Minors, Settings and prerequisite views refresh; Timetable selects the current eligible NUS semester. Empty summers are skipped; summers with courses and exchange semesters stay in the academic sequence. Timetable shows the next eligible regular NUS semester during summer or exchange. Year-long courses carry forward without needing a final result until their last semester. At the end of the configured study horizon, the app explains that there is no later semester.
+
 - Current GPA uses final letter grades, weighted by units. F contributes zero grade points.
 - Predicted GPA includes final results plus entered predictions. Empty predictions do not contribute.
 - S/U, CS/CU and exchange modules do not contribute to GPA.
