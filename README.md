@@ -15,7 +15,7 @@ Start with [the usage walkthrough](#using-the-planner-step-by-step). For double 
 | GPA Dashboard | Track unit-weighted current and predicted GPA, enter final grades, explore S/U choices, view trends and calculate a target GPA. |
 | Planner | Add, edit, move and delete modules across programme-appropriate academic years, including summer terms; record notes and host course mappings. |
 | Requirements | Track compulsory course/choice groups, plan missing courses, inspect official sources and manual checks, and compare degree unit targets. |
-| Minors | Match modules against the preset's minor slots. Check residency, eligibility and double counting separately. |
+| Minors | Search the minor catalogue, show cards, compare slot and unit coverage, and review suggested courses before adding them. |
 | Exchange & Internships | Choose exchange semesters, record exchange mappings and manage internship entries. |
 | Prereq Checker | Check dated prerequisite AND/OR trees and minimum grades offline; inspect published prerequisite/preclusion text and semester offerings. |
 | Timetable | Fetch NUSMods lessons and exams, choose classes, see clashes, and import/export NUSMods share links. Requires internet. |
@@ -140,6 +140,16 @@ The catalogue includes 64 second-major and 100 minor options, with partial detai
 4. For substitutions, waived courses, an unresearched checklist or a different approved unit target, click **Adjust rules** on the programme's card. Enter the target and compulsory choices, with one group per line. For example, `DEMO1000` requires that code, `DEMO2000 / DEMO2001` requires either, and `2: DEMO3000 / DEMO3001 / DEMO3002` requires two distinct choices. These codes are fictional: replace them with your approved courses. Add conditions/source notes, then click **Save rules**. Use **Restore defaults** to remove your personal adjustment.
 5. Enter conditions the form cannot model in its notes and verify them separately. An empty coded checklist does not mean a programme has no requirements. For NUSC/UTCP/RVRC/SPS, primary-degree exemptions or changes outside the additional-programme forms, keep an external checklist or use the advanced custom-config route below.
 6. Export **plan JSON** after making changes. The backup includes all selections, programme adjustments, combined target, module assignments and your grades. Import restores those together. **Export degree JSON** exports the primary curriculum only; use **Export JSON** to back up the complete combination.
+
+### Search minors and add suggestions
+
+Open **Minors**, type a minor name or faculty in **Search minors**, and click **Show card**. The card is saved immediately as a planning selection; it does not add courses or declare the minor with NUS. **View card** takes you to a minor already displayed.
+
+Each card shows course slots, completed/planned status, semester and unit coverage. Click **Add suggested courses**, review the course choices, units, semesters and prerequisite warnings, then click **Add to plan**. Cancel leaves your plan unchanged. Existing courses are reused, and existing grades stay intact. New courses start as planned UE courses with blank grades; check their category and approved sharing in the module editor. Repeating the action does not duplicate courses already matched.
+
+Many minors have only a partial or unresearched course list. Use the linked official curriculum, enter other approved courses in the review form as `CODE, units, semester` (one per line), or use **Adjust rules** for your approved checklist. Suggested routes are examples, not compulsory alternatives for every student. Check prerequisites, offerings, eligibility, residency and sharing limits yourself. **Remove card** removes the minor selection while retaining your modules.
+
+In **Requirements**, the top summary shows completed units, future planned units and the remaining gap against the overall target. The module checklist directly shows required codes/choices, completion status and the semester in your plan. Category totals and additional-programme checklists appear below. Shared courses count once in the overall total; an unset double-degree target stays unknown.
 
 ### Shared courses, GPA and changes of plan
 

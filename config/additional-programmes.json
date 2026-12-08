@@ -3184,5 +3184,32 @@
       ],
       "primaryProgrammeIds": []
     }
-  ]
+  ],
+  "suggestedRoutes": {
+    "minor-statistics": [
+      {
+        "name": "Calculus — suggested route",
+        "codes": [
+          "MA1312",
+          "MA1505",
+          "MA1521",
+          "MA2002"
+        ],
+        "choose": 1,
+        "units": 4,
+        "notes": "Engineering may use the two-course MA1511 + MA1512 alternative; confirm your route.",
+        "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+      },
+      {
+        "name": "Advanced Statistics — suggested route",
+        "codes": [
+          "ST3131"
+        ],
+        "choose": 1,
+        "units": 4,
+        "notes": "Other approved ST32xx courses may be used; excludes UROPS.",
+        "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+      }
+    ]
+  }
 }

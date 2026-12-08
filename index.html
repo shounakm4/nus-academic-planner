@@ -28,6 +28,7 @@ select,input,textarea{font:inherit;color:var(--ink);background:var(--card);borde
 .chart{width:100%;height:auto}.chart .gl{stroke:var(--line)}.chart .ax{fill:var(--mut);font-size:10px}.chart .ax.c{text-anchor:middle}.chart .ln{fill:none;stroke:var(--acc);stroke-width:2.5}.chart .dt{fill:var(--acc)}.chart .dp{fill:var(--card);stroke:var(--acc);stroke-width:2}.chart .vl{fill:var(--ink);font-size:11px;text-anchor:middle;font-weight:600}
 details{border-top:1px solid var(--line);padding:8px 0}details:first-child{border-top:0}summary{cursor:pointer;padding:4px 0}summary .right{font-size:12.5px;color:var(--mut)}summary .right b{color:var(--ink)}
 .form{display:flex;flex-direction:column;gap:10px}.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut);font-weight:500}.form label.chk{flex-direction:row;color:var(--ink)}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form.inline{flex-direction:row;align-items:flex-end;flex-wrap:wrap}.form input,.form select{color:var(--ink)}
+.minor-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:14px}.minor-cards>.card{margin:0}.minor-cards .tbl{table-layout:fixed;overflow-wrap:anywhere}.minor-cards select{max-width:100%}.overall-progress .bar{margin-top:10px}
 .combination-editor .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.combination-editor label,.combination-editor select{min-width:0;max-width:100%}@media(max-width:600px){.combination-editor .two{grid-template-columns:1fr}}
 #modal{position:fixed;inset:0;background:rgba(10,12,20,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}#modal.open{display:flex}.mbox{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);border:1px solid var(--line)}.mbox h3{padding:18px 20px 0;margin:0}#modal-body{padding:12px 20px}#modal-foot{display:flex;gap:8px;justify-content:flex-end;padding:0 20px 18px}
 .saved{position:fixed;bottom:18px;right:18px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:12.5px;opacity:0;transition:.3s;pointer-events:none}.saved.show{opacity:.92}.saved.warn{background:var(--warn)}
@@ -3252,7 +3253,34 @@ const CONFIG = {
         ],
         "primaryProgrammeIds": []
       }
-    ]
+    ],
+    "suggestedRoutes": {
+      "minor-statistics": [
+        {
+          "name": "Calculus — suggested route",
+          "codes": [
+            "MA1312",
+            "MA1505",
+            "MA1521",
+            "MA2002"
+          ],
+          "choose": 1,
+          "units": 4,
+          "notes": "Engineering may use the two-course MA1511 + MA1512 alternative; confirm your route.",
+          "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+        },
+        {
+          "name": "Advanced Statistics — suggested route",
+          "codes": [
+            "ST3131"
+          ],
+          "choose": 1,
+          "units": 4,
+          "notes": "Other approved ST32xx courses may be used; excludes UROPS.",
+          "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
+        }
+      ]
+    }
   },
   "courseBundles": [
     {
@@ -102292,8 +102320,8 @@ function render() {
   if (!ST.setupComplete) { renderSetup($("#view")); return; }
   const v = $("#view");
   ({ gpa: renderGPA, plan: renderPlan, req: renderReq, minor: renderMinor, exch: renderExch, pre: renderPre, tt: renderTT, set: renderSettings })[TAB](v);
-  if(DEGREE?.coverage==='faculty-framework')v.insertAdjacentHTML('afterbegin',presetNotice(DEGREE,ST.matricYear));
-  if(additionalParts().length)v.insertAdjacentHTML('afterbegin',combinationSummary());
+  if(DEGREE?.coverage==='faculty-framework'){if(['req','minor'].includes(TAB))v.insertAdjacentHTML('beforeend','<details class="card"><summary>Degree preset and cohort information</summary>'+presetNotice(DEGREE,ST.matricYear)+'</details>');else v.insertAdjacentHTML('afterbegin',presetNotice(DEGREE,ST.matricYear));}
+  if(additionalParts().length)v.insertAdjacentHTML(['req','minor'].includes(TAB)?'beforeend':'afterbegin',combinationSummary());
 }
 
 /* ---------- GPA dashboard ---------- */
@@ -102511,28 +102539,116 @@ function renderPlan(v) {
 }
 
 /* ---------- Requirements, minors, exchange ---------- */
+/* ===== PLANNING VIEWS ===== */
+// keep unit totals separate from overlapping programme checklists
+function graduationProgress(st=ST) {
+  const target=planTargetUnits(st),completed=takenUnits(st);
+  const covered=Math.max(completed,st.mods.filter(m=>!(m.final&&['F','U','CU'].includes(m.grade))).reduce((n,m)=>n+m.units,0));
+  return {target,completed,covered,planned:Math.max(0,covered-completed),remaining:target===null||target===undefined?null:Math.max(0,target-covered)};
+}
+function progressBar(done,planned,target,big=false) {
+  if(!target)return '';
+  const a=Math.max(0,Math.min(100,done/target*100)),b=Math.max(0,Math.min(100-a,(planned-done)/target*100));
+  return `<div class="bar ${big?'big':''}" aria-label="${done} completed, ${planned} covered, ${target} target"><span class="bt" style="width:${a}%"></span><span class="bp" style="width:${b}%"></span></div>`;
+}
 function renderReq(v) {
-  const rows=requirements(ST),groups=[...new Set(rows.map(r=>r.g))];
-  v.innerHTML=`<h2>${additionalParts().length?"Primary degree curriculum requirements":"Degree curriculum requirements"}</h2><p class="muted">${esc(DEGREE?.name || 'Choose a degree in Settings')} · ${DEGREE?.totalUnits || '—'} units</p><div class="card note">Completed progress counts final, passed modules. Planned progress assumes future modules pass. Category assignments and official approval still need checking.</div>${groups.map(g=>`<div class="card"><h3>${esc(g)}</h3><table class="tbl"><thead><tr><th>Requirement</th><th>Completed / planned / target</th><th>Status</th><th>Courses</th></tr></thead><tbody>${rows.filter(r=>r.g===g).map(r=>`<tr><td>${esc(r.n)}</td><td>${r.tk} / ${r.pl} / ${r.need} ${r.count?'courses':'units'}</td><td><span class="st ${r.st.s}">${esc(r.st.t)}</span></td><td>${esc(r.d)}</td></tr>`).join('')}</tbody></table></div>`).join('')}<div class="card"><h3>Preset notes</h3><ul>${(DEGREE?.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p>Additional programme targets do not automatically change the overall graduation target. Confirm any extra units, exemptions, pathways, residency, preclusions and double counting against your approved curriculum.</p></div>`;
-  if(DEGREE?.requiredCourses) {
-    const courses=compulsoryProgress(ST);
-    v.insertAdjacentHTML('afterbegin',`<div class="card"><h3>Compulsory courses and choices</h3><p>Matched by exact code; each choice needs the stated number of distinct courses. Completed means a final passing grade. Approved exemptions, substitutions and overlapping baskets need manual review.</p><p>${DEGREE.courseCohortVerified?'Course list checked for the selected admission cohort.':'Course list is a dated baseline or has research gaps. Verify before relying on it.'}</p><table class="tbl"><thead><tr><th>Course / requirement</th><th>Choice</th><th>Status</th><th>Plan a course</th></tr></thead><tbody>${courses.map((r,i)=>`<tr><td>${esc(r.name)}<div class="small">${esc(r.notes || '')} ${r.source?`<a href="${esc(r.source)}" target="_blank" rel="noopener">Curriculum source</a>`:''}</div></td><td>${esc(r.codes.join(' / '))}<br>Choose ${r.choose || 1}${r.units===null?'':` · ${r.units} units`}</td><td>${r.status}</td><td><select aria-label="Course choice" data-choice="${i}">${r.codes.map(c=>`<option>${esc(c)}</option>`).join('')}</select><button class="btn sm" data-required="${i}">Add to plan</button></td></tr>`).join('')}</tbody></table>${courses.length?'':'<p>No coded compulsory list established. Read the manual checks below.</p>'}</div><div class="card"><h3>Manual curriculum checks</h3>${!(DEGREE.manualChecks || []).length?'<p>Read Preset notes below for open baskets, pathway conditions and remaining manual requirements.</p>':''}${(DEGREE.manualChecks || []).map(m=>`<p><b>${esc(m.name)}</b><br>${esc(m.detail)} ${m.source?`<a href="${esc(m.source)}" target="_blank" rel="noopener">Official source</a>`:''}</p>`).join('')}</div><details class="card"><summary>Official curriculum sources</summary><ul>${(DEGREE.sources || []).map(([label,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></details>`);
-    v.querySelectorAll('[data-required]').forEach(button=>button.onclick=()=>{
-      const i=+button.dataset.required,r=courses[i],code=v.querySelector(`[data-choice="${i}"]`).value;
-      const old=ST.mods.find(m=>m.code===code);if(old){editModule(old.id);return;}
-      editModule(null,ST.currentSem);$('#f-code').value=code;$('#f-code').dispatchEvent(new Event('input'));
-      const info=courseInfo(code);$('#f-title').value=info?.t || r.name;$('#f-units').value=info?.u ?? r.units ?? 0;
-      if(CATS[r.category])$('#f-cat').value=r.category;
-    });
-  }
+  const rows=requirements(ST),groups=[...new Set(rows.map(r=>r.g))],summary=graduationProgress(),courses=compulsoryProgress(ST);
+  const personal=typeof isPersonalPlan==='function'&&isPersonalPlan();
+  const perCourseRows=courses.length&&courses.every(r=>r.codes.length===1&&rows.some(row=>row.n===r.codes[0]||row.n.startsWith(r.codes[0]+' ')));
+  v.innerHTML=`<h2>Graduation requirements</h2><p class="muted small">${esc(DEGREE?.name || 'Choose a degree in Settings')}${additionalParts().length?' · primary degree requirements below':''}</p><div class="card overall-progress" data-overall-progress><div class="row between wrap gap"><b>Overall unit coverage</b><span>${summary.completed} ${personal?'taken (including current semester)':'completed'} · ${summary.planned} future units planned · ${summary.remaining===null?'overall target not set':summary.remaining+' unplanned'}</span></div>${progressBar(summary.completed,summary.covered,summary.target,true)}<p class="small muted">${summary.covered} / ${summary.target ?? 'unknown'} units covered by your plan. ${personal?'Your original personal progress calculations are retained.':'Completed credit needs a final passing result; planned credit assumes a pass.'} Shared courses count once overall.</p></div>`;
+  if(!perCourseRows && courses.length)v.insertAdjacentHTML('beforeend',`<div class="card"><h3>Required modules</h3><p class="small muted">${DEGREE.courseCohortVerified?'Cohort course list researched.':'Dated or partial course list: check the conditions below.'} Alternative groups need the stated number of distinct courses.</p><table class="tbl req"><thead><tr><th>Module / choice</th><th>Status</th><th>Your plan / expected</th><th>Plan missing course</th></tr></thead><tbody>${courses.map((r,i)=>{
+    const ms=ST.mods.filter(m=>r.codes.includes(m.code)),status=r.status==='Missing'?'Not planned / check':r.status;
+    return `<tr><td><b>${esc(r.codes.join(' / '))}</b>${r.name===r.codes.join(' / ')?'':`<div class="small muted">${esc(r.name)}</div>`}<div class="small">Choose ${r.choose || 1}${r.units===null?'':` · ${r.units} units`}</div>${r.notes||r.source?`<details class="small"><summary>Conditions / source</summary>${esc(r.notes || '')}${r.source?` <a href="${esc(r.source)}" target="_blank" rel="noopener">Official curriculum</a>`:''}</details>`:''}</td><td><span class="st ${r.status==='Completed'?'done':r.status==='Planned'?'track':'gap'}">${status}</span></td><td class="small">${ms.map(m=>esc(m.code)+' · '+esc(semLabel(m.sem))+(m.final?' · '+esc(m.grade):'')).join('<br>') || '—'}</td><td><select aria-label="Course choice" data-choice="${i}">${r.codes.map(code=>`<option>${esc(code)}</option>`).join('')}</select><button class="btn sm" data-required="${i}">Add to plan</button></td></tr>`;
+  }).join('')}</tbody></table></div>`);
+  if(!courses.length && DEGREE?.manualChecks?.length)v.insertAdjacentHTML('beforeend',`<div class="card"><h3>Required subjects and programme checks</h3>${DEGREE.manualChecks.map(m=>`<p><b>${esc(m.name)}</b> <span class="st idle">Manual check</span><br>${esc(m.detail)}</p>`).join('')}</div>`);
+  v.insertAdjacentHTML('beforeend',groups.map(group=>`<div class="card"><h3>${esc(group)}</h3><table class="tbl req"><thead><tr><th>Requirement</th><th>Unit coverage</th><th>Status</th><th>Expected</th><th>Courses</th></tr></thead><tbody>${rows.filter(r=>r.g===group).map(r=>`<tr><td>${esc(r.n)}</td><td>${progressBar(r.tk,r.pl,r.need)}<span class="small">${r.tk} ${personal?'taken':'completed'} / ${r.pl} covered / ${r.need} ${r.count?'courses':'units'}</span></td><td><span class="st ${r.st.s}">${esc(r.st.t)}</span></td><td class="small">${r.eta?esc(semLabel(r.eta)):'—'}</td><td class="small">${esc(r.d)}</td></tr>`).join('')}</tbody></table></div>`).join(''));
   renderAdditionalRequirements(v);
+  v.insertAdjacentHTML('beforeend',`<details class="card"><summary>Curriculum conditions, notes and official sources</summary>${(DEGREE?.manualChecks || []).map(m=>`<p><b>${esc(m.name)}</b><br>${esc(m.detail)} ${m.source?`<a href="${esc(m.source)}" target="_blank" rel="noopener">Official source</a>`:''}</p>`).join('')}<ul>${(DEGREE?.notes || []).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${(DEGREE?.sources || []).map(([label,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></p>`).join('')}<p>Category assignments, elective baskets, waivers, residency and sharing approvals need separate checks. Unit coverage alone does not certify graduation.</p></details>`);
+  v.querySelectorAll('[data-required]').forEach(button=>button.onclick=()=>{const i=+button.dataset.required,r=courses[i],code=v.querySelector(`[data-choice="${i}"]`).value,old=ST.mods.find(m=>m.code===code);editModule(old?.id,ST.currentSem);if(old)return;$('#f-code').value=code;$('#f-code').dispatchEvent(new Event('input'));$('#f-title').value=courseInfo(code)?.t || r.name;$('#f-units').value=courseInfo(code)?.u ?? r.units ?? 0;if(CATS[r.category])$('#f-cat').value=r.category;});
 }
-
+function catalogueForLegacyMinor(id) {
+  const name=MINORS[id]?.name.replace(/^Minor in\s+/i,'').toLowerCase();
+  return (CONFIG.additionalProgrammes?.minors || []).find(m=>m.name.toLowerCase()===name)?.id;
+}
+function minorCardSpecs() {
+  const specs=[],represented=new Set();
+  for(const [id,def] of Object.entries(MINORS)) {
+    const catalogueId=catalogueForLegacyMinor(id);if(catalogueId)represented.add(catalogueId);
+    const progress=minorProgress(ST)[id];
+    specs.push({key:'legacy-'+id,legacyId:id,catalogueId,name:def.name,host:def.host,units:def.totalUnits ?? additionalEntry('minor',catalogueId)?.minimumUnits ?? null,notes:def.notes || [],sources:[],slots:def.slots.map((s,i)=>({...s,options:s.opts.filter(c=>/^[A-Z][A-Z0-9-]{1,23}$/.test(c)),module:ST.mods.find(m=>m.code===(progress.slots[i].code || '').split(' ')[0]),units:s.units || 4,required:true}))});
+  }
+  for(const p of additionalParts().filter(p=>p.type==='minor'&&!represented.has(p.id))) {
+    const used=new Set(),slots=[];
+    const add=(r,suggested=false)=>{
+      const matches=ST.mods.filter(m=>r.codes.includes(m.code)&&!(m.final&&['F','U','CU'].includes(m.grade))&&!used.has(m.id));
+      for(let i=0;i<(r.choose || 1);i++){const module=matches[i];if(module)used.add(module.id);slots.push({name:r.name,options:r.codes,module,units:r.units===null?4:r.units/(r.choose || 1),required:!suggested,notes:r.notes || ''});}
+    };
+    p.required.forEach(r=>add(r));
+    if(!p.adjusted)(CONFIG.additionalProgrammes?.suggestedRoutes?.[p.id] || []).forEach(r=>add(r,true));
+    specs.push({key:p.key,catalogueId:p.id,name:p.name,host:additionalEntry('minor',p.id)?.faculty || '',units:p.units,notes:p.notes,sources:p.sources,excluded:p.excluded,slots,part:p});
+  }
+  return specs;
+}
+function minorCardModules(spec) {
+  const map=new Map(spec.slots.filter(s=>s.module).map(s=>[s.module.id,s.module]));
+  const part=spec.part || additionalParts().find(p=>p.type==='minor'&&p.id===spec.catalogueId);
+  if(part)componentModules(ST,part).forEach(m=>map.set(m.id,m));
+  return [...map.values()].filter(m=>!(m.final&&['F','U','CU'].includes(m.grade)));
+}
+let minorSearchQuery='';
 function renderMinor(v) {
-  const p=minorProgress(ST);
-  v.innerHTML=`<h2>Minors</h2><p class="muted">Select minors in Settings & Backup → Degree combination. Compulsory codes match automatically; assign approved electives using the programme checkboxes in each module editor. Check faculty approval, residency and double counting separately.</p>${Object.keys(MINORS).length||additionalParts().some(p=>p.type==='minor')?'':'<div class="card">No minors selected. Choose them in Settings & Backup → Degree combination.</div>'}${Object.entries(MINORS).map(([id,d])=>`<div class="card"><h3>${esc(d.name)}</h3><p>${esc(d.host)}</p><table class="tbl"><thead><tr><th>Slot</th><th>Eligible codes / prefixes</th><th>Your module</th><th>Status</th></tr></thead><tbody>${p[id].slots.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc([...s.opts,...(s.prefixes||[]).map(x=>x+'*')].join(' / '))}</td><td>${esc(s.code || '—')}</td><td>${esc(s.status)}</td></tr>`).join('')}</tbody></table><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}`;
-  renderAdditionalRequirements(v,'minor');
+  const specs=minorCardSpecs();
+  v.innerHTML=`<h2>Minor planner</h2><p class="muted">Search for a minor to show its card and compare options. These are planning selections, not an official declaration. Add suggested courses only after reviewing choices and semesters.</p><div class="card form"><label>Search minors<input type="search" id="minor-search" placeholder="Name or faculty, e.g. Statistics" value="${esc(minorSearchQuery)}" autocomplete="off"></label><div id="minor-results" aria-live="polite"></div></div><div id="minor-cards" class="minor-cards">${specs.map(spec=>{
+    const modules=minorCardModules(spec),done=modules.filter(m=>taken(ST,m)).reduce((n,m)=>n+m.units,0),covered=modules.reduce((n,m)=>n+m.units,0),open=spec.slots.filter(s=>!s.module),newUnits=open.reduce((n,s)=>n+s.units,0),left=spec.units===null?null:Math.max(0,spec.units-covered),ueTarget=DEGREE?.requirements?.find(r=>r.categories.includes('UE'))?.units,ueUsed=ST.mods.filter(m=>m.cat==='UE'&&!(m.final&&['F','U','CU'].includes(m.grade))&&!(spec.slots.some(s=>!s.module&&s.suggExch)&&m.exch&&m.code==='MINOR-EX')).reduce((n,m)=>n+m.units,0),latest=modules.slice().sort((a,b)=>semIdx(b.sem)-semIdx(a.sem))[0]?.sem;
+    return `<article class="card minor" data-minor-card="${esc(spec.key)}"><div class="row between wrap gap"><h3>${esc(spec.name)}</h3><span class="st ${modules.length?'track':'idle'}">${modules.length?'In your plan':'Not added'}</span></div><p class="muted small">${esc(spec.host)}</p>${spec.excluded?'<p class="bad">The published restrictions exclude this combination; check the host rules before relying on it.</p>':''}${progressBar(done,covered,spec.units)}<p><b>${done}</b> completed · <b>${covered}</b> covered / ${spec.units ?? 'unknown'} target units</p>${spec.slots.length?`<table class="tbl compact"><thead><tr><th>Slot / course choices</th><th>Status</th><th>Semester</th></tr></thead><tbody>${spec.slots.map(slot=>`<tr><td>${esc(slot.name)}${!slot.required?' <span class="small muted">(suggested route)</span>':''}<div class="small muted">${esc(slot.options.join(' / '))}</div></td><td><span class="st ${slot.module?(taken(ST,slot.module)?'done':'track'):'idle'}">${slot.module?esc(slot.module.code)+' · '+(taken(ST,slot.module)?'Completed':'Planned'):'Open'}</span></td><td class="small">${slot.module?esc(semLabel(slot.module.sem)):slot.sugg?esc(semLabel(slot.sugg)):'Review suggestion'}</td></tr>`).join('')}</tbody></table>`:'<p>No verified course suggestions are bundled for this cohort. Use the official source and enter approved courses in the suggestion form.</p>'}<div class="kv"><span>New units in the displayed suggestions</span><b>${newUnits}</b></div><div class="kv"><span>Units still needed against this target</span><b>${left ?? 'Check programme total'}</b></div><div class="kv"><span>Free UE after displayed suggestions (estimate)</span><b>${ueTarget===undefined?'Check degree rules':ueTarget-ueUsed-newUnits}</b></div><div class="kv"><span>Latest course already in your plan</span><b>${latest?esc(semLabel(latest)):'Not planned'}</b></div><p class="small muted">${spec.part?'Open baskets, approved variants and sharing limits may require other courses; the displayed suggestions are not a complete graduation audit.':'Original minor slots and notes are retained.'}</p><div class="row gap wrap"><button class="btn primary" data-add-suggested="${esc(spec.key)}">Add suggested courses</button>${spec.part?`<button class="btn" data-adjust-programme="${esc(spec.key)}">Adjust rules</button><button class="btn sm" data-remove-minor="${esc(spec.catalogueId)}">Remove card</button>`:''}</div><details><summary>Conditions and official sources</summary><ul>${spec.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${spec.sources.map(([label,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></p>`).join('')}</details></article>`;
+  }).join('') || '<div class="card">Search above to add your first minor card.</div>'}</div>`;
+  const search=()=>{
+    minorSearchQuery=$('#minor-search').value;const q=minorSearchQuery.trim().toLowerCase(),shown=new Set(specs.map(s=>s.catalogueId));
+    const matches=(CONFIG.additionalProgrammes?.minors || []).filter(m=>additionalAvailable(m,ST.matricYear)&&(!q||(m.name+' '+m.faculty).toLowerCase().includes(q)));
+    $('#minor-results').innerHTML=!q?'<p class="small muted">Type a minor name or faculty to search the catalogue.</p>':`<p class="small">${matches.length} matching minor(s)</p>${matches.slice(0,20).map(m=>`<div class="row between gap"><span><b>${esc(m.name)}</b> <span class="small muted">${esc(m.faculty)}</span></span><button class="btn sm" data-show-minor="${esc(m.id)}">${shown.has(m.id)?'View card':'Show card'}</button></div>`).join('')}${matches.length>20?'<p class="small muted">Narrow the search to see more results.</p>':''}`;
+    v.querySelectorAll('[data-show-minor]').forEach(button=>button.onclick=()=>{const id=button.dataset.showMinor,existing=specs.find(s=>s.catalogueId===id);if(existing){v.querySelector(`[data-minor-card="${existing.key}"]`).scrollIntoView?.({block:'start',behavior:'smooth'});return;}try{const next=clone(ST);next.combination=clone(getCombination());next.combination.minors.push(id);ST=validateState(next);minorSearchQuery='';save();render();}catch(e){errorMessage(e);}});
+  };
+  $('#minor-search').oninput=search;search();
+  v.querySelectorAll('[data-add-suggested]').forEach(button=>button.onclick=()=>reviewMinorSuggestions(button.dataset.addSuggested));
+  v.querySelectorAll('[data-adjust-programme]').forEach(button=>button.onclick=()=>adjustProgramme(button.dataset.adjustProgramme));
+  v.querySelectorAll('[data-remove-minor]').forEach(button=>button.onclick=()=>{const id=button.dataset.removeMinor,next=clone(ST);next.combination=clone(getCombination());next.combination.minors=next.combination.minors.filter(x=>x!==id);delete next.combination.assignments['minor-'+id];delete next.combination.adjustments['minor-'+id];ST=validateState(next);save();render();});
 }
+function suggestionSemester(code,hint,exchange=false) {
+  if(hint&&SEMS.some(s=>s.id===hint))return hint;
+  const candidates=SEMS.filter(s=>s.type!==3&&semIdx(s.id)>=semIdx(ST.currentSem)&&(exchange||!ST.exchangeSems.includes(s.id)));
+  return (candidates.find(s=>checkPrereq(ST,code,s.id).ok!==false)||candidates[0]||SEMS[SEMS.length-1]).id;
+}
+function reviewMinorSuggestions(key) {
+  const spec=minorCardSpecs().find(s=>s.key===key);if(!spec)return;
+  const used=new Set(spec.slots.filter(s=>s.module).map(s=>s.module.code));
+  const rows=spec.slots.filter(s=>!s.module).map(slot=>{
+    const hint=slot.sugg,kind=SEMS.find(s=>s.id===hint)?.type;
+    const choices=slot.options.filter(code=>!used.has(code)&&!ST.mods.some(m=>m.code===code));
+    choices.sort((a,b)=>{const score=code=>{const d=courseInfo(code,ST,hint || ST.currentSem)||PREREQ[code];return !d?.s?.length?10:kind&&!d.s.includes(kind)?20:0;};return score(a)-score(b);});
+    const code=choices[0] || slot.options.find(c=>!used.has(c)) || '';if(code)used.add(code);
+    return {slot,code,options:[...new Set([code,...slot.options])].filter(Boolean),units:courseInfo(code)?.u ?? PREREQ[code]?.u ?? slot.units,sem:suggestionSemester(code,hint,slot.suggExch),exchange:!!slot.suggExch};
+  });
+  const placeholders=ST.mods.filter(m=>m.exch&&/^(MINOR-EX|EXCHANGE|EX-)/.test(m.code));
+  modal('Suggested courses · '+spec.name,`<div class="form"><p>Review each course, unit value and semester. Only the listed courses will be added; existing modules and grades stay intact. Suggestions can leave open baskets unresolved.</p>${rows.length?`<table class="tbl compact"><thead><tr><th>Course / slot</th><th>Units</th><th>Semester</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><label>${esc(r.slot.name)}<select data-pick-code="${i}">${r.options.map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>${r.exchange?`<label class="chk"><input type="checkbox" data-pick-exchange="${i}" checked>Exchange mapping</label><label>Use existing placeholder<select data-pick-reuse="${i}"><option value="">Add new course</option>${placeholders.map((m,j)=>`<option value="${esc(m.id)}" ${j===0?'selected':''}>${esc(m.code)} → selected mapping</option>`).join('')}</select></label>`:''}</td><td><input aria-label="Suggested units" data-pick-units="${i}" type="number" min="0" value="${r.units}" style="width:65px"></td><td><select aria-label="Suggested semester" data-pick-sem="${i}">${SEMS.map(s=>`<option value="${s.id}" ${s.id===r.sem?'selected':''}>${esc(s.label)}</option>`).join('')}</select><div class="small muted" data-pick-warning="${i}"></div></td></tr>`).join('')}</tbody></table>`:'<p>The displayed coded slots are already covered, or no course list is bundled. Add approved electives below if needed.</p>'}<label>Other approved courses (optional; CODE, units, semester — one per line)<textarea id="minor-extra-courses" rows="3" placeholder="DEMO3000, 4, Y3S1"></textarea></label><p class="small muted">Reusing an exchange placeholder replaces its code/title with the selected mapping while keeping its other information. An exchange mapping still needs faculty approval.</p><p id="minor-suggestion-error" class="bad" role="alert"></p></div>`,[{t:'Cancel'},{t:'Add to plan',cls:'primary',fn:()=>{try{
+    const next=clone(ST),created=[],assigned=spec.slots.filter(s=>s.module).map(s=>s.module.id),picked=new Set(),reused=new Set();
+    rows.forEach((r,i)=>fail($(`[data-pick-units="${i}"]`).value.trim()!=='','Enter units for every suggested course.'));
+    const picks=rows.map((r,i)=>({code:$(`[data-pick-code="${i}"]`).value,units:+$(`[data-pick-units="${i}"]`).value,sem:$(`[data-pick-sem="${i}"]`).value,exchange:!!$(`[data-pick-exchange="${i}"]`)?.checked,reuse:$(`[data-pick-reuse="${i}"]`)?.value || '',slot:r.slot.name}));
+    $('#minor-extra-courses').value.split('\n').filter(s=>s.trim()).forEach((line,i)=>{const a=line.split(',').map(s=>s.trim());fail(a.length===3&&a.every(Boolean),'Extra course line '+(i+1)+': use CODE, units, semester.');picks.push({code:a[0].toUpperCase(),units:+a[1],sem:a[2].toUpperCase(),exchange:false,reuse:'',slot:''});});
+    for(const p of picks){codeValue(p.code,'Suggested course');num(p.units,'Suggested units');fail(SEMS.some(s=>s.id===p.sem),'Choose a valid semester.');fail(!picked.has(p.code),'Choose distinct courses; '+p.code+' was selected twice.');picked.add(p.code);
+      const existing=next.mods.find(m=>m.code===p.code);if(existing){fail(!(existing.final&&['F','U','CU'].includes(existing.grade)),p.code+' already has a failed result. Edit its record or choose an approved alternative.');assigned.push(existing.id);continue;}
+      const title=courseInfo(p.code,next,p.sem)?.t || PREREQ[p.code]?.t || p.code;
+      let module;
+      if(p.reuse){fail(p.exchange,'A placeholder can only be mapped as an exchange course.');fail(!reused.has(p.reuse),'Use each exchange placeholder only once.');reused.add(p.reuse);module=next.mods.find(m=>m.id===p.reuse);fail(module?.exch,'Choose an existing exchange placeholder.');fail(module.sem===p.sem&&module.units===p.units,'The placeholder keeps its existing semester and units. Match those values or add a new course.');module.code=p.code;module.title=title+' (exchange mapping)';}
+      else{module=M({code:p.code,title,units:p.units,sem:p.sem,cat:'UE',exch:p.exchange,grading:p.exchange?'EXCH':'G'});next.mods.push(module);created.push(module.id);}
+      if(spec.legacyId){module.minor=spec.legacyId;module.minorSlot=p.slot;}assigned.push(module.id);
+    }
+    if(spec.catalogueId){next.combination=clone(getCombination(next));if(!next.combination.minors.includes(spec.catalogueId))next.combination.minors.push(spec.catalogueId);const partKey='minor-'+spec.catalogueId;next.combination.assignments[partKey]=[...new Set([...(next.combination.assignments[partKey] || []),...assigned])];}
+    ST=validateState(next);save();render();flash(created.length+' course(s) added; existing courses retained');
+  }catch(e){$('#minor-suggestion-error').textContent=e.message;return false;}}}]);
+  rows.forEach((r,i)=>{const update=()=>{const code=$(`[data-pick-code="${i}"]`).value,sem=$(`[data-pick-sem="${i}"]`).value,result=checkPrereq(ST,code,sem);$(`[data-pick-warning="${i}"]`).textContent=result.ok===true?'Prerequisite course conditions matched':result.issues.join(' · ') || 'Check prerequisites and offering';};$(`[data-pick-code="${i}"]`).onchange=()=>{const info=courseInfo($(`[data-pick-code="${i}"]`).value,ST,$(`[data-pick-sem="${i}"]`).value);if(info)$(`[data-pick-units="${i}"]`).value=info.u;update();};$(`[data-pick-sem="${i}"]`).onchange=update;update();});
+}
+/* ===== END PLANNING VIEWS ===== */
+
 function renderExch(v) {
   v.innerHTML=`<h2>Exchange & internships</h2><div class="card"><h3>Exchange semesters</h3><p>Select semesters to exclude from the NUS timetable. Mark individual modules as exchange in their editor and enter the host course mapping. Exchange credit uses CS/CU and does not affect GPA.</p><div class="row gap wrap">${SEMS.filter(s=>s.type!==3).map(s=>`<label><input type="checkbox" data-ex="${s.id}" ${ST.exchangeSems.includes(s.id)?'checked':''}>${s.label}</label>`).join('')}</div><ul>${ST.mods.filter(m=>m.exch).map(m=>`<li>${esc(m.code)} ← ${esc(m.hostCourse || 'Mapping pending')} · ${semLabel(m.sem)}</li>`).join('')}</ul><button id="addex" class="btn">+ Add exchange module</button></div><div class="card"><h3>Internships</h3><button class="btn" id="add-int">+ Add internship</button>${ST.internships.map((i,n)=>`<div class="card"><b>${esc(i.name)}</b> · ${semLabel(i.sem)}<p>${esc(i.code)} · ${esc(i.period)} · ${esc(i.credit)}</p><p>${esc(i.notes)}</p><button class="btn sm" data-int-edit="${n}">Edit</button> <button class="btn sm danger" data-int-del="${n}">Remove</button></div>`).join('')}</div>`;
   v.querySelectorAll('[data-ex]').forEach(e=>e.onchange=()=>{ST.exchangeSems=e.checked?[...ST.exchangeSems,e.dataset.ex]:ST.exchangeSems.filter(x=>x!==e.dataset.ex);save();});

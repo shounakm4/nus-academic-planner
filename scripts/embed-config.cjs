@@ -14,5 +14,8 @@ let updated=html.slice(0,start)+'const CONFIG = '+JSON.stringify(config,null,2).
 const uiStart=updated.indexOf('/* ===== DEGREE COMBINATIONS ===== */'),uiEnd=updated.indexOf('/* ===== END DEGREE COMBINATIONS ===== */');
 if(uiStart<0 || uiEnd<uiStart)throw Error('Missing combination UI markers');
 updated=updated.slice(0,uiStart)+fs.readFileSync(path.join(root,'src/combinations.js'),'utf8').trimEnd()+updated.slice(uiEnd+'/* ===== END DEGREE COMBINATIONS ===== */'.length);
+const viewStart=updated.indexOf('/* ===== PLANNING VIEWS ===== */'),viewEnd=updated.indexOf('/* ===== END PLANNING VIEWS ===== */');
+if(viewStart<0 || viewEnd<viewStart)throw Error('Missing planning-view markers');
+updated=updated.slice(0,viewStart)+fs.readFileSync(path.join(root,'src/planning-views.js'),'utf8').trimEnd()+updated.slice(viewEnd+'/* ===== END PLANNING VIEWS ===== */'.length);
 fs.writeFileSync(file,updated);
 console.log(`Embedded ${catalogue.faculties.length} provider groups and ${catalogue.faculties.reduce((n,f)=>n+f.degrees.length,0)} degree/major options.`);
