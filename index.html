@@ -117261,6 +117261,91 @@ function render() {
   if(additionalParts().length)v.insertAdjacentHTML(['req','minor','exch'].includes(TAB)?'beforeend':'afterbegin',combinationSummary());
 }
 
+/* ===== MODULE AUTOFILL ===== */
+// retain small metadata records in memory, never a second localStorage catalogue
+const MODULE_META_CACHE=new Map(),MODULE_META_PENDING=new Map(),MODULE_META_LIMIT=100;
+const moduleLookupCode=value=>String(value || '').trim().toUpperCase();
+const moduleLookupYear=(matricYear,sem)=>Number(matricYear)+Number(/^Y(\d+)/.exec(sem)?.[1] || 1)-1;
+function rememberModuleMeta(key,value){
+  MODULE_META_CACHE.delete(key);MODULE_META_CACHE.set(key,{value,expires:Date.now()+300000});
+  while(MODULE_META_CACHE.size>MODULE_META_LIMIT)MODULE_META_CACHE.delete(MODULE_META_CACHE.keys().next().value);
+  return value;
+}
+async function lookupModuleMeta(value,requestedYear){
+  const code=moduleLookupCode(value);
+  if(!/^[A-Z]{2,8}\d{4,5}[A-Z0-9]{0,4}$/.test(code)||!Number.isInteger(requestedYear)||requestedYear<2000||requestedYear>2200)return {status:'manual'};
+  const key=requestedYear+':'+code,cached=MODULE_META_CACHE.get(key);
+  if(cached&&cached.expires>Date.now()){MODULE_META_CACHE.delete(key);MODULE_META_CACHE.set(key,cached);return cached.value;}
+  if(cached)MODULE_META_CACHE.delete(key);
+  if(MODULE_META_PENDING.has(key))return MODULE_META_PENDING.get(key);
+  const task=(async()=>{
+    const latest=Math.min(requestedYear,new Date().getFullYear()),years=[...new Set([requestedYear,...Array.from({length:6},(_,i)=>latest-i)])];
+    for(const year of years){
+      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
+      try{
+        const response=await fetch(`https://api.nusmods.com/v2/${year}-${year+1}/modules/${code}.json`,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+        if(response.status===404)continue;
+        if(!response.ok)throw Error('Module lookup unavailable');
+        const data=await response.json(),units=Number(data.moduleCredit);
+        if(data.moduleCode!==code||(data.acadYear!==undefined && ![`${year}/${year+1}`,`${year}-${year+1}`].includes(data.acadYear))||typeof data.title!=='string'||!data.title.trim()||data.title.length>1000||!['string','number'].includes(typeof data.moduleCredit)||data.moduleCredit===null||String(data.moduleCredit).trim()===''||!Number.isFinite(units)||units<0||units>10000)throw Error('Invalid module metadata');
+        return rememberModuleMeta(key,{status:'ok',info:{t:data.title.trim(),u:units,year,requestedYear}});
+      }catch{return {status:'unavailable'};}
+      finally{clearTimeout(timer);}
+    }
+    return rememberModuleMeta(key,{status:'missing'});
+  })();
+  MODULE_META_PENDING.set(key,task);
+  try{return await task;}finally{MODULE_META_PENDING.delete(key);}
+}
+function bindModuleAutofill({codeInput,titleInput,unitsInput,status,getYear,getLocal=()=>null,state={},existing=false,onUpdate=()=>{},onStatus=()=>{},isActive=()=>true}){
+  state.titleManual ??= existing;state.unitsManual ??= existing;
+  state.lastTitle ??= titleInput.value;state.lastUnits ??= unitsInput.value;state.initialUnits ??= unitsInput.value;
+  let sequence=0,timer;
+  const active=()=>codeInput.isConnected&&titleInput.isConnected&&unitsInput.isConnected&&isActive();
+  const say=message=>{if(active()){status.textContent=message;onStatus(message);}};
+  const reconcile=()=>{if(titleInput.value!==state.lastTitle)state.titleManual=true;if(unitsInput.value!==state.lastUnits)state.unitsManual=true;state.lastTitle=titleInput.value;state.lastUnits=unitsInput.value;};
+  const prepare=()=>{
+    reconcile();const key=getYear()+':'+moduleLookupCode(codeInput.value);
+    if(state.key&&state.key!==key){
+      if(!state.titleManual&&state.autoTitle!==undefined){titleInput.value='';state.lastTitle='';}
+      if(!state.unitsManual&&state.autoUnits!==undefined){unitsInput.value=state.initialUnits;state.lastUnits=unitsInput.value;}
+      delete state.autoTitle;delete state.autoUnits;
+    }
+    state.key=key;onUpdate();return key;
+  };
+  const apply=info=>{
+    reconcile();
+    if(!state.titleManual){titleInput.value=info.t;state.lastTitle=info.t;state.autoTitle=info.t;}
+    if(!state.unitsManual){unitsInput.value=String(info.u);state.lastUnits=unitsInput.value;state.autoUnits=unitsInput.value;}
+    onUpdate();
+  };
+  const suffix=()=>state.titleManual||state.unitsManual?' Your entered values are kept.':'';
+  const lookup=async()=>{
+    clearTimeout(timer);const token=++sequence;if(!active())return;
+    const key=prepare(),code=moduleLookupCode(codeInput.value),year=getYear();
+    if(!code){say('');return;}
+    const local=getLocal(code);
+    if(local&&typeof local.t==='string'&&local.t.trim()&&Number.isFinite(Number(local.u))&&local.u!==null&&local.u!==''&&Number(local.u)>=0){apply({t:local.t,u:Number(local.u)});say('Bundled module details (offline). Review units and category.'+suffix());return;}
+    if(!/^[A-Z]{2,8}\d{4,5}[A-Z0-9]{0,4}$/.test(code)){say('Enter a complete module code, or enter the title and units manually.');return;}
+    if(state.titleManual&&state.unitsManual){say('Your entered title and units are kept.');return;}
+    say('Looking up module details on NUSMods… You can still enter them manually.');
+    const result=await lookupModuleMeta(code,year);
+    // ignore replies for removed forms, changed codes or a different academic year
+    if(!active()||token!==sequence||key!==getYear()+':'+moduleLookupCode(codeInput.value))return;
+    if(result.status==='ok'){
+      apply(result.info);const source=`AY${result.info.year}/${String(result.info.year+1).slice(2)}`,wanted=`AY${year}/${String(year+1).slice(2)}`;
+      say(`NUSMods ${source}${result.info.year!==year?' used for '+wanted+'; verify the target year':''}. Review units and category.`+suffix());
+    }else say(result.status==='missing'?'No NUSMods record found in the checked years. Enter the title and units manually.':'NUSMods lookup unavailable. Enter details manually; setup and saving still work.');
+  };
+  codeInput.addEventListener('input',()=>{clearTimeout(timer);sequence++;if(!active())return;prepare();say('');timer=setTimeout(lookup,350);});
+  codeInput.addEventListener('change',()=>{codeInput.value=moduleLookupCode(codeInput.value);lookup();});
+  titleInput.addEventListener('input',()=>{state.titleManual=true;state.lastTitle=titleInput.value;onUpdate();});
+  unitsInput.addEventListener('input',()=>{state.unitsManual=true;state.lastUnits=unitsInput.value;onUpdate();});
+  lookup();
+  return {lookup};
+}
+/* ===== END MODULE AUTOFILL ===== */
+
 /* ---------- GPA dashboard ---------- */
 function gradeSelect(val, attrs, withBlank = true, extraGrades = []) {
   return `<select ${attrs}>${withBlank ? `<option value="">—</option>` : ""}${[...LETTERS,...extraGrades].map(l => `<option ${l === val ? "selected" : ""}>${l}</option>`).join("")}</select>`;
@@ -117455,6 +117540,7 @@ function editModule(id, semDefault) {
   modal(m ? "Edit " + m.code : "Add module", `<div class="form">
     <div class="two"><label>Code <input id="f-code" value="${esc(d.code)}" placeholder="e.g. IS4243"></label><label>NUS units credited <input id="f-units" type="number" min="0" step="any" value="${d.units}"></label></div>
     <label>Title <input id="f-title" value="${esc(d.title)}"></label>
+    <p id="f-module-lookup" class="small muted" role="status" aria-live="polite"></p>
     <div class="two"><label>Semester <select id="f-sem">${semOpts}</select></label><label>Counts towards <select id="f-cat">${catOpts}</select></label></div>
     <div class="two"><label>Grading <select id="f-grading"><option value="G" ${d.grading === "G" ? "selected" : ""}>Graded (letter)</option><option value="CSU" ${d.grading === "CSU" ? "selected" : ""}>CS/CU</option><option value="EXCH" ${d.grading === "EXCH" ? "selected" : ""}>Exchange (credit only)</option></select></label>
       <label>Minor <select id="f-minor"><option value="">—</option>${Object.entries(MINORS).map(([k,v]) => `<option value="${esc(k)}" ${d.minor === k ? "selected" : ""}>${esc(v.name)}</option>`).join("")}</select></label></div>
@@ -117481,13 +117567,13 @@ function editModule(id, semDefault) {
       ST=candidate;
       save(); render();
     } }]);
-  let catTouched = false, unitsTouched = !!m; const code0 = (m && m.code) || "";
+  let catTouched = false; const code0 = (m && m.code) || "";
   const creditPreview=()=>{const value=$('#f-host-credits').value.trim(),system=$('#f-host-system').value.trim();$('#f-credit-preview').textContent=value!=='' && system?`${value} ${system} → ${$('#f-units').value} NUS units (manual entry)`:'NUS totals use the NUS units credited field, not host credits.';};
   let nonExchangeGrading=d.grading==='EXCH'?'G':d.grading;
   const syncExchange=()=>{$('#f-exchange-credits').hidden=!$('#f-exch').checked;creditPreview();};
   $('#f-exch').onchange=()=>{if($('#f-exch').checked){if($('#f-grading').value!=='EXCH')nonExchangeGrading=$('#f-grading').value;$('#f-grading').value='EXCH';}else if($('#f-grading').value==='EXCH')$('#f-grading').value=nonExchangeGrading;syncExchange();};
   $('#f-grading').onchange=()=>{$('#f-exch').checked=$('#f-grading').value==='EXCH';if(!$('#f-exch').checked)nonExchangeGrading=$('#f-grading').value;syncExchange();};
-  $('#f-units').oninput=()=>{unitsTouched=true;creditPreview();};
+  $('#f-units').oninput=creditPreview;
   $('#f-host-credits').oninput=creditPreview;$('#f-host-system').oninput=creditPreview;creditPreview();
   $("#f-cat").onchange = () => { catTouched = true; chk(); };
   const chk = () => {
@@ -117495,12 +117581,16 @@ function editModule(id, semDefault) {
     if (g && !catTouched && c !== code0) { $("#f-cat").value = g.cat; if (g.spec) $("#f-spec").checked = true; if (g.minor && !$("#f-minor").value) $("#f-minor").value = g.minor; }
     const hint = g ? (g.cat === $("#f-cat").value ? `<div class="muted">↳ Counts towards <b>${esc(CATS[g.cat])}</b>, because ${esc(g.why)}.</div>` : `<div class="bad">↳ ${esc(c)} is normally <b>${esc(CATS[g.cat])}</b> (${esc(g.why)}). Check “Counts towards”.</div>`) : "";
     setTimeout(() => { const el = $("#f-check"); if (el && hint && !el.innerHTML.includes("↳")) el.insertAdjacentHTML("beforeend", hint); }, 0);
-    const info=courseInfo(c,ST,s) || PREREQ[c]; if(info && !$("#f-title").value) { $("#f-title").value=info.t; if(!unitsTouched)$("#f-units").value=info.u;creditPreview(); }
     if (!c) { $("#f-check").innerHTML = ""; return; }
     const r = checkPrereq(ST, c, s);
     $("#f-check").innerHTML = r.ok === null ? `<span class="muted">${esc(r.issues[0])}</span>` : r.ok ? `<span class="good">✓ Course conditions matched in ${semLabel(s)}</span> <span class="muted">${esc(r.info.join(" · "))}</span>` : `<span class="bad">✗ ${esc(r.issues.join(" · "))}</span>`;
   };
-  $("#f-code").oninput = chk; $("#f-sem").onchange = chk; chk();
+  $("#f-code").oninput = chk;
+  const codeInput=$('#f-code');
+  const autofill=bindModuleAutofill({codeInput,titleInput:$('#f-title'),unitsInput:$('#f-units'),status:$('#f-module-lookup'),existing:!!m,
+    getYear:()=>moduleLookupYear(ST.matricYear,$('#f-sem').value),getLocal:code=>courseInfo(code,ST,$('#f-sem').value) || PREREQ[code],
+    onUpdate:creditPreview,isActive:()=>$('#modal').classList.contains('open')&&$('#f-code')===codeInput});
+  $("#f-sem").onchange=()=>{chk();autofill.lookup();};chk();
 }
 function delModule(id) {
   const m = byId(id);
@@ -117933,7 +118023,7 @@ function matricYearOptions(value) {
 }
 function renderSetup(v) {
   const star='<span class="required-mark" aria-hidden="true">*</span>';
-  v.innerHTML=`<h2>Make this planner yours</h2><p class="muted">Your plan stays in this browser. <span class="required-mark">*</span> Required field. Module sections are optional; add courses now or later.</p>${loadError?`<div class="card note">Saved data could not be loaded: ${esc(loadError)}. The saved copy has not been overwritten. Import a backup or start a new plan.</div>`:''}<div class="card form"><h3>1 · Your degree</h3><label><span>Matriculation year ${star}</span><select id="setup-year" required>${matricYearOptions(ST.matricYear)}</select></label><p id="setup-cohort-note" class="small muted"></p>${degreeChooser('setup')}<label>Import custom degree JSON (optional)<input id="setup-config" type="file" accept=".json,application/json"></label><p id="setup-custom" class="small muted">For a unique curriculum, import your degree rules or choose a blank custom degree.</p><div id="setup-combination-host"></div></div><div class="card form"><h3>Where are you in your studies?</h3><p class="small muted">Choose your current academic year and semester. Completed courses go in earlier semesters; current and future courses go in your plan.</p><div class="two"><label><span>Current academic year ${star}</span><select id="setup-current-year" required><option value="">Choose academic year…</option></select></label><label><span>Current semester ${star}</span><select id="setup-current-term" required><option value="">Choose semester…</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Summer / special term</option></select></label></div><p id="setup-period-note" class="small muted" aria-live="polite">Choose your current year and semester to organise module entry.</p></div><section><h2>2 · Completed modules and grades</h2><p class="muted small">Add each completed course to its semester. Leave a semester empty if you have no courses to record. Fields marked * are required for each row you add.</p><div id="setup-completed-semesters" class="setup-semesters"></div></section><section><h2>3 · Current and future modules</h2><p class="muted small">Add courses you are taking now or intend to take later. These start as planned courses, without final grades.</p><div id="setup-planned-semesters" class="setup-semesters"></div></section><div class="card"><p id="setup-error" class="bad" role="alert"></p><button class="btn primary" id="setup-start">Create my plan</button></div><div class="card"><h3>Already have a plan?</h3><label class="btn">Import plan JSON<input id="setup-import" type="file" accept=".json,application/json" hidden></label></div>`;
+  v.innerHTML=`<h2>Make this planner yours</h2><p class="muted">Your plan stays in this browser. <span class="required-mark">*</span> Required field. Module sections are optional; add courses now or later.</p><p class="small muted">Module titles and units use bundled data or NUSMods when online. Manual entry works offline. Review the units and requirement category.</p>${loadError?`<div class="card note">Saved data could not be loaded: ${esc(loadError)}. The saved copy has not been overwritten. Import a backup or start a new plan.</div>`:''}<div class="card form"><h3>1 · Your degree</h3><label><span>Matriculation year ${star}</span><select id="setup-year" required>${matricYearOptions(ST.matricYear)}</select></label><p id="setup-cohort-note" class="small muted"></p>${degreeChooser('setup')}<label>Import custom degree JSON (optional)<input id="setup-config" type="file" accept=".json,application/json"></label><p id="setup-custom" class="small muted">For a unique curriculum, import your degree rules or choose a blank custom degree.</p><div id="setup-combination-host"></div></div><div class="card form"><h3>Where are you in your studies?</h3><p class="small muted">Choose your current academic year and semester. Completed courses go in earlier semesters; current and future courses go in your plan.</p><div class="two"><label><span>Current academic year ${star}</span><select id="setup-current-year" required><option value="">Choose academic year…</option></select></label><label><span>Current semester ${star}</span><select id="setup-current-term" required><option value="">Choose semester…</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Summer / special term</option></select></label></div><p id="setup-period-note" class="small muted" aria-live="polite">Choose your current year and semester to organise module entry.</p></div><section><h2>2 · Completed modules and grades</h2><p class="muted small">Add each completed course to its semester. Leave a semester empty if you have no courses to record. Fields marked * are required for each row you add.</p><div id="setup-completed-semesters" class="setup-semesters"></div></section><section><h2>3 · Current and future modules</h2><p class="muted small">Add courses you are taking now or intend to take later. These start as planned courses, without final grades.</p><div id="setup-planned-semesters" class="setup-semesters"></div></section><div class="card"><p id="setup-error" class="bad" role="alert"></p><button class="btn primary" id="setup-start">Create my plan</button></div><div class="card"><h3>Already have a plan?</h3><label class="btn">Import plan JSON<input id="setup-import" type="file" accept=".json,application/json" hidden></label></div>`;
   for(const name of ['faculty','degree']){const field=$('#setup-'+name);field.required=true;const caption=document.createElement('span');caption.append(field.previousSibling);caption.insertAdjacentHTML('beforeend',' '+star);field.before(caption);}
   let custom=ST.customDegree,rows=[],serial=0,currentYear='',term='';
   $('#setup-combination-host').innerHTML=combinationEditorHTML('setup');
@@ -117947,12 +118037,19 @@ function renderSetup(v) {
   const meta=(code,sem)=>{const year=+$('#setup-year').value,years=Object.keys(CONFIG.courseCatalogue || {}).map(Number).filter(y=>y<=year+(+(sem.match(/^Y(\d+)/)?.[1]) || 1)-1).sort((a,b)=>b-a);for(const y of years)if(CONFIG.courseCatalogue[y][code])return CONFIG.courseCatalogue[y][code];return degree()?.prereq?.[code];};
   const draw=()=>{
     const all=periods(),id=currentId(),boundary=all.findIndex(s=>s.id===id),cats=degree()?.categories || {UE:'Unrestricted elective'};
-    const card=(s,done)=>{const items=rows.filter(r=>r.sem===s.id);return `<details class="card setup-semester" ${items.length||s.id===id||done&&all[boundary-1]?.id===s.id?'open':''}><summary><b>${esc(s.label)}</b><span class="muted small">${esc(s.ay)} · ${items.length} course${items.length===1?'':'s'}${s.id===id?' · current':''}</span></summary><div class="setup-course-list">${items.map(r=>`<div class="setup-course" data-setup-row="${r.id}"><div class="row between gap"><b>${done?'Completed':'Planned'} course</b><button type="button" class="btn sm danger" data-setup-remove="${r.id}">Remove row</button></div><div class="form"><div class="two"><label><span>Module code ${star}</span><input data-field="code" value="${esc(r.code)}" placeholder="e.g. CS1101S" required autocapitalize="characters"></label><label><span>Units ${star}</span><input data-field="units" type="number" min="0" max="10000" step="0.5" value="${esc(r.units)}" required></label></div><label>Module title (optional)<input data-field="title" value="${esc(r.title)}"></label><div class="two"><label><span>Counts towards ${star}</span><select data-field="cat" required><option value="">Choose category…</option>${Object.entries(cats).map(([k,n])=>`<option value="${esc(k)}" ${r.cat===k?'selected':''}>${esc(n)} (${esc(k)})</option>`).join('')}</select></label>${done?`<label><span>Final grade ${star}</span><select data-field="grade" required><option value="">Choose grade…</option>${[...LETTERS,'S','U','CS','CU'].map(g=>`<option ${r.grade===g?'selected':''}>${g}</option>`).join('')}</select></label>`:''}</div></div></div>`).join('')}</div><button type="button" class="btn sm" data-setup-add="${s.id}">+ Add ${done?'completed':'planned'} module</button></details>`;};
+    const card=(s,done)=>{const items=rows.filter(r=>r.sem===s.id);return `<details class="card setup-semester" ${items.length||s.id===id||done&&all[boundary-1]?.id===s.id?'open':''}><summary><b>${esc(s.label)}</b><span class="muted small">${esc(s.ay)} · ${items.length} course${items.length===1?'':'s'}${s.id===id?' · current':''}</span></summary><div class="setup-course-list">${items.map(r=>`<div class="setup-course" data-setup-row="${r.id}"><div class="row between gap"><b>${done?'Completed':'Planned'} course</b><button type="button" class="btn sm danger" data-setup-remove="${r.id}">Remove row</button></div><div class="form"><div class="two"><label><span>Module code ${star}</span><input data-field="code" value="${esc(r.code)}" placeholder="e.g. CS1101S" required autocapitalize="characters"></label><label><span>Units ${star}</span><input data-field="units" type="number" min="0" max="10000" step="0.5" value="${esc(r.units)}" required></label></div><label>Module title (optional)<input data-field="title" value="${esc(r.title)}"></label><p class="small muted" data-module-lookup role="status" aria-live="polite">${esc(r.lookupNote || '')}</p><div class="two"><label><span>Counts towards ${star}</span><select data-field="cat" required><option value="">Choose category…</option>${Object.entries(cats).map(([k,n])=>`<option value="${esc(k)}" ${r.cat===k?'selected':''}>${esc(n)} (${esc(k)})</option>`).join('')}</select></label>${done?`<label><span>Final grade ${star}</span><select data-field="grade" required><option value="">Choose grade…</option>${[...LETTERS,'S','U','CS','CU'].map(g=>`<option ${r.grade===g?'selected':''}>${g}</option>`).join('')}</select></label>`:''}</div></div></div>`).join('')}</div><button type="button" class="btn sm" data-setup-add="${s.id}">+ Add ${done?'completed':'planned'} module</button></details>`;};
     $('#setup-completed-semesters').innerHTML=boundary<0?'<div class="card muted">Select your current academic year and semester above.</div>':boundary===0?'<div class="card muted">You are in your first semester. You can record earlier credit or exemptions in Planner after setup.</div>':all.slice(0,boundary).map(s=>card(s,true)).join('');
     $('#setup-planned-semesters').innerHTML=boundary<0?'<div class="card muted">Select your current academic year and semester above.</div>':all.slice(boundary).map(s=>card(s,false)).join('');
     v.querySelectorAll('[data-setup-add]').forEach(el=>el.onclick=()=>{capture();rows.push({id:++serial,sem:el.dataset.setupAdd,code:'',title:'',units:'4',grade:'',cat:''});draw();v.querySelector(`[data-setup-row="${serial}"] input`).focus();});
     v.querySelectorAll('[data-setup-remove]').forEach(el=>el.onclick=()=>{capture();rows=rows.filter(r=>r.id!==+el.dataset.setupRemove);draw();});
-    v.querySelectorAll('[data-field="code"]').forEach(el=>el.onchange=()=>{capture();const row=rows.find(r=>r.id===+el.closest('[data-setup-row]').dataset.setupRow),code=el.value.trim().toUpperCase(),info=meta(code,row.sem);row.code=code;if(info){if(!row.title)row.title=info.t;row.units=String(info.u);}if(!row.cat){const d=degree(),r=d?.requiredCourses?.find(r=>r.codes.includes(code));if(r&&cats[r.category])row.cat=r.category;}draw();});
+    v.querySelectorAll('[data-setup-row]').forEach(element=>{
+      const row=rows.find(r=>r.id===+element.dataset.setupRow),field=name=>element.querySelector('[data-field="'+name+'"]'),yearPicker=$('#setup-year');
+      row.metaState ??= {};
+      field('code').addEventListener('change',()=>{capture();if(!row.cat){const required=degree()?.requiredCourses?.find(r=>r.codes.includes(moduleLookupCode(field('code').value)));if(required&&cats[required.category]){row.cat=required.category;field('cat').value=row.cat;}}});
+      bindModuleAutofill({codeInput:field('code'),titleInput:field('title'),unitsInput:field('units'),status:element.querySelector('[data-module-lookup]'),state:row.metaState,
+        getYear:()=>moduleLookupYear(yearPicker.value,row.sem),getLocal:code=>meta(code,row.sem),isActive:()=>$('#setup-year')===yearPicker,
+        onUpdate:()=>{for(const name of ['code','title','units'])row[name]=field(name).value;},onStatus:message=>{row.lookupNote=message;}});
+    });
   };
   const refreshYears=()=>{const year=+$('#setup-year').value,years=studyYears();if(+currentYear>years)currentYear='';$('#setup-current-year').innerHTML='<option value="">Choose academic year…</option>'+Array.from({length:years},(_,i)=>`<option value="${i+1}" ${String(i+1)===currentYear?'selected':''}>Year ${i+1} · AY${year+i}/${String(year+i+1).slice(2)}</option>`).join('');$('#setup-cohort-note').textContent=year===2023?'AY2023/24 presets are available. Read the cohort-specific curriculum notes for open choices, individual approvals and later amendments.':'';};
   const refresh=()=>{capture();refreshYears();const id=currentId();$('#setup-period-note').textContent=id?`${$('#setup-current-year').selectedOptions[0].textContent} · ${$('#setup-current-term').selectedOptions[0].textContent}. Earlier semesters are completed-course entry; this semester onward is your plan.`:'Choose your current year and semester to organise module entry.';draw();};

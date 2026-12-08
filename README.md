@@ -31,7 +31,7 @@ Start with [the usage walkthrough](#using-the-planner-step-by-step). For host cr
    ```
 
 2. Double-click **index.html**. Chrome, Safari and Firefox all work with the app's standard browser features. Use a recent version. Safari was checked manually; see [validation details](docs/validation.md) for the exact scope tested.
-3. Complete the setup screen. Everything except live timetable data works offline, including setup and JSON imports. Keep the HTML in a stable location and export backups.
+3. Complete the setup screen. Setup, manual entry and JSON imports work offline. Live timetable data and optional NUSMods module autofill need internet. Keep the HTML in a stable location and export backups.
 
 Only `index.html` is needed to run the app: CSS, JavaScript and built-in presets are embedded. There are no remote fonts, libraries, analytics or login services. The JSON files in `config/` are editable copies, not files the app fetches on startup.
 
@@ -91,7 +91,7 @@ Before entering modules, select your **current academic year** and **current sem
 - **Completed modules and grades:** expand an earlier semester card and click **Add completed module**. Enter the code, units, requirement category and final grade separately. Use `S` / `U` for an S/U result or `CS` / `CU` for credit-only courses. The title is optional.
 - **Current and future modules:** expand the appropriate semester card, starting with the current one, and click **Add planned module**. Enter code, units and category. Final grades are left blank; enter predictions or actual results later in GPA Dashboard.
 - A red **asterisk (*)** identifies required fields. The module sections are optional, but every row you add must be filled in or removed. Duplicate codes and invalid entries are rejected before anything is saved.
-- Known course codes can fill in a title, units and a suggested category when a rule exists. Review these details; an unknown code can still be entered manually. Categories come from the selected degree.
+- Enter a full module code and pause briefly or press Tab. Titles and units use bundled metadata first, then an optional NUSMods lookup for courses outside that catalogue. Manual values are preserved. Categories come from the selected degree and still need your review. See [module autofill](#module-titles-and-units-from-nusmods).
 - Changing the current semester reorganises draft rows between completed and planned sections. Earlier rows then need final grades. Changing the degree keeps draft entries; review their categories against the new degree before creating your plan.
 - Click **Create my plan** to save. Draft entries are not saved until then. Existing plan JSON can instead be restored with **Import plan JSON** at the bottom.
 
@@ -100,6 +100,18 @@ No comma-separated course text is needed in setup. To enter a large plan by file
 ## Entering and changing modules
 
 Use **Planner → + add** in the desired semester, or **GPA Dashboard → + Add module** in the current semester. Enter the code, title, units, semester and requirement category. Click a planner module to edit or move it. Duplicate codes are rejected; the app models one attempt per code. For retakes, keep the official GPA history separately rather than assuming this planner models every retake policy.
+
+### Module titles and units from NUSMods
+
+In setup's completed/current/future course rows and the module editor, enter a complete code (for example, `IS1128`), then pause briefly or press Tab. The planner fills the title and NUS units from bundled metadata when available. Otherwise it requests **that module only** from the [NUSMods API](https://api.nusmods.com/v2/); it does not download a full module catalogue. This supports non-core modules wherever NUSMods has a record.
+
+- The lookup uses the academic year of the course's semester, derived from your matriculation year. If that record is missing or in the future, it checks recent preceding years. The message identifies the source year and any dated fallback; this is not confirmation of future offerings or mapping approval.
+- Your own title and unit edits are kept, including manual exchange-credit equivalents. Existing saved courses are not batch-updated. Changing codes discards stale automatic values, and a late response cannot fill a removed row, a different code or another academic year. The lookup does not move keyboard focus.
+- NUSMods supplies metadata, not your degree allocation, S/U eligibility or approved credit transfer. Review the **Counts towards** category and units before saving.
+- If internet access fails, the code is unknown, or a course is absent from NUSMods, enter its title and units manually. Lookup failure never blocks setup or saving. Bundled metadata remains available offline.
+- Only the entered module code and academic year are sent in the lookup URL; your grades and plan are not uploaded. A small, bounded in-memory metadata cache is used while the page is open (up to 100 short records, refreshed after five minutes). No extra localStorage catalogue or full module/timetable response is saved by autofill. Only the normal title/units for courses you save become part of your plan and JSON backup.
+
+### Results, GPA and semester progression
 
 For a completed module, choose its actual grade and tick **Final result (completed)** in its editor. Tick **S/U exercised** only for eligible graded modules. Alternatively, in the GPA tab, turn on **Grades are out**, enter actual grades and finalise each result. Predicted grades remain separate from actual results. Change the current semester in Settings to show that semester on the dashboard.
 
@@ -335,7 +347,7 @@ After changing these sources, run `npm run sync-config` to update the clearly ma
 
 ## Timetable and NUSMods
 
-The Timetable tab needs internet and uses the public [NUSMods API](https://api.nusmods.com/v2/). It requests module data at `https://api.nusmods.com/v2/<AY>/modules/<CODE>.json`. Other tabs make no network requests. External source links open only when you click them.
+The Timetable tab needs internet and uses the public [NUSMods API](https://api.nusmods.com/v2/). It requests module data at `https://api.nusmods.com/v2/<AY>/modules/<CODE>.json`. Setup and module editors can also use the optional [module metadata lookup](#module-titles-and-units-from-nusmods). Other planning functions work offline; external source links open only when you click them.
 
 Choose a semester, add module codes or use **This semester's planner courses**, then click a lesson to choose another class. Lesson and exam clashes are highlighted. Hidden courses remain saved. Timetable choices do not add modules to your degree plan.
 

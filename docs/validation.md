@@ -24,6 +24,12 @@ Safari's direct-file check used fictional modules and a separate test storage ke
 
 The actual-result selector now displays retained S/U grades, and every dashboard grade mutation validates a cloned candidate before replacing the plan or saving. A failed attempt restores the checkbox and shows instructions; no original grade is inferred. Existing plan data is not migrated or rewritten by opening the updated HTML. Safari also exercised the fictional S flow end to end: un-finalise, see S retained, reject unsafe unticking, explicitly select B, untick S/U, finalise and observe GPA 3.50. That browser check used a separate demo storage key and left existing tabs unchanged.
 
+## On-demand module metadata (8 December 2026)
+
+`tests/module-autofill.cjs` covers non-core metadata in setup and the module editor, normal saved fields without API payloads, no additional localStorage cache, preserved manual titles/units and exchange equivalents, stale code/AY replies, removed rows/closed modals, focus retention, debouncing, lowercase codes, bounded historical/future fallback, request deduplication, unknown/malformed/error responses, timeouts and the 100-record memory limit. Both public and personal builds use the same source helper. Failure still permits manual setup and saving; metadata does not supply degree categories or approve mappings.
+
+A direct NUSMods request for AY2025/26 IS1128 returned `IT, Management and Organisation`, 4 units, with wildcard CORS support. This verifies the particular record used in the reported example, not universal availability for every code/year. Safari then opened a separate direct-file setup preview for a 2024 entrant in Year 2 Semester 1: entering IS1128 filled the title and 4 units and displayed NUSMods AY2025/26 as the source. The preview used a separate key and did not save or edit any personal browser plan. The app stores only selected short metadata records in memory; the returned timetable/description payload is discarded by autofill.
+
 ## Automated checks
 
 Run `npm ci && npm test` with Node 20.19+ (or current LTS). These are optional development dependencies; they are not loaded by `index.html`.
@@ -103,7 +109,7 @@ Earlier Safari checks also exercised module addition, predicted grading and exam
 
 ## Coverage limits
 
-At initial publication, headless Chrome could not launch within the execution sandbox and manual Safari checks used a local preview server. Later checks opened the HTML directly in Safari via `file://`, as described above. The app requires no server: CSS, scripts and presets are inline, with networking confined to Timetable unless an external source/help link is clicked. Actual Safari storage persistence across restarts and full Chrome/Firefox browser flows remain unverified. No claim of a completed headless-browser run is made.
+At initial publication, headless Chrome could not launch within the execution sandbox and manual Safari checks used a local preview server. Later checks opened the HTML directly in Safari via `file://`, as described above. The app requires no server: CSS, scripts and presets are inline, with networking limited to Timetable and optional module autofill unless an external source/help link is clicked. Actual Safari storage persistence across restarts and full Chrome/Firefox browser flows remain unverified. No claim of a completed headless-browser run is made.
 
 The automated suite observes runtime errors. Safari's developer console was not independently audited.
 
