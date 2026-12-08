@@ -10,7 +10,9 @@
   "suCarryCap": 12,
   "targetGpa": 4,
   "remainingGradedUnits": 80,
-  "exchangeSems": [],
+  "exchangeSems": [
+    "Y3S2"
+  ],
   "internships": [],
   "mods": [
     {
@@ -75,6 +77,29 @@
       "hostCourse": "",
       "note": "Fictional demo data; replace with your own module.",
       "split": null
+    },
+    {
+      "id": "demo-exchange",
+      "code": "DEMO3000",
+      "title": "Fictional exchange mapping",
+      "units": 5,
+      "sem": "Y3S2",
+      "cat": "UE",
+      "grading": "EXCH",
+      "suable": false,
+      "grade": "",
+      "pred": "",
+      "su": false,
+      "final": false,
+      "spec": false,
+      "minor": "",
+      "minorSlot": "",
+      "exch": true,
+      "hostCourse": "HOST3000: Fictional host course",
+      "note": "Demo only: replace with your faculty-approved NUS credit amount. Host credits are recorded separately.",
+      "split": null,
+      "hostCredits": 7.5,
+      "hostCreditSystem": "ECTS"
     }
   ],
   "tt": {},
