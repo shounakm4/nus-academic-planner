@@ -6,7 +6,7 @@ const facultyPresets=Object.fromEntries(fs.readdirSync(path.join(root,'config/fa
 const courseBundles=fs.readdirSync(path.join(root,'config/course-research')).filter(n=>n.endsWith('.json')).sort().flatMap(n=>read('config/course-research/'+n));
 const courseCatalogue=fs.existsSync(path.join(root,'config/course-catalogue.json'))?read('config/course-catalogue.json'):{};
 const additionalProgrammes=read('config/additional-programmes.json');
-const config={additionalProgrammes,courseBundles,courseCatalogue,presets:{'bais-ay2526':read('config/legacy/bais-ay2526.json'),template:read('config/template.json')},...catalogue,facultyPresets};
+const config={studyGuidance:read('config/study-guidance.json'),additionalProgrammes,courseBundles,courseCatalogue,presets:{'bais-ay2526':read('config/legacy/bais-ay2526.json'),template:read('config/template.json')},...catalogue,facultyPresets};
 const file=path.join(root,'index.html'),html=fs.readFileSync(file,'utf8');
 const start=html.indexOf('const CONFIG = '),end=html.indexOf('/* ===== END DEGREE CONFIGURATION ===== */');
 if(start<0||end<start)throw new Error('Missing CONFIG markers');

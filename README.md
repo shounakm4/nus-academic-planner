@@ -105,11 +105,11 @@ Both tools appear after the degree/current-semester selectors during setup, and 
 
 1. Choose your matriculation year, primary degree and any additional programmes, then your current semester. In Settings, save your combination before using the batch tools.
 2. Click **Load required modules**. Fixed compulsory courses are preselected. Select the appropriate alternatives in each “choose” group. Existing courses are marked and reused.
-3. Click **Review selected modules**. Assign a semester to each row, or tick a group of rows and use **Assign selected to semester → Apply semester**. Use Select none / individual checkboxes to work on a subset; use **Select all new** before adding the whole batch.
+3. Click **Review selected modules**. Review the sourced, editable semester defaults and fill any blanks, or tick a group of rows and use **Assign selected to semester → Apply semester**. Use Select none / individual checkboxes to work on a subset; use **Select all new** before adding the whole batch.
 4. Check title, NUS units and requirement category. Bundled metadata works offline; **Fill missing details · NUSMods** optionally fetches missing titles/units online with at most three simultaneous course lookups. Supplied spreadsheet values are kept.
 5. Leave current/future courses **Planned**. For completed history, choose **Completed** and enter an actual grade. Forecasts belong in **Predicted**, not Actual. Click **Add selected modules**. During setup, click **Create my plan** afterwards to save the draft.
 
-This loads coded requirements from the selected presets, including selected second programmes where coded lists exist. It does not generate a recommended semester schedule, invent elective courses/grades, or resolve approved exemptions and sharing. Unresolved alternatives and open baskets remain outstanding in Requirements. Check coverage notes and official sources; a partial/baseline preset is not a complete degree audit.
+This loads coded requirements from the selected presets, including selected second programmes where coded lists exist. It supplies sourced, editable semester defaults where coverage exists; unknown timings stay blank. It does not invent elective courses/grades or resolve approved exemptions and sharing. Unresolved alternatives and open baskets remain outstanding in Requirements. Check coverage notes and official sources; a partial/baseline preset is not a complete degree audit.
 
 ### Paste a spreadsheet or import CSV / TSV
 
@@ -421,3 +421,18 @@ The [hosted planner](https://shounakm4.github.io/nus-academic-planner/) is alrea
 Unofficial and **not affiliated with NUS**. Always verify requirements against official NUS / faculty pages and EduRec. The prerequisite database and degree/minor presets may be outdated or incomplete. This tool cannot confirm graduation eligibility, course access or mapping approval.
 
 [MIT license](LICENSE).
+
+### Editable semesters and core/GE overlaps
+
+1. Choose your matriculation cohort, faculty, degree and current semester, then click **Load required modules** (also available in Planner and Settings).
+2. Fixed compulsory courses are ticked; select alternatives yourself. Click **Review selected modules**.
+3. Courses are ordered by their suggested semester. Each row shows its requirement role, editable category and semester, plus the timing source. **Official sample** means a sample for the listed cohort; **Official year guidance** gives a year window, with an editable semester suggestion. **Different-cohort official sample** is a clearly labelled reference, not a verified schedule for your cohort.
+4. Fill blank semesters, review units and change any defaults to suit your plan. Use the batch semester selector for several rows. If a suggestion is before your current semester, enter your actual semester/result or choose a remaining semester; the app never invents completed grades. Add selected modules, then **Create my plan** during setup.
+
+Timing coverage is deliberately explicit: BAIS/BZA use the official 2026 A-level sample, with a labelled reference for 2025; BES has separate 2023 and 2024–2026 samples; Electrical Engineering has the 2024 non-poly sample; Computing 2023/2024 has first-year guidance; FASS/CHS common courses have a first-year pre-allocation example. Other course/cohort timings remain blank. Future cohorts do not automatically inherit a verified schedule. Samples are not guaranteed course offerings or personalised allocations. Poly exemptions, residential programmes, placements and year-long projects need individual review. See [research notes and sources](docs/study-guidance.md).
+
+**Example: BAIS CS1010A** is prescribed by the programme and fulfils **GE Digital Literacy**. Loading it creates one course, allocated to `GE-DL`; it also satisfies the compulsory-course checklist. BT1101 similarly maps to `GE-DA`. The overall total increases by 4 units, not 8. A prescribed programme course is not necessarily allocated to the programme-core unit subtotal. The category remains editable.
+
+Requirements now has a **Required courses that also cover GE** table showing planned/completed/failed status and unit allocation. This is an additional fulfilment check, not another unit total. Existing records are never recategorised or rescheduled automatically: an allocation warning suggests an edit if appropriate. Approved overlaps are scoped to the built-in degree and prescribed courses; an unlisted course is not assumed to satisfy a GE pillar.
+
+For a unique combination, choose the additional degrees/majors/minors in Settings, review each programme's rules, and keep one record per course. Shared courses appear on relevant checklists but count once overall. A second programme does not automatically borrow the primary degree's semester schedule. Custom JSON remains available for approved exceptions; automatic built-in overlap mappings are disabled for custom curricula. Verify sharing limits, waivers and actual pre-allocation with your faculty and EduRec.

@@ -27,7 +27,7 @@ function renderSetup(v) {
     v.querySelectorAll('[data-setup-row]').forEach(element=>{
       const row=rows.find(r=>r.id===+element.dataset.setupRow),field=name=>element.querySelector('[data-field="'+name+'"]'),yearPicker=$('#setup-year');
       row.metaState ??= {};
-      field('code').addEventListener('change',()=>{capture();if(!row.cat){const required=degree()?.requiredCourses?.find(r=>r.codes.includes(moduleLookupCode(field('code').value)));if(required&&cats[required.category]){row.cat=required.category;field('cat').value=row.cat;}}});
+      field('code').addEventListener('change',()=>{capture();if(!row.cat){const required=degree()?.requiredCourses?.find(r=>r.codes.includes(moduleLookupCode(field('code').value)));const role=requiredRole(context(),moduleLookupCode(field('code').value),required);if(required&&cats[role.cat]){row.cat=role.cat;field('cat').value=row.cat;}}});
       bindModuleAutofill({codeInput:field('code'),titleInput:field('title'),unitsInput:field('units'),status:element.querySelector('[data-module-lookup]'),state:row.metaState,
         getYear:()=>moduleLookupYear(yearPicker.value,row.sem),getLocal:code=>meta(code,row.sem),isActive:()=>$('#setup-year')===yearPicker,
         onUpdate:()=>{for(const name of ['code','title','units'])row[name]=field(name).value;},onStatus:message=>{row.lookupNote=message;}});
