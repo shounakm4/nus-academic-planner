@@ -4,7 +4,7 @@
   "version": "1.1.0",
   "description": "Offline browser academic planner with configurable degree presets",
   "scripts": {
-    "test": "node tests/check.cjs && node tests/faculties.cjs && node tests/courses.cjs && node tests/combinations.cjs && node tests/planning-views.cjs && node tests/experience-views.cjs && node tests/setup.cjs && node tests/cohort2023.cjs && node tests/semester-rollover.cjs && node tests/su-allowance.cjs && node tests/exchange-credits.cjs && node tests/edge-cases.cjs && node tests/su-flow.cjs && node tests/module-autofill.cjs && node tests/bulk-entry.cjs && node tests/bulk-metadata.cjs && node tests/study-guidance.cjs && node tests/minor-baskets.cjs",
+    "test": "node tests/check.cjs && node tests/faculties.cjs && node tests/courses.cjs && node tests/combinations.cjs && node tests/planning-views.cjs && node tests/experience-views.cjs && node tests/setup.cjs && node tests/cohort2023.cjs && node tests/semester-rollover.cjs && node tests/su-allowance.cjs && node tests/exchange-credits.cjs && node tests/edge-cases.cjs && node tests/su-flow.cjs && node tests/module-autofill.cjs && node tests/bulk-entry.cjs && node tests/bulk-metadata.cjs && node tests/study-guidance.cjs && node tests/minor-baskets.cjs && node tests/minor-catalogue.cjs",
     "sync-config": "node scripts/embed-config.cjs"
   },
   "devDependencies": {
