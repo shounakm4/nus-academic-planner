@@ -1,9 +1,43 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NUS Academic Planner</title>
+<script>
+/* ===== APPEARANCE ===== */
+// keep appearance separate from academic data and apply it before the first paint
+window.PlannerTheme = (() => {
+  const key = 'nus-acad-planner-v1:theme';
+  const valid = value => ['system', 'light', 'dark'].includes(value);
+  let choice = 'system';
+  try { const saved = localStorage.getItem(key); if (valid(saved)) choice = saved; } catch (_) {}
+  const apply = () => {
+    if (choice === 'system') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', choice);
+  };
+  apply();
+  return {
+    current: () => choice,
+    bind(select, status) {
+      select.value = choice;
+      select.onchange = () => {
+        if (!valid(select.value)) return;
+        choice = select.value;
+        apply();
+        try {
+          localStorage.setItem(key, choice);
+          status.textContent = 'Appearance saved for this browser.';
+        } catch (_) {
+          status.textContent = 'Appearance applied for this visit. Browser storage is unavailable, so it cannot be remembered.';
+        }
+      };
+    }
+  };
+})();
+/* ===== END APPEARANCE ===== */
+</script>
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e6e8ef;--acc:#4f46e5;--acc2:#eef0ff;--good:#059669;--goodb:#e7f8f1;--bad:#dc2626;--badb:#fdecec;--warn:#b45309;--warnb:#fff6e5;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06)}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#9aa1ad;--line:#272b35;--acc:#8b85ff;--acc2:#23233d;--good:#34d399;--goodb:#10291f;--bad:#f87171;--badb:#2f1717;--warn:#fbbf24;--warnb:#2c2412;--sh:none}}
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e6e8ef;--acc:#4f46e5;--acc2:#eef0ff;--good:#059669;--goodb:#e7f8f1;--bad:#dc2626;--badb:#fdecec;--warn:#b45309;--warnb:#fff6e5;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#9aa1ad;--line:#272b35;--acc:#8b85ff;--acc2:#23233d;--good:#34d399;--goodb:#10291f;--bad:#f87171;--badb:#2f1717;--warn:#fbbf24;--warnb:#2c2412;--sh:none}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1115;--card:#171a21;--ink:#e8eaf0;--mut:#9aa1ad;--line:#272b35;--acc:#8b85ff;--acc2:#23233d;--good:#34d399;--goodb:#10291f;--bad:#f87171;--badb:#2f1717;--warn:#fbbf24;--warnb:#2c2412;--sh:none}
 *{box-sizing:border-box}body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .hwrap{max-width:1280px;margin:auto;padding:14px 24px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -118685,6 +118719,8 @@ function switchDegree(c,id,year=ST.matricYear) {
 }
 function renderSettings(v) {
   v.innerHTML=`<h2>Settings & backup</h2><div class="grid2"><div class="card form"><h3>Degree & semesters</h3>${degreeChooser("s")}<label>Import custom degree JSON<input type="file" id="s-config" accept=".json,application/json"></label><label>Matriculation year<select id="s-year" required>${matricYearOptions(ST.matricYear)}</select></label><label>Current semester<select id="s-cur">${SEMS.map(s=>`<option value="${s.id}" ${s.id===ST.currentSem?'selected':''}>${s.label} · ${s.ay}</option>`).join('')}</select></label><div class="two"><label>Total S/U units<input id="s-tot" type="number" min="0" value="${ST.suTotal}"></label><label>Max after early-study window<input id="s-cap" type="number" min="0" value="${ST.suCarryCap}"></label></div><p class="small muted">Check your personal S/U entitlement and APC adjustments. Total units include the flexible allowance: normally 32 total = 20 expiring + 12 flexible, not 32 + 12. The flexible units can be used in any year. The early-study window is one year for 2023–2024 entrants and two years for 2025 onward. Exchange semesters are set in Exchange & Internships and excluded from Timetable.</p><div id="settings-error" role="alert" class="bad"></div></div><div class="card"><h3>Your data</h3><p>Data lives only in this browser's localStorage. Export regularly. Clearing browser data or moving this file may make saved data unavailable. Private browsing and browser settings may prevent persistence.</p><div class="row gap wrap"><button class="btn primary" id="b-bk">Export JSON</button><label class="btn">Import JSON<input id="b-rs" type="file" accept=".json,application/json" hidden></label><button id="b-config" class="btn">Export degree JSON</button><button class="btn danger" id="b-reset">Reset to empty plan</button></div><p class="muted small">Import validates the whole file before replacing anything. Backups include custom degree rules and timetable selections. Never commit your personal my-plan.json.</p></div></div><div class="card" id="s-sources"><h3>Requirement sources</h3><ul>${(DEGREE?.sources||[]).map(([a,b])=>`<li><a href="${esc(b)}" target="_blank" rel="noopener">${esc(a)}</a></li>`).join('')}</ul><p class="small muted">Unofficial; not affiliated with NUS. Presets and prerequisites may be outdated. Verify requirements against official NUS / faculty pages and EduRec.</p></div>`;
+  v.insertAdjacentHTML('afterbegin','<div class="card form"><h3>Appearance</h3><label for="s-theme">Colour mode</label><select id="s-theme"><option value="system">Use device setting</option><option value="light">Light</option><option value="dark">Dark</option></select><p id="theme-status" class="small muted" role="status">Applies to every tab. Saved separately from your academic plan in this browser.</p></div>');
+  window.PlannerTheme.bind($('#s-theme'),$('#theme-status'));
   $('#s-sources').insertAdjacentHTML('beforebegin','<div class="card" id="settings-bulk"><h3>Batch add modules</h3><p>Append courses from your degree requirements or a spreadsheet. Existing records are kept.</p>'+bulkActionsHTML()+'</div>');
   openSavedBulk($('#settings-bulk'));
   $('#s-sources').insertAdjacentHTML('beforebegin',combinationEditorHTML('s'));

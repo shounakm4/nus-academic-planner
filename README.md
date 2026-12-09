@@ -436,3 +436,7 @@ Timing coverage is deliberately explicit: BAIS/BZA use the official 2026 A-level
 Requirements now has a **Required courses that also cover GE** table showing planned/completed/failed status and unit allocation. This is an additional fulfilment check, not another unit total. Existing records are never recategorised or rescheduled automatically: an allocation warning suggests an edit if appropriate. Approved overlaps are scoped to the built-in degree and prescribed courses; an unlisted course is not assumed to satisfy a GE pillar.
 
 For a unique combination, choose the additional degrees/majors/minors in Settings, review each programme's rules, and keep one record per course. Shared courses appear on relevant checklists but count once overall. A second programme does not automatically borrow the primary degree's semester schedule. Custom JSON remains available for approved exceptions; automatic built-in overlap mappings are disabled for custom curricula. Verify sharing limits, waivers and actual pre-allocation with your faculty and EduRec.
+
+### Light and dark mode
+
+In **Settings & Backup → Appearance → Colour mode**, choose **Light**, **Dark**, or **Use device setting**. The choice applies immediately across all tabs and is remembered in this browser. Appearance is stored separately from your academic plan, so changing it does not change modules, grades or backups. If browser storage is unavailable, the theme still works for the current visit.

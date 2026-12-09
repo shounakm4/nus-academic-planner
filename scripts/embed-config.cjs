@@ -17,11 +17,11 @@ updated=updated.slice(0,uiStart)+fs.readFileSync(path.join(root,'src/combination
 const viewStart=updated.indexOf('/* ===== PLANNING VIEWS ===== */'),viewEnd=updated.indexOf('/* ===== END PLANNING VIEWS ===== */');
 if(viewStart<0 || viewEnd<viewStart)throw Error('Missing planning-view markers');
 updated=updated.slice(0,viewStart)+fs.readFileSync(path.join(root,'src/planning-views.js'),'utf8').trimEnd()+updated.slice(viewEnd+'/* ===== END PLANNING VIEWS ===== */'.length);
-for(const [label,source] of [['EXPERIENCE VIEWS','src/experience-views.js'],['EXPERIENCE STYLES','src/experience-views.css'],['SHARED CARD STYLES','src/cards.css'],['SETUP FLOW','src/setup.js'],['SETUP STYLES','src/setup.css'],['SEMESTER LIFECYCLE','src/semester-lifecycle.js'],['S/U ALLOWANCE','src/su-allowance.js'],['MODULE AUTOFILL','src/module-autofill.js'],['BULK ENTRY','src/bulk-entry.js'],['BULK ENTRY STYLES','src/bulk-entry.css']]){
+for(const [label,source] of [['APPEARANCE','src/theme.js'],['EXPERIENCE VIEWS','src/experience-views.js'],['EXPERIENCE STYLES','src/experience-views.css'],['SHARED CARD STYLES','src/cards.css'],['SETUP FLOW','src/setup.js'],['SETUP STYLES','src/setup.css'],['SEMESTER LIFECYCLE','src/semester-lifecycle.js'],['S/U ALLOWANCE','src/su-allowance.js'],['MODULE AUTOFILL','src/module-autofill.js'],['BULK ENTRY','src/bulk-entry.js'],['BULK ENTRY STYLES','src/bulk-entry.css']]){
  const startMarker='/* ===== '+label+' ===== */',endMarker='/* ===== END '+label+' ===== */',a=updated.indexOf(startMarker),b=updated.indexOf(endMarker);
  if(a<0||b<a)throw Error('Missing '+label+' markers');
  const content=fs.readFileSync(path.join(root,source),'utf8').trimEnd();
- updated=updated.slice(0,a)+(['EXPERIENCE VIEWS','SETUP FLOW','SEMESTER LIFECYCLE','S/U ALLOWANCE','MODULE AUTOFILL','BULK ENTRY'].includes(label)?content:startMarker+'\n'+content+'\n'+endMarker)+updated.slice(b+endMarker.length);
+ updated=updated.slice(0,a)+(['APPEARANCE','EXPERIENCE VIEWS','SETUP FLOW','SEMESTER LIFECYCLE','S/U ALLOWANCE','MODULE AUTOFILL','BULK ENTRY'].includes(label)?content:startMarker+'\n'+content+'\n'+endMarker)+updated.slice(b+endMarker.length);
 }
 fs.writeFileSync(file,updated);
 console.log(`Embedded ${catalogue.faculties.length} provider groups and ${catalogue.faculties.reduce((n,f)=>n+f.degrees.length,0)} degree/major options.`);
