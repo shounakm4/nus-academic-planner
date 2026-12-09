@@ -91,8 +91,8 @@ function suggestionSemester(code,hint,exchange=false) {
   const candidates=SEMS.filter(s=>s.type!==3&&semIdx(s.id)>=semIdx(ST.currentSem)&&(exchange||!ST.exchangeSems.includes(s.id)));
   return (candidates.find(s=>checkPrereq(ST,code,s.id).ok!==false)||candidates[0]||SEMS[SEMS.length-1]).id;
 }
-function reviewMinorSuggestions(key) {
-  const spec=minorCardSpecs().find(s=>s.key===key);if(!spec)return;
+function reviewMinorSuggestions(key,programmeSpec) {
+  const spec=programmeSpec || minorCardSpecs().find(s=>s.key===key);if(!spec)return;
   const used=new Set(spec.slots.filter(s=>s.module).map(s=>s.module.code));
   const rows=spec.slots.filter(s=>!s.module).map(slot=>{
     const hint=slot.sugg,kind=SEMS.find(s=>s.id===hint)?.type;
@@ -116,6 +116,7 @@ function reviewMinorSuggestions(key) {
       else{module=M({code:p.code,title,units:p.units,sem:p.sem,cat:'UE',exch:p.exchange,grading:p.exchange?'EXCH':'G'});next.mods.push(module);created.push(module.id);}
       if(spec.legacyId){module.minor=spec.legacyId;module.minorSlot=p.slot;}assigned.push(module.id);
     }
+    if(spec.part?.type==='major'){next.combination=clone(getCombination(next));next.combination.assignments[spec.part.key]=[...new Set([...(next.combination.assignments[spec.part.key] || []),...assigned])];}
     if(spec.catalogueId){next.combination=clone(getCombination(next));if(!next.combination.minors.includes(spec.catalogueId))next.combination.minors.push(spec.catalogueId);const partKey='minor-'+spec.catalogueId;next.combination.assignments[partKey]=[...new Set([...(next.combination.assignments[partKey] || []),...assigned])];}
     ST=validateState(next);save();render();flash(created.length+' course(s) added; existing courses retained');
   }catch(e){$('#minor-suggestion-error').textContent=e.message;return false;}}}]);
@@ -126,5 +127,14 @@ function reviewMinorSuggestions(key) {
     if(text)area.value+=(area.value.trim()?'\n':'')+text;
   };
   rows.forEach((r,i)=>{const update=()=>{const code=$(`[data-pick-code="${i}"]`).value,sem=$(`[data-pick-sem="${i}"]`).value,result=checkPrereq(ST,code,sem);$(`[data-pick-warning="${i}"]`).textContent=result.ok===true?'Prerequisite course conditions matched':result.issues.join(' · ') || 'Check prerequisites and offering';};$(`[data-pick-code="${i}"]`).onchange=()=>{const info=courseInfo($(`[data-pick-code="${i}"]`).value,ST,$(`[data-pick-sem="${i}"]`).value);if(info)$(`[data-pick-units="${i}"]`).value=info.u;update();};$(`[data-pick-sem="${i}"]`).onchange=update;update();});
+}
+function reviewSecondMajor(key) {
+  const part=additionalParts().find(p=>p.key===key&&p.type==='major');if(!part)return;
+  const used=new Set(),slots=[];
+  for(const r of part.required){
+    const matches=ST.mods.filter(m=>r.codes.includes(m.code)&&!(m.final&&['F','U','CU'].includes(m.grade))&&!used.has(m.id));
+    for(let i=0;i<(r.choose || 1);i++){const module=matches[i];if(module)used.add(module.id);slots.push({name:r.name,options:r.codes,module,units:r.units===null?null:r.units/(r.choose || 1),required:true,notes:r.notes || ''});}
+  }
+  reviewMinorSuggestions(key,{key,name:part.name,units:part.units,slots,part});
 }
 /* ===== END PLANNING VIEWS ===== */
