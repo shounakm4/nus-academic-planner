@@ -620,7 +620,7 @@
           ],
           "notes": [
             "Complete 8 units of eligible MA15 xx/MA20 xx/MA22 xx (exclude specified UROPS codes). Complete MA2104/MA2311 or eligible MA22 xx, plus the required three-course advanced MA32 xx/MA42 xx/approved cross-department basket.",
-            "Published programme range is 40–44 units; exact course credits, excluded research courses and minimum total require checking. The departmental page precludes primary Mathematics, DSA, DSAAI and a Mathematics minor.",
+            "Published programme range is 40\u201344 units; exact course credits, excluded research courses and minimum total require checking. The departmental page precludes primary Mathematics, DSA, DSAAI and a Mathematics minor.",
             "Only permitted common-course overlap applies; extra MA courses at the same/higher level are needed if the overlap ceiling is exceeded."
           ],
           "sources": [
@@ -784,7 +784,7 @@
             }
           ],
           "notes": [
-            "Published total ranges 40–42 units depending on course credits; Engineering-only alternatives and extra credit apply.",
+            "Published total ranges 40\u201342 units depending on course credits; Engineering-only alternatives and extra credit apply.",
             "Calculus: MA1312/MA1505/MA1521/MA2002, or both MA1511 AND MA1512. Complete ST2137 or an eligible ST32 xx/ST42 xx alternative; then the specified advanced elective basket.",
             "Advanced courses exclude UROPS and ST4288 under the detailed table. The extra-course footnote and overall minimum require manual confirmation. Cannot combine with Minor in Statistics."
           ],
@@ -1032,7 +1032,7 @@
           "notes": [
             "Complete 12 units of approved CS focus-area electives at level 3000 or above; NOC TR internship credits and CSxxxxDE courses are excluded.",
             "The EE2028 plus EE2026 alternative to CS2100 is a two-course route and must be checked manually. Approved programming exemptions require extra elective credit; do not count an exemption as a completed course.",
-            "At least 60% of coursework must come from SoC, at least 80% at levels 1000–4000. B+ requirements for admission/continuation and declaration deadlines apply."
+            "At least 60% of coursework must come from SoC, at least 80% at levels 1000\u20134000. B+ requirements for admission/continuation and declaration deadlines apply."
           ],
           "sources": [
             [
@@ -1710,7 +1710,7 @@
       "versions": [],
       "notes": [
         "Catalogue listing verified in December 2026. Check admission cohort, eligibility, declared programme and detailed curriculum with the host faculty.",
-        "Registrar also lists the NUS College–FASS China Studies route; its partner-university substitution treatment requires separate confirmation."
+        "Registrar also lists the NUS College\u2013FASS China Studies route; its partner-university substitution treatment requires separate confirmation."
       ],
       "primaryProgrammeIds": []
     },
@@ -2472,7 +2472,7 @@
           "units": 20,
           "required": [],
           "notes": [
-            "The published route is 20–23 units:8 units of eligible MA1 xxx/MA20 xx or CS1231/S, excluding MA1301/X; choose two distinct specified level 2000 groups, then an approved MA32 xx/ST3236/PC3274A advanced course.",
+            "The published route is 20\u201323 units:8 units of eligible MA1 xxx/MA20 xx or CS1231/S, excluding MA1301/X; choose two distinct specified level 2000 groups, then an approved MA32 xx/ST3236/PC3274A advanced course.",
             "Open baskets and group-level alternatives are manual here; a primary-major honours core is not substituted. Check exclusions and programme compatibility on the department page."
           ],
           "sources": [
@@ -2703,18 +2703,93 @@
       "minimumUnits": 20,
       "versions": [
         {
-          "fromYear": 2024,
+          "fromYear": 2023,
           "verifiedCohorts": [
+            2023,
             2024,
             2025,
             2026
           ],
           "units": 20,
-          "required": [],
+          "required": [
+            {
+              "id": "foundation",
+              "name": "Foundation basket \u2014 choose 2 distinct subjects",
+              "codes": [
+                "MNO1706X",
+                "PL3239",
+                "ACC1701X",
+                "ACC1701XA",
+                "ACC1701XB",
+                "EC2204",
+                "MKT1705X",
+                "BSP1702X",
+                "BSP1703",
+                "BSP1703X",
+                "EC1101E",
+                "DAO1704X"
+              ],
+              "choose": 2,
+              "units": 8,
+              "category": "UE",
+              "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+            },
+            {
+              "id": "level2000",
+              "name": "Level-2000 basket \u2014 choose 2",
+              "codes": [
+                "ACC2706",
+                "ACC2707",
+                "ACC2709",
+                "DAO2702X",
+                "FIN2704X",
+                "MNO2705",
+                "DAO2703",
+                "RE2702",
+                "RE2705"
+              ],
+              "choose": 2,
+              "units": 8,
+              "category": "UE",
+              "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+            },
+            {
+              "id": "level3000",
+              "name": "Level-3000 basket \u2014 choose 1",
+              "codes": [
+                "ACC3702",
+                "ACC3703",
+                "DBA3702",
+                "DBA3803",
+                "BSE3702",
+                "BSE3703",
+                "FIN3701",
+                "FIN3702",
+                "FIN3703",
+                "ETP3211",
+                "BSN3702",
+                "BSN3701",
+                "IS3251",
+                "MNO3701",
+                "MNO3702",
+                "MNO3703",
+                "MKT3701",
+                "MKT3702",
+                "DOS3701",
+                "DOS3703",
+                "DOS3704",
+                "RE3701"
+              ],
+              "choose": 1,
+              "units": 4,
+              "category": "UE",
+              "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+            }
+          ],
           "notes": [
-            "Choose 2 eligible foundation subjects (8 units), then 3 upper-level subjects (12 units):2 level 2000 plus 1 level 3000, max 2 in one area.",
-            "Foundation subjects are Organisational Behaviour, Accounting, Marketing, Business Law, Managerial Economics and Decision Analytics, with published non-BIZ substitutes. Equivalent variants count as one subject.",
-            "Programme is for non-BBA students and is restricted; admission, residency, overlap and current approved basket choices require checking."
+            "20 units: 2 foundation subjects (8 units), 2 Level-2000 courses and 1 Level-3000 course (12 units). No individual course is compulsory; choose from each basket.",
+            "Maximum 2 upper-level courses in one area. Equivalent variants/substitutes count as one subject; prerequisites may require extra courses.",
+            "Maximum 8 units may overlap another requirement; maximum 8 units through transfers, advanced placement or exemptions. Restricted to non-BBA students; check admission and residency rules."
           ],
           "sources": [
             [
@@ -2722,7 +2797,95 @@
               "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
             ]
           ],
-          "coverage": "partial"
+          "coverage": "basket-list",
+          "basketRules": {
+            "equivalentSubjects": [
+              [
+                "MNO1706X",
+                "PL3239"
+              ],
+              [
+                "ACC1701X",
+                "ACC1701XA",
+                "ACC1701XB",
+                "EC2204"
+              ],
+              [
+                "MKT1705X"
+              ],
+              [
+                "BSP1702X"
+              ],
+              [
+                "BSP1703",
+                "BSP1703X",
+                "EC1101E"
+              ],
+              [
+                "DAO1704X"
+              ],
+              [
+                "ETP3211",
+                "BSN3702"
+              ],
+              [
+                "BSN3701",
+                "IS3251"
+              ]
+            ],
+            "areas": {
+              "Accounting": [
+                "ACC2706",
+                "ACC2707",
+                "ACC2709",
+                "ACC3702",
+                "ACC3703"
+              ],
+              "Business Analytics": [
+                "DAO2702X",
+                "DBA3702",
+                "DBA3803"
+              ],
+              "Business Economics": [
+                "BSE3702",
+                "BSE3703"
+              ],
+              "Finance": [
+                "FIN2704X",
+                "FIN3701",
+                "FIN3702",
+                "FIN3703"
+              ],
+              "Innovation & Entrepreneurship": [
+                "ETP3211",
+                "BSN3702",
+                "BSN3701",
+                "IS3251"
+              ],
+              "Leadership & Human Capital Management": [
+                "MNO2705",
+                "MNO3701",
+                "MNO3702",
+                "MNO3703"
+              ],
+              "Marketing": [
+                "MKT3701",
+                "MKT3702"
+              ],
+              "Operations & Supply Chain Management": [
+                "DAO2703",
+                "DOS3701",
+                "DOS3703",
+                "DOS3704"
+              ],
+              "Real Estate": [
+                "RE2702",
+                "RE2705",
+                "RE3701"
+              ]
+            },
+            "maxPerArea": 2
+          }
         }
       ],
       "notes": [
@@ -3098,7 +3261,7 @@
             }
           ],
           "notes": [
-            "Applicable to admission cohorts 2021–2024. Complete 8 units of approved IS electives; discontinued ethics/programming variants may require approved alternatives. Programming waivers require additional elective credit. SoC/similar-programme preclusions apply."
+            "Applicable to admission cohorts 2021\u20132024. Complete 8 units of approved IS electives; discontinued ethics/programming variants may require approved alternatives. Programming waivers require additional elective credit. SoC/similar-programme preclusions apply."
           ],
           "sources": [
             [
@@ -3188,7 +3351,7 @@
   "suggestedRoutes": {
     "minor-statistics": [
       {
-        "name": "Calculus — suggested route",
+        "name": "Calculus \u2014 suggested route",
         "codes": [
           "MA1312",
           "MA1505",
@@ -3201,7 +3364,7 @@
         "source": "https://www.stat.nus.edu.sg/wp-content/uploads/sites/8/2026/07/STMIN-AY21-22-after_updated-July-2026.pdf"
       },
       {
-        "name": "Advanced Statistics — suggested route",
+        "name": "Advanced Statistics \u2014 suggested route",
         "codes": [
           "ST3131"
         ],

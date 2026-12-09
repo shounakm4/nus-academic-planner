@@ -440,3 +440,9 @@ For a unique combination, choose the additional degrees/majors/minors in Setting
 ### Light and dark mode
 
 In **Settings & Backup → Appearance → Colour mode**, choose **Light**, **Dark**, or **Use device setting**. The choice applies immediately across all tabs and is remembered in this browser. Appearance is stored separately from your academic plan, so changing it does not change modules, grades or backups. If browser storage is unavailable, the theme still works for the current visit.
+
+### Minor course baskets
+
+Search for a minor in **Minors**, then click **Show card**. Cards display bundled required modules, choice baskets and conditions. **Management (cohort 2023 onward)** includes the published foundation and upper-level baskets: choose two distinct foundation subjects, two Level-2000 courses and one Level-3000 course. Expand the area list to see options; at most two upper-level courses may be from one area. Equivalent subjects count once. **Add suggested courses** opens an editable five-course preview before saving, checks equivalent subjects and area limits, and reuses existing courses. Check prerequisites, admission, residency and overlap approval separately.
+
+Some catalogue minors still have only partial course research. Their available conditions and official links are shown; an absent basket list does not mean there are no requirements. Student adjustments override the bundled defaults. Management sources: [NUS Business School, cohort 2023 onward](https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/), checked 9 December 2026.

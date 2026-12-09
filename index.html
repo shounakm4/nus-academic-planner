@@ -3271,18 +3271,93 @@ const CONFIG = {
         "minimumUnits": 20,
         "versions": [
           {
-            "fromYear": 2024,
+            "fromYear": 2023,
             "verifiedCohorts": [
+              2023,
               2024,
               2025,
               2026
             ],
             "units": 20,
-            "required": [],
+            "required": [
+              {
+                "id": "foundation",
+                "name": "Foundation basket — choose 2 distinct subjects",
+                "codes": [
+                  "MNO1706X",
+                  "PL3239",
+                  "ACC1701X",
+                  "ACC1701XA",
+                  "ACC1701XB",
+                  "EC2204",
+                  "MKT1705X",
+                  "BSP1702X",
+                  "BSP1703",
+                  "BSP1703X",
+                  "EC1101E",
+                  "DAO1704X"
+                ],
+                "choose": 2,
+                "units": 8,
+                "category": "UE",
+                "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+              },
+              {
+                "id": "level2000",
+                "name": "Level-2000 basket — choose 2",
+                "codes": [
+                  "ACC2706",
+                  "ACC2707",
+                  "ACC2709",
+                  "DAO2702X",
+                  "FIN2704X",
+                  "MNO2705",
+                  "DAO2703",
+                  "RE2702",
+                  "RE2705"
+                ],
+                "choose": 2,
+                "units": 8,
+                "category": "UE",
+                "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+              },
+              {
+                "id": "level3000",
+                "name": "Level-3000 basket — choose 1",
+                "codes": [
+                  "ACC3702",
+                  "ACC3703",
+                  "DBA3702",
+                  "DBA3803",
+                  "BSE3702",
+                  "BSE3703",
+                  "FIN3701",
+                  "FIN3702",
+                  "FIN3703",
+                  "ETP3211",
+                  "BSN3702",
+                  "BSN3701",
+                  "IS3251",
+                  "MNO3701",
+                  "MNO3702",
+                  "MNO3703",
+                  "MKT3701",
+                  "MKT3702",
+                  "DOS3701",
+                  "DOS3703",
+                  "DOS3704",
+                  "RE3701"
+                ],
+                "choose": 1,
+                "units": 4,
+                "category": "UE",
+                "source": "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
+              }
+            ],
             "notes": [
-              "Choose 2 eligible foundation subjects (8 units), then 3 upper-level subjects (12 units):2 level 2000 plus 1 level 3000, max 2 in one area.",
-              "Foundation subjects are Organisational Behaviour, Accounting, Marketing, Business Law, Managerial Economics and Decision Analytics, with published non-BIZ substitutes. Equivalent variants count as one subject.",
-              "Programme is for non-BBA students and is restricted; admission, residency, overlap and current approved basket choices require checking."
+              "20 units: 2 foundation subjects (8 units), 2 Level-2000 courses and 1 Level-3000 course (12 units). No individual course is compulsory; choose from each basket.",
+              "Maximum 2 upper-level courses in one area. Equivalent variants/substitutes count as one subject; prerequisites may require extra courses.",
+              "Maximum 8 units may overlap another requirement; maximum 8 units through transfers, advanced placement or exemptions. Restricted to non-BBA students; check admission and residency rules."
             ],
             "sources": [
               [
@@ -3290,7 +3365,95 @@ const CONFIG = {
                 "https://bba.nus.edu.sg/second-major-minors-for-non-bba-students/"
               ]
             ],
-            "coverage": "partial"
+            "coverage": "basket-list",
+            "basketRules": {
+              "equivalentSubjects": [
+                [
+                  "MNO1706X",
+                  "PL3239"
+                ],
+                [
+                  "ACC1701X",
+                  "ACC1701XA",
+                  "ACC1701XB",
+                  "EC2204"
+                ],
+                [
+                  "MKT1705X"
+                ],
+                [
+                  "BSP1702X"
+                ],
+                [
+                  "BSP1703",
+                  "BSP1703X",
+                  "EC1101E"
+                ],
+                [
+                  "DAO1704X"
+                ],
+                [
+                  "ETP3211",
+                  "BSN3702"
+                ],
+                [
+                  "BSN3701",
+                  "IS3251"
+                ]
+              ],
+              "areas": {
+                "Accounting": [
+                  "ACC2706",
+                  "ACC2707",
+                  "ACC2709",
+                  "ACC3702",
+                  "ACC3703"
+                ],
+                "Business Analytics": [
+                  "DAO2702X",
+                  "DBA3702",
+                  "DBA3803"
+                ],
+                "Business Economics": [
+                  "BSE3702",
+                  "BSE3703"
+                ],
+                "Finance": [
+                  "FIN2704X",
+                  "FIN3701",
+                  "FIN3702",
+                  "FIN3703"
+                ],
+                "Innovation & Entrepreneurship": [
+                  "ETP3211",
+                  "BSN3702",
+                  "BSN3701",
+                  "IS3251"
+                ],
+                "Leadership & Human Capital Management": [
+                  "MNO2705",
+                  "MNO3701",
+                  "MNO3702",
+                  "MNO3703"
+                ],
+                "Marketing": [
+                  "MKT3701",
+                  "MKT3702"
+                ],
+                "Operations & Supply Chain Management": [
+                  "DAO2703",
+                  "DOS3701",
+                  "DOS3703",
+                  "DOS3704"
+                ],
+                "Real Estate": [
+                  "RE2702",
+                  "RE2705",
+                  "RE3701"
+                ]
+              },
+              "maxPerArea": 2
+            }
           }
         ],
         "notes": [
@@ -117298,11 +117461,11 @@ function additionalParts(st=ST) {
   for(const [kind,ids] of [['major',combo.secondMajors],['minor',combo.minors]])for(const id of ids) {
     const entry=additionalEntry(kind,id);if(!entry)continue;
     const version=[...(entry.versions || [])].filter(v=>v.fromYear<=st.matricYear).sort((a,b)=>b.fromYear-a.fromYear)[0];
-    parts.push({key:kind+'-'+id,id,type:kind,kind:kind==='major'?'Second major':'Minor',name:entry.name,units:version?.units ?? entry.minimumUnits ?? null,required:version?.required || [],notes:[...(CONFIG.additionalProgrammes?.notes || []),...(entry.type?[entry.type+' programme: check declaration/application rules.']:[]),...(entry.notes || []),...(version?.notes || []),...(entry.availableFromYear?['Offering starts in AY'+entry.availableFromYear+'/'+String(entry.availableFromYear+1).slice(2)+'; check declaration timing and access for your cohort.']:[]),...(!version?['Detailed cohort course rules are not bundled. Add your approved compulsory choices with Adjust rules, and assign electives in module editors.']:[])],sources:[['Official programme',entry.source],...(entry.eligibilitySource?[['Eligibility restrictions',entry.eligibilitySource]]:[]),...(version?.sources || [])],minimumOnly:version?.units===undefined,unavailable:!additionalAvailable(entry,st.matricYear),verified:!!version?.verifiedCohorts?.includes(st.matricYear),excluded:(entry.excludedPrimaryIds || []).some(id=>[canonicalDegree(st.degree),canonicalDegree(combo.secondDegree)].includes(canonicalDegree(id)))});
+    parts.push({key:kind+'-'+id,id,type:kind,kind:kind==='major'?'Second major':'Minor',name:entry.name,units:version?.units ?? entry.minimumUnits ?? null,required:version?.required || [],basketRules:version?.basketRules || null,notes:[...(CONFIG.additionalProgrammes?.notes || []),...(entry.type?[entry.type+' programme: check declaration/application rules.']:[]),...(entry.notes || []),...(version?.notes || []),...(entry.availableFromYear?['Offering starts in AY'+entry.availableFromYear+'/'+String(entry.availableFromYear+1).slice(2)+'; check declaration timing and access for your cohort.']:[]),...(!version?['Detailed cohort course rules are not bundled. Add your approved compulsory choices with Adjust rules, and assign electives in module editors.']:[])],sources:[['Official programme',entry.source],...(entry.eligibilitySource?[['Eligibility restrictions',entry.eligibilitySource]]:[]),...(version?.sources || [])],minimumOnly:version?.units===undefined,unavailable:!additionalAvailable(entry,st.matricYear),verified:!!version?.verifiedCohorts?.includes(st.matricYear),excluded:(entry.excludedPrimaryIds || []).some(id=>[canonicalDegree(st.degree),canonicalDegree(combo.secondDegree)].includes(canonicalDegree(id)))});
   }
   return parts.map(p=>{
     const a=combo.adjustments[p.key];
-    return a?{...p,units:a.units,required:a.required,notes:[...p.notes,...(a.notes?[a.notes]:[])],adjusted:true}:p;
+    return a?{...p,units:a.units,required:a.required,basketRules:null,notes:[...p.notes,...(a.notes?[a.notes]:[])],adjusted:true}:p;
   });
 }
 function allRequiredCourses(st=ST) { return [...(DEGREE?.requiredCourses || []),...additionalParts(st).flatMap(p=>p.required)]; }
@@ -118149,12 +118312,25 @@ function minorCardModules(spec) {
   if(part)componentModules(ST,part).forEach(m=>map.set(m.id,m));
   return [...map.values()].filter(m=>!(m.final&&['F','U','CU'].includes(m.grade)));
 }
+// choice baskets keep alternatives visible without presenting every listed course as compulsory
+function minorBasketChecks(spec, codes) {
+  const rules=spec.part?.basketRules;if(!rules)return [];
+  const unique=[...new Set(codes)],issues=[];
+  for(const group of rules.equivalentSubjects || [])if(unique.filter(c=>group.includes(c)).length>1)issues.push('Equivalent courses count as one subject: '+group.join(' / '));
+  for(const [area,options] of Object.entries(rules.areas || {}))if(unique.filter(c=>options.includes(c)).length>rules.maxPerArea)issues.push('Maximum '+rules.maxPerArea+' upper-level courses in '+area+'.');
+  return issues;
+}
+function minorBasketHTML(spec) {
+  if(!spec.part)return '';
+  const p=spec.part,issues=minorBasketChecks(spec,minorCardModules(spec).map(m=>m.code));
+  return `<section class="minor-baskets"><h4>Required modules & choice baskets</h4>${!p.required.length?'<p class="small">A coded course list is not yet bundled for this minor/cohort. The published conditions below still need checking.</p>':''}${p.required.map(r=>`<details open><summary><b>${esc(r.name)}</b> · choose ${r.choose || 1}${r.units==null?'':` · ${r.units} units`}</summary><p class="small">${esc(r.codes.join(' / '))}</p>${r.notes?`<p class="small muted">${esc(r.notes)}</p>`:''}</details>`).join('')}${p.basketRules?`<details><summary>Upper-level courses by area · maximum ${p.basketRules.maxPerArea} per area</summary>${Object.entries(p.basketRules.areas).map(([area,codes])=>`<p class="small"><b>${esc(area)}</b>: ${esc(codes.join(', '))}</p>`).join('')}</details>`:''}<details open><summary>Basket conditions & eligibility</summary><ul class="small">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></details>${issues.map(t=>`<p class="bad small">${esc(t)}</p>`).join('')}</section>`;
+}
 let minorSearchQuery='';
 function renderMinor(v) {
   const specs=minorCardSpecs();
   v.innerHTML=`<h2>Minor planner</h2><p class="muted">Search for a minor to show its card and compare options. These are planning selections, not an official declaration. Add suggested courses only after reviewing choices and semesters.</p><div class="card form"><label>Search minors<input type="search" id="minor-search" placeholder="Name or faculty, e.g. Statistics" value="${esc(minorSearchQuery)}" autocomplete="off"></label><div id="minor-results" aria-live="polite"></div></div><div id="minor-cards" class="minor-cards">${specs.map(spec=>{
     const modules=minorCardModules(spec),done=modules.filter(m=>taken(ST,m)).reduce((n,m)=>n+m.units,0),covered=modules.reduce((n,m)=>n+m.units,0),open=spec.slots.filter(s=>!s.module),newUnits=open.reduce((n,s)=>n+s.units,0),left=spec.units===null?null:Math.max(0,spec.units-covered),ueTarget=DEGREE?.requirements?.find(r=>r.categories.includes('UE'))?.units,ueUsed=ST.mods.filter(m=>m.cat==='UE'&&!(m.final&&['F','U','CU'].includes(m.grade))&&!(spec.slots.some(s=>!s.module&&s.suggExch)&&m.exch&&m.code==='MINOR-EX')).reduce((n,m)=>n+m.units,0),latest=modules.slice().sort((a,b)=>semIdx(b.sem)-semIdx(a.sem))[0]?.sem;
-    return `<article class="card minor" data-minor-card="${esc(spec.key)}"><div class="row between wrap gap"><h3>${esc(spec.name)}</h3><span class="st ${modules.length?'track':'idle'}">${modules.length?'In your plan':'Not added'}</span></div><p class="muted small">${esc(spec.host)}</p>${spec.excluded?'<p class="bad">The published restrictions exclude this combination; check the host rules before relying on it.</p>':''}${progressBar(done,covered,spec.units)}<p><b>${done}</b> completed · <b>${covered}</b> covered / ${spec.units ?? 'unknown'} target units</p>${spec.slots.length?`<table class="tbl compact"><thead><tr><th>Slot / course choices</th><th>Status</th><th>Semester</th></tr></thead><tbody>${spec.slots.map(slot=>`<tr><td>${esc(slot.name)}${!slot.required?' <span class="small muted">(suggested route)</span>':''}<div class="small muted">${esc(slot.options.join(' / '))}</div></td><td><span class="st ${slot.module?(taken(ST,slot.module)?'done':'track'):'idle'}">${slot.module?esc(slot.module.code)+' · '+(taken(ST,slot.module)?'Completed':'Planned'):'Open'}</span></td><td class="small">${slot.module?esc(semLabel(slot.module.sem)):slot.sugg?esc(semLabel(slot.sugg)):'Review suggestion'}</td></tr>`).join('')}</tbody></table>`:'<p>No verified course suggestions are bundled for this cohort. Use the official source and enter approved courses in the suggestion form.</p>'}<div class="kv"><span>New units in the displayed suggestions</span><b>${newUnits}</b></div><div class="kv"><span>Units still needed against this target</span><b>${left ?? 'Check programme total'}</b></div><div class="kv"><span>Free UE after displayed suggestions (estimate)</span><b>${ueTarget===undefined?'Check degree rules':ueTarget-ueUsed-newUnits}</b></div><div class="kv"><span>Latest course already in your plan</span><b>${latest?esc(semLabel(latest)):'Not planned'}</b></div><p class="small muted">${spec.part?'Open baskets, approved variants and sharing limits may require other courses; the displayed suggestions are not a complete graduation audit.':'Original minor slots and notes are retained.'}</p><div class="row gap wrap"><button class="btn primary" data-add-suggested="${esc(spec.key)}">Add suggested courses</button>${spec.part?`<button class="btn" data-adjust-programme="${esc(spec.key)}">Adjust rules</button><button class="btn sm" data-remove-minor="${esc(spec.catalogueId)}">Remove card</button>`:''}</div><details><summary>Conditions and official sources</summary><ul>${spec.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${spec.sources.map(([label,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></p>`).join('')}</details></article>`;
+    return `<article class="card minor" data-minor-card="${esc(spec.key)}"><div class="row between wrap gap"><h3>${esc(spec.name)}</h3><span class="st ${modules.length?'track':'idle'}">${modules.length?'In your plan':'Not added'}</span></div><p class="muted small">${esc(spec.host)}</p>${spec.excluded?'<p class="bad">The published restrictions exclude this combination; check the host rules before relying on it.</p>':''}${progressBar(done,covered,spec.units)}<p><b>${done}</b> completed · <b>${covered}</b> covered / ${spec.units ?? 'unknown'} target units</p>${minorBasketHTML(spec)}${spec.slots.length?`<table class="tbl compact"><thead><tr><th>Slot / course choices</th><th>Status</th><th>Semester</th></tr></thead><tbody>${spec.slots.map(slot=>`<tr><td>${esc(slot.name)}${!slot.required?' <span class="small muted">(suggested route)</span>':''}<div class="small muted">${esc(slot.options.join(' / '))}</div></td><td><span class="st ${slot.module?(taken(ST,slot.module)?'done':'track'):'idle'}">${slot.module?esc(slot.module.code)+' · '+(taken(ST,slot.module)?'Completed':'Planned'):'Open'}</span></td><td class="small">${slot.module?esc(semLabel(slot.module.sem)):slot.sugg?esc(semLabel(slot.sugg)):'Review suggestion'}</td></tr>`).join('')}</tbody></table>`:'<p>No verified course suggestions are bundled for this cohort. Use the official source and enter approved courses in the suggestion form.</p>'}<div class="kv"><span>New units in the displayed suggestions</span><b>${newUnits}</b></div><div class="kv"><span>Units still needed against this target</span><b>${left ?? 'Check programme total'}</b></div><div class="kv"><span>Free UE after displayed suggestions (estimate)</span><b>${ueTarget===undefined?'Check degree rules':ueTarget-ueUsed-newUnits}</b></div><div class="kv"><span>Latest course already in your plan</span><b>${latest?esc(semLabel(latest)):'Not planned'}</b></div><p class="small muted">${spec.part?'Open baskets, approved variants and sharing limits may require other courses; the displayed suggestions are not a complete graduation audit.':'Original minor slots and notes are retained.'}</p><div class="row gap wrap"><button class="btn primary" data-add-suggested="${esc(spec.key)}">Add suggested courses</button>${spec.part?`<button class="btn" data-adjust-programme="${esc(spec.key)}">Adjust rules</button><button class="btn sm" data-remove-minor="${esc(spec.catalogueId)}">Remove card</button>`:''}</div><details><summary>Conditions and official sources</summary><ul>${spec.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${spec.sources.map(([label,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a></p>`).join('')}</details></article>`;
   }).join('') || '<div class="card">Search above to add your first minor card.</div>'}</div>`;
   const search=()=>{
     minorSearchQuery=$('#minor-search').value;const q=minorSearchQuery.trim().toLowerCase(),shown=new Set(specs.map(s=>s.catalogueId));
@@ -118179,7 +118355,7 @@ function reviewMinorSuggestions(key) {
     const hint=slot.sugg,kind=SEMS.find(s=>s.id===hint)?.type;
     const choices=slot.options.filter(code=>!used.has(code)&&!ST.mods.some(m=>m.code===code));
     choices.sort((a,b)=>{const score=code=>{const d=courseInfo(code,ST,hint || ST.currentSem)||PREREQ[code];return !d?.s?.length?10:kind&&!d.s.includes(kind)?20:0;};return score(a)-score(b);});
-    const code=choices[0] || slot.options.find(c=>!used.has(c)) || '';if(code)used.add(code);
+    const code=choices.find(c=>!minorBasketChecks(spec,[...used,c]).length) || choices[0] || slot.options.find(c=>!used.has(c)) || '';if(code)used.add(code);
     return {slot,code,options:[...new Set([code,...slot.options])].filter(Boolean),units:courseInfo(code)?.u ?? PREREQ[code]?.u ?? slot.units,sem:suggestionSemester(code,hint,slot.suggExch),exchange:!!slot.suggExch};
   });
   const placeholders=ST.mods.filter(m=>isExchangeModule(m)&&/^(MINOR-EX|EXCHANGE|EX-)/.test(m.code));
@@ -118188,6 +118364,7 @@ function reviewMinorSuggestions(key) {
     rows.forEach((r,i)=>fail($(`[data-pick-units="${i}"]`).value.trim()!=='','Enter units for every suggested course.'));
     const picks=rows.map((r,i)=>({code:$(`[data-pick-code="${i}"]`).value,units:+$(`[data-pick-units="${i}"]`).value,sem:$(`[data-pick-sem="${i}"]`).value,exchange:!!$(`[data-pick-exchange="${i}"]`)?.checked,reuse:$(`[data-pick-reuse="${i}"]`)?.value || '',slot:r.slot.name}));
     $('#minor-extra-courses').value.split('\n').filter(s=>s.trim()).forEach((line,i)=>{const a=line.split(',').map(s=>s.trim());fail(a.length===3&&a.every(Boolean),'Extra course line '+(i+1)+': use CODE, units, semester.');picks.push({code:a[0].toUpperCase(),units:+a[1],sem:a[2].toUpperCase(),exchange:false,reuse:'',slot:''});});
+    const basketIssues=minorBasketChecks(spec,[...spec.slots.filter(s=>s.module).map(s=>s.module.code),...picks.map(p=>p.code)]);fail(!basketIssues.length,basketIssues.join(' '));
     for(const p of picks){codeValue(p.code,'Suggested course');num(p.units,'Suggested units');fail(SEMS.some(s=>s.id===p.sem),'Choose a valid semester.');fail(!picked.has(p.code),'Choose distinct courses; '+p.code+' was selected twice.');picked.add(p.code);
       const existing=next.mods.find(m=>m.code===p.code);if(existing){fail(!(existing.final&&['F','U','CU'].includes(existing.grade)),p.code+' already has a failed result. Edit its record or choose an approved alternative.');assigned.push(existing.id);continue;}
       const title=courseInfo(p.code,next,p.sem)?.t || PREREQ[p.code]?.t || p.code;
