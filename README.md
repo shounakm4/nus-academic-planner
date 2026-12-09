@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **This project has moved.** Development now continues at **[Poorvek/nusplannerpromax](https://github.com/Poorvek/nusplannerpromax)**.
+> 🔗 **Live app:** https://nusplannerpromax.vercel.app
+>
+> This repository is no longer maintained. Please use the new repo and site for the latest version.
+
 # NUS Academic Planner
 
 A free, unofficial academic planner that runs in your browser. Choose your matriculation year, faculty and degree, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
