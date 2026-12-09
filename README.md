@@ -6,6 +6,8 @@
 
 # NUS Academic Planner
 
+Created by Shounak Mirji.
+
 A free, unofficial academic planner that runs in your browser. Choose your matriculation year, faculty and degree, enter your modules and grades, and plan the rest of your degree. No account, build step, installation, or server is needed. The app starts with an **empty plan and no degree selected**.
 
 Start with [the usage walkthrough](#using-the-planner-step-by-step). For host credits, NUS units and transfer results, see [exchange mapping and credit conversion](#exchange-mapping-and-credit-conversion). For double degrees, second majors, minors or individual curriculum changes, see [unique degree combinations](#unique-degree-combinations-and-individual-requirements).
